@@ -8,11 +8,12 @@
 
 | Role | Name | Backup / deputy | Contact |
 |---|---|---|---|
-| **Product Owner** | | | |
-| **Scrum Master** | | | |
-| **Developer** | | | |
-| **Developer** | | | |
-| **Developer** | | | |
+| **Product Owner** |Elham | | |
+| **Scrum Master** |Anders | | |
+| **Developer** |Alexander| | |
+| **Developer** |Kirushan | | |
+| **Developer** | Casper | | |
+| **Developer** | Ibrahim | | |
 
 *Note: In Scrum, the Developers are one self-organizing team. Titles like "designer" or "tester" can be listed in the notes column, but everyone shares responsibility for delivering the Increment.*
 
