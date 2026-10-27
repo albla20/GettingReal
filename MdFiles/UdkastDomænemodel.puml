@@ -1,0 +1,34 @@
+@startuml
+hide circle
+hide methods
+skinparam classAttributeIconSize 0
+
+class Medarbejder {
+  navn
+}
+
+class Ejer {
+  navn
+}
+
+class Vagt {
+  dato
+  starttid
+  sluttid
+}
+
+class Vagtplan {
+  uge
+}
+
+class Vagtbytte {
+  tidspunkt
+}
+
+Vagtplan "1" -- "*" Vagt : Indeholder
+Medarbejder "0..1" -- "0..*" Vagt : Er tildelt
+Medarbejder "1" -- "0..*" Vagtbytte : Anmoder om
+Medarbejder "1" -- "0..*" Vagtbytte : Tilbydes
+Vagt "1" -- "0..*" Vagtbytte : Gælder for
+Ejer "1" -- "0..*" Vagt : Tildeler
+@enduml
