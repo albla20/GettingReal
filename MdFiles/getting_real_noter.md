@@ -138,3 +138,35 @@ Virksomheden ønsker at blive bedre og udvikle sine arbejdsgange.
 ## Husk
 
 - Kig under **eksamensforudsætninger**.
+
+# Noter / Vekto cykler
+Reparation af cykler, 5 ansatte udover ham selv(Peter Obling).
+Væksten gør uformelle arbejdsgange sværere
+Udvidelse med udlejning af cykler + el-løbehjul
+Håndterer selv økonomi(hjælp fra bankmand), indkøb og bemanding
+Meget viden og aftaler er i hovedet
+Anette, Cykelmekaniker, mangler tit kunders aftaler, Opdager manglende dele midt i arbejdet
+Registrering i xl-ark af kunder på en central pc, navn, telefon, dato, tidspunkt og henvendelsestype
+Cykel-oplysninger og reparation-historik ikke noteret
+Kasper, altmuligmand, Modtager varer, lægger reservedele på lager, faste placeringer og reelt lagerantal er uklare
+Peter elsker at hjælpe kunder
+## Lager:
+Mange 100’ere produkter og varianter, registreres på et fælles a4-ark, når der tages noget, glemte registreringer = usikker beholdning, optælling af vigtige varer fysisk
+Bestilling:
+Bestilling af reservedele sker via lager-ark og medarbejdernes beskeder, bestilling-behovet er svært at få et overblik over
+## Daglig drift:
+Åbent mandag til fredag 08-17, lørdag 10-14
+Vagtplan på tavle i personalerummet
+timeregistrering på A4-ark
+Ingen fælles oversigt over dagens aktiviteter
+Problemer omkring sommerferien
+Klistermærke som viser, hvilke cykler, der skal laves
+## Planlægning og kunder:
+Ringe eller komme ind i butik, ingen oversigt over det
+ledige tider vurderes på erfaring
+Ingen oversigt over bemanding
+Nogle dage for mange cykler, og andre for få
+
+Vi skal lave et system, der gør Peters hverdag nemmere/bedre
+peob@ucl.dk
+
