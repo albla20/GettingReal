@@ -352,7 +352,7 @@
 - Systemet viser mulighederne for admin bruger
 - Admin bruger vælger oprettelse af ny bruger-login
 - Admin bruger opretter medarbejder med fuld navn mm.
-- Ejer opretter medarbejder i systemet og giver relevante adgange til den bestemte medarbejder (lager, kunder mm.)
+- Ejer opretter medarbejder i systemet
 
 **Alternative Scenarier:**
 
