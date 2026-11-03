@@ -1,34 +1,103 @@
-@startuml
-hide circle
-hide methods
+@startuml Vekto_Domain_Model
 skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide methods
+hide circle
 
-class Medarbejder {
-  navn
+class Workshop {
+  name
 }
 
-class Ejer {
-  navn
+abstract class User {
+  fullName
+  username
+  password
+  active
 }
 
-class Vagt {
-  dato
-  starttid
-  sluttid
+class Employee
+class Owner
+
+note right of Owner
+  Peter Pedal
+end note
+
+class Role {
+  name
 }
 
-class Vagtplan {
-  uge
+note right of Role
+  Employee / Admin
+end note
+
+class Session {
+  loggedInAt
+  loggedOutAt
 }
 
-class Vagtbytte {
-  tidspunkt
+class ShiftSchedule {
+  period
 }
 
-Vagtplan "1" -- "*" Vagt : Indeholder
-Medarbejder "0..1" -- "0..*" Vagt : Er tildelt
-Medarbejder "1" -- "0..*" Vagtbytte : Anmoder om
-Medarbejder "1" -- "0..*" Vagtbytte : Tilbydes
-Vagt "1" -- "0..*" Vagtbytte : Gælder for
-Ejer "1" -- "0..*" Vagt : Tildeler
+class Shift {
+  date
+  plannedStart
+  plannedEnd
+  status
+}
+
+note right of Shift
+  status: Assigned / Available / Released
+  A Shift without an Employee is available
+end note
+
+class ShiftSwapRequest {
+  requestedAt
+  status
+}
+
+note right of ShiftSwapRequest
+  status: Sent / Accepted / Rejected
+end note
+
+class ShiftRelease {
+  reason
+  releasedAt
+}
+
+note right of ShiftRelease
+  reason: Unavailable / Sick
+end note
+
+class TimeRegistration {
+  actualStart
+  actualEnd
+  hoursWorked
+  startedAutomatically
+  stoppedAutomatically
+}
+
+User <|-- Employee
+User <|-- Owner
+
+Workshop "1" o-- "1" Owner : owned by
+Workshop "1" o-- "0..*" Employee : employs
+Workshop "1" *-- "1" ShiftSchedule : has
+
+User "0..*" -- "1..*" Role : has
+User "1" -- "0..*" Session : starts
+
+ShiftSchedule "1" *-- "0..*" Shift : contains
+Owner "1" -- "0..*" Shift : assigns
+Employee "0..1" -- "0..*" Shift : works
+
+Employee "1" -- "0..*" ShiftSwapRequest : requests
+ShiftSwapRequest "0..*" -- "1" Shift : concerns
+ShiftSwapRequest "0..*" -- "1" Employee : with colleague
+
+Shift "1" -- "0..*" ShiftRelease : can be released
+Employee "1" -- "0..*" ShiftRelease : releases
+
+Shift "1" -- "0..1" TimeRegistration : tracked by
+User "1" -- "0..*" TimeRegistration : registers
 @enduml
