@@ -1,0 +1,16 @@
+@startuml UC1
+title SSD UC1: Vis vagtplanen
+actor Medarbejder
+participant ":System" as S
+
+Medarbejder -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Medarbejder : loginOK(rolle)
+    Medarbejder -> S : visVagtplan()
+    S --> Medarbejder : vagtplan
+    Medarbejder -> S : logUd()
+    S --> Medarbejder : loggetUd
+else ugyldigt login
+    S --> Medarbejder : fejl(ugyldigt login)
+end
+@enduml

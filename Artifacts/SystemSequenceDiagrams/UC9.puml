@@ -1,0 +1,18 @@
+@startuml UC9
+title SSD UC9: Fjern eksisterende medarbejder fra vagtplanen
+actor Ejer
+participant ":System" as S
+
+Ejer -> S : logInd(brugernavn, kode)
+S --> Ejer : loginOK(rolle)
+Ejer -> S : visVagtplan()
+S --> Ejer : vagtplan med tildelte medarbejdere
+Ejer -> S : fjernMedarbejder(medarbejderId)
+S --> Ejer : anmodning om bekræftelse
+Ejer -> S : bekræftFjernelse(medarbejderId)
+alt fjernelse lykkedes
+    S --> Ejer : bekræftelse(medarbejder fjernet)
+else forbindelsesfejl
+    S --> Ejer : fejl(medarbejder bevares på vagtplanen)
+end
+@enduml

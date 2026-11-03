@@ -1,0 +1,20 @@
+@startuml UC2
+title SSD UC2: Byt vagt med en anden medarbejder
+actor Medarbejder
+participant ":System" as S
+
+Medarbejder -> S : logInd(brugernavn, kode)
+S --> Medarbejder : loginOK(rolle)
+Medarbejder -> S : visVagtplan()
+S --> Medarbejder : vagtplan
+Medarbejder -> S : anmodOmVagtbytte(vagtId, andenMedarbejderId)
+alt bytteanmodning sendt
+    S --> Medarbejder : bekræftelse(anmodning sendt)
+    Medarbejder -> S : visVagtplan()
+    S --> Medarbejder : opdateret vagtplan
+else anmodning mislykkedes
+    S --> Medarbejder : fejl(bytte kunne ikke sendes)
+end
+Medarbejder -> S : logUd()
+S --> Medarbejder : loggetUd
+@enduml

@@ -1,0 +1,13 @@
+@startuml UC13
+title SSD UC13: Start vagt
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK(rolle)
+Bruger -> S : visVagt()
+S --> Bruger : dagens vagt
+Bruger -> S : startVagt(vagtId)
+S --> Bruger : bekræftelse(vagt startet, starttidspunkt)
+note right of S : Alternativt starter vagten\nautomatisk på det planlagte tidspunkt
+@enduml

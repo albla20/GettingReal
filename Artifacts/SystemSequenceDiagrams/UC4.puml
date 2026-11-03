@@ -1,0 +1,18 @@
+@startuml UC4
+title SSD UC4: Afmeld vagt
+actor Medarbejder
+participant ":System" as S
+
+Medarbejder -> S : logInd(brugernavn, kode)
+S --> Medarbejder : loginOK(rolle)
+Medarbejder -> S : visVagtplan()
+S --> Medarbejder : vagtplan
+Medarbejder -> S : afmeldVagt(vagtId, årsag)
+alt afmelding mulig
+    S --> Medarbejder : bekræftelse(vagt lagt op som ledig)
+else afmelding ikke mulig
+    S --> Medarbejder : fejl(vagten beholdes)
+end
+Medarbejder -> S : logUd()
+S --> Medarbejder : loggetUd
+@enduml

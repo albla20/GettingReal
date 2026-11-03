@@ -1,0 +1,16 @@
+@startuml UC12
+title SSD UC12: Opret login til medarbejder
+actor Ejer
+participant ":System" as S
+
+Ejer -> S : logIndSomAdmin(brugernavn, kode)
+S --> Ejer : loginOK(adminrolle)
+Ejer -> S : visAdminMuligheder()
+S --> Ejer : liste af admin-funktioner
+Ejer -> S : opretMedarbejderLogin(fuldtNavn, brugernavn, kode, rolle)
+alt oplysninger gyldige
+    S --> Ejer : bekræftelse(medarbejder oprettet med login)
+else ugyldige oplysninger / brugernavn findes
+    S --> Ejer : fejl(login ikke oprettet)
+end
+@enduml

@@ -1,0 +1,12 @@
+@startuml UC5
+title SSD UC5: Log ind
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Bruger : loginOK(rolle, startside)
+else ugyldigt login
+    S --> Bruger : fejl(forkert brugernavn eller kode)
+end
+@enduml
