@@ -150,7 +150,6 @@
 - Medarbejder/Ejer vælger log ind
 - Medarbejder/Ejer skriver sit brugernavn og kode ind
 - Systemet viser bruger logget ind
-- Systemet viser bruger logget ind
 
 **Alternative Scenarier:**
 
