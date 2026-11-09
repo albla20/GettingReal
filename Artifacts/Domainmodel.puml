@@ -3,53 +3,45 @@ skinparam classAttributeIconSize 0
 skinparam linetype ortho
 hide methods
 hide circle
-abstract class User {
-  fullName
-  username
-  password
+abstract class Bruger {
+  FuldeNavn
+  Brugernavn
+  Kodeord
 }
 
-class Shift {
-  date
-  plannedStart
-  plannedEnd
+class Vagt {
+  Dato
+  PlanlagtStart
+  PlanlagtSlut
   status
 }
 
-note right of Shift
-  status: Assigned / Available / Released
-  A Shift without an Employee is available
+note right of Vagt
+  status: Tildelt / Tilgængelig / Frigivet
+  En Vagt uden en Medarbejder er tilgængelig
 end note
 
-class ShiftSwapRequest {
-  requestedAt
+class VagtBytteAnmodning {
+  AnmodetDato
   status
 }
 
-note right of ShiftSwapRequest
-  status: Sent / Accepted / Rejected
+note right of VagtBytteAnmodning
+  status: Sendt / Accepteret / Afvist
 end note
 
-class ShiftRelease {
-  reason
-  releasedAt
+class VagtFrigivelse {
+  årsag
+  frigivetDen
 }
 
-note right of ShiftRelease
-  reason: Unavailable / Sick
+note right of VagtFrigivelse
+  årsag: Ikke tilgængelig / Syg
 end note
 
-class TimeRegistration {
-  actualStart
-  actualEnd
-  hoursWorked
-  startedAutomatically
-  stoppedAutomatically
-}
-ShiftSwapRequest "0..*" -- "1" Shift : concerns
+VagtBytteAnmodning "0..*" -- "1" Vagt
 
-Shift "1" -- "0..*" ShiftRelease : can be released
+Vagt "1" -- "0..*" VagtFrigivelse
 
-Shift "1" -- "0..1" TimeRegistration : tracked by
-User "1" -- "0..*" TimeRegistration : registers
+Vagt "1" -- "0..1" Bruger
 @enduml
