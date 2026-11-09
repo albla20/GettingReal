@@ -12,19 +12,19 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC1: Show the shift schedule
-actor Employee
+title SSD UC1: Vis vagtplanen
+actor Medarbejder
 participant ":System" as S
 
-Employee -> S : logIn(username, password)
-alt valid login
-    S --> Employee : loginOK()
-    Employee -> S : showShiftSchedule()
-    S --> Employee : shiftSchedule
-    Employee -> S : logOut()
-    S --> Employee : loggedOut
-else invalid login
-    S --> Employee : error(invalid login)
+Medarbejder -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Medarbejder : loginOK
+    Medarbejder -> S : visVagtplan()
+    S --> Medarbejder : vagtplan
+    Medarbejder -> S : logUd()
+    S --> Medarbejder : loggetUd
+else ugyldigt login
+    S --> Medarbejder : fejl(ugyldigt login)
 end
 @enduml
 
@@ -42,24 +42,24 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC2: Swap shift with another employee
-actor Employee
+title SSD UC2: Byt vagt med en anden medarbejder
+actor Medarbejder
 participant ":System" as S
 
-Employee -> S : logIn(username, password)
-S --> Employee : loginOK()
-Employee -> S : showShiftSchedule()
-S --> Employee : shiftSchedule
-Employee -> S : requestShiftSwap(shiftId, otherEmployeeId)
-alt swap request sent
-    S --> Employee : confirmation(request sent)
-    Employee -> S : showShiftSchedule()
-    S --> Employee : updated shiftSchedule
-else request failed
-    S --> Employee : error(swap could not be sent)
+Medarbejder -> S : logInd(brugernavn, kode)
+S --> Medarbejder : loginOK
+Medarbejder -> S : visVagtplan()
+S --> Medarbejder : vagtplan
+Medarbejder -> S : anmodOmVagtbytte(vagtId, andenMedarbejderId)
+alt bytteanmodning sendt
+    S --> Medarbejder : bekræftelse(anmodning sendt)
+    Medarbejder -> S : visVagtplan()
+    S --> Medarbejder : opdateret vagtplan
+else anmodning mislykkedes
+    S --> Medarbejder : fejl(bytte kunne ikke sendes)
 end
-Employee -> S : logOut()
-S --> Employee : loggedOut
+Medarbejder -> S : logUd()
+S --> Medarbejder : loggetUd
 @enduml
 
 @startuml UC3
@@ -76,23 +76,23 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC3: Assign shifts
-actor Owner
+title SSD UC3: Tildel vagter
+actor Ejer
 participant ":System" as S
 
-Owner -> S : logIn(username, password)
-alt valid login
-    S --> Owner : loginOK()
-    Owner -> S : showAvailableShifts()
-    S --> Owner : list of available shifts
-    loop for each shift to assign
-        Owner -> S : assignShift(shiftId, employeeId)
-        S --> Owner : confirmation(shift assigned)
+Ejer -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Ejer : loginOK
+    Ejer -> S : visTilgængeligeVagter()
+    S --> Ejer : liste af ledige vagter
+    loop for hver vagt der skal tildeles
+        Ejer -> S : tildelVagt(vagtId, medarbejderId)
+        S --> Ejer : bekræftelse(vagt tildelt)
     end
-    Owner -> S : logOut()
-    S --> Owner : loggedOut
-else invalid login
-    S --> Owner : error(invalid login)
+    Ejer -> S : logUd()
+    S --> Ejer : loggetUd
+else ugyldigt login
+    S --> Ejer : fejl(ugyldigt login)
 end
 @enduml
 
@@ -110,22 +110,22 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC4: Cancel shift
-actor Employee
+title SSD UC4: Afmeld vagt
+actor Medarbejder
 participant ":System" as S
 
-Employee -> S : logIn(username, password)
-S --> Employee : loginOK()
-Employee -> S : showShiftSchedule()
-S --> Employee : shiftSchedule
-Employee -> S : cancelShift(shiftId, reason)
-alt cancellation possible
-    S --> Employee : confirmation(shift released as available)
-else cancellation not possible
-    S --> Employee : error(shift is kept)
+Medarbejder -> S : logInd(brugernavn, kode)
+S --> Medarbejder : loginOK
+Medarbejder -> S : visVagtplan()
+S --> Medarbejder : vagtplan
+Medarbejder -> S : afmeldVagt(vagtId, årsag)
+alt afmelding mulig
+    S --> Medarbejder : bekræftelse(vagt lagt op som ledig)
+else afmelding ikke mulig
+    S --> Medarbejder : fejl(vagten beholdes)
 end
-Employee -> S : logOut()
-S --> Employee : loggedOut
+Medarbejder -> S : logUd()
+S --> Medarbejder : loggetUd
 @enduml
 
 @startuml UC5
@@ -142,15 +142,15 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC5: Log in
-actor "Employee/Owner" as User
+title SSD UC5: Log ind
+actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
-User -> S : logIn(username, password)
-alt valid login
-    S --> User : loginOK(startPage)
-else invalid login
-    S --> User : error(wrong username or password)
+Bruger -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Bruger : loginOK(startside)
+else ugyldigt login
+    S --> Bruger : fejl(forkert brugernavn eller kode)
 end
 @enduml
 
@@ -168,12 +168,12 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC6: Log out
-actor "Employee/Owner" as User
+title SSD UC6: Log ud
+actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
-User -> S : logOut()
-S --> User : loggedOut(login screen)
+Bruger -> S : logUd()
+S --> Bruger : loggetUd(login-skærm)
 @enduml
 
 @startuml UC7
@@ -190,21 +190,21 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC7: See available shifts
-actor "Employee/Owner" as User
+title SSD UC7: Se tilgængelige vagter
+actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
-User -> S : logIn(username, password)
-S --> User : loginOK()
-User -> S : showAvailableShifts()
-alt available shifts exist
-    S --> User : list of available shifts
-    opt user wants to take a shift
-        User -> S : takeShift(shiftId)
-        S --> User : confirmation(shift assigned)
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visTilgængeligeVagter()
+alt der findes ledige vagter
+    S --> Bruger : liste af tilgængelige vagter
+    opt bruger vil tage en vagt
+        Bruger -> S : tagVagt(vagtId)
+        S --> Bruger : bekræftelse(vagt tildelt)
     end
-else no available shifts
-    S --> User : no available shifts
+else ingen ledige vagter
+    S --> Bruger : ingen tilgængelige vagter
 end
 @enduml
 
@@ -222,19 +222,19 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC8: Add new employee to the shift schedule
-actor "Employee/Owner" as User
+title SSD UC8: Tilføj ny medarbejder til vagtplanen
+actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
-User -> S : logIn(username, password)
-S --> User : loginOK()
-User -> S : showShiftSchedule()
-S --> User : shiftSchedule
-User -> S : addEmployee(name, contactInfo)
-alt information valid
-    S --> User : confirmation(employee saved)
-else invalid information / not saved
-    S --> User : error(employee not saved)
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visVagtplan()
+S --> Bruger : vagtplan
+Bruger -> S : tilføjMedarbejder(navn, kontaktinfo)
+alt oplysninger gyldige
+    S --> Bruger : bekræftelse(medarbejder gemt)
+else ugyldige oplysninger / ikke gemt
+    S --> Bruger : fejl(medarbejder ikke gemt)
 end
 @enduml
 
@@ -252,21 +252,21 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC9: Remove existing employee from the shift schedule
-actor Owner
+title SSD UC9: Fjern eksisterende medarbejder fra vagtplanen
+actor Ejer
 participant ":System" as S
 
-Owner -> S : logIn(username, password)
-S --> Owner : loginOK()
-Owner -> S : showShiftSchedule()
-S --> Owner : shiftSchedule with assigned employees
-Owner -> S : removeEmployee(employeeId)
-S --> Owner : request for confirmation
-Owner -> S : confirmRemoval(employeeId)
-alt removal succeeded
-    S --> Owner : confirmation(employee removed)
-else connection error
-    S --> Owner : error(employee stays on the schedule)
+Ejer -> S : logInd(brugernavn, kode)
+S --> Ejer : loginOK
+Ejer -> S : visVagtplan()
+S --> Ejer : vagtplan med tildelte medarbejdere
+Ejer -> S : fjernMedarbejder(medarbejderId)
+S --> Ejer : anmodning om bekræftelse
+Ejer -> S : bekræftFjernelse(medarbejderId)
+alt fjernelse lykkedes
+    S --> Ejer : bekræftelse(medarbejder fjernet)
+else forbindelsesfejl
+    S --> Ejer : fejl(medarbejder bevares på vagtplanen)
 end
 @enduml
 
@@ -284,17 +284,17 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC10: Log in as admin user
-actor Owner
+title SSD UC10: Log ind som admin bruger
+actor Ejer
 participant ":System" as S
 
-Owner -> S : logInAsAdmin(username, password)
-alt valid admin
-    S --> Owner : loginOK(admin)
-    Owner -> S : showAdminOptions()
-    S --> Owner : list of admin functions
-else admin does not exist
-    S --> Owner : error(no admin access)
+Ejer -> S : logIndSomAdmin(brugernavn, kode)
+alt gyldig admin
+    S --> Ejer : loginOK
+    Ejer -> S : visAdminMuligheder()
+    S --> Ejer : liste af admin-funktioner
+else admin findes ikke / ingen adgang
+    S --> Ejer : fejl(ingen adgang som admin)
 end
 @enduml
 
@@ -312,26 +312,26 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC11: Edit employee information
-actor Owner
+title SSD UC11: Redigerer information om medarbejder
+actor Ejer
 participant ":System" as S
 
-Owner -> S : logInAsAdmin(username, password)
-S --> Owner : loginOK(admin)
-Owner -> S : showAdminOptions()
-S --> Owner : list of admin functions
-Owner -> S : getEmployeeList()
-S --> Owner : list of employees
-Owner -> S : selectEmployee(employeeId)
-S --> Owner : employeeInformation
-Owner -> S : editEmployee(employeeId, newData)
-alt data valid and permissions OK
-    S --> Owner : confirmation(data saved)
-else invalid data or missing permissions
-    S --> Owner : error(change not saved)
+Ejer -> S : logIndSomAdmin(brugernavn, kode)
+S --> Ejer : loginOK
+Ejer -> S : visAdminMuligheder()
+S --> Ejer : liste af admin-funktioner
+Ejer -> S : hentMedarbejderliste()
+S --> Ejer : liste over medarbejdere
+Ejer -> S : vælgMedarbejder(medarbejderId)
+S --> Ejer : medarbejderinformation
+Ejer -> S : redigerMedarbejder(medarbejderId, nyeData)
+alt data gyldig og rettigheder OK
+    S --> Ejer : bekræftelse(data gemt)
+else forkerte data eller manglende rettigheder
+    S --> Ejer : fejl(ændring ikke gemt)
 end
-Owner -> S : logOut()
-S --> Owner : loggedOut
+Ejer -> S : logUd()
+S --> Ejer : loggetUd
 @enduml
 
 @startuml UC12
@@ -348,19 +348,19 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC12: Create login for employee
-actor Owner
+title SSD UC12: Opret login til medarbejder
+actor Ejer
 participant ":System" as S
 
-Owner -> S : logInAsAdmin(username, password)
-S --> Owner : loginOK(admin)
-Owner -> S : showAdminOptions()
-S --> Owner : list of admin functions
-Owner -> S : createEmployeeLogin(fullName, username, password)
-alt information valid
-    S --> Owner : confirmation(employee created with login)
-else invalid information / username exists
-    S --> Owner : error(login not created)
+Ejer -> S : logIndSomAdmin(brugernavn, kode)
+S --> Ejer : loginOK
+Ejer -> S : visAdminMuligheder()
+S --> Ejer : liste af admin-funktioner
+Ejer -> S : opretMedarbejderLogin(fuldtNavn, brugernavn, kode)
+alt oplysninger gyldige
+    S --> Ejer : bekræftelse(medarbejder oprettet med login)
+else ugyldige oplysninger / brugernavn findes
+    S --> Ejer : fejl(login ikke oprettet)
 end
 @enduml
 
@@ -378,17 +378,17 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC13: Start shift
-actor "Employee/Owner" as User
+title SSD UC13: Start vagt
+actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
-User -> S : logIn(username, password)
-S --> User : loginOK()
-User -> S : showShift()
-S --> User : current shift
-User -> S : startShift(shiftId)
-S --> User : confirmation(shift started, startTime)
-note right of S : Alternatively the shift starts\nautomatically at the scheduled time
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visVagt()
+S --> Bruger : dagens vagt
+Bruger -> S : startVagt(vagtId)
+S --> Bruger : bekræftelse(vagt startet, starttidspunkt)
+note right of S : Alternativt starter vagten\nautomatisk på det planlagte tidspunkt
 @enduml
 
 @startuml UC14
@@ -405,15 +405,15 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC14: Stop shift
-actor "Employee/Owner" as User
+title SSD UC14: Stop vagt
+actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
-User -> S : logIn(username, password)
-S --> User : loginOK()
-User -> S : showShift()
-S --> User : ongoing shift
-User -> S : stopShift(shiftId)
-S --> User : confirmation(shift stopped, hoursWorked)
-note right of S : Alternatively the shift stops\nautomatically at a given time
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visVagt()
+S --> Bruger : igangværende vagt
+Bruger -> S : stopVagt(vagtId)
+S --> Bruger : bekræftelse(vagt stoppet, antal timer)
+note right of S : Alternativt stopper vagten\nautomatisk på et givent tidspunkt
 @enduml
