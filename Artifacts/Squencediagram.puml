@@ -1,8 +1,8 @@
 @startuml UC1_View_Schedule
 hide footbox
 autonumber
-title UC1: View Schedule
-actor Employee
+title UC1: View Schedule 
+actor Employee #White
 participant "User Interface" as UI
 participant "Shift System" as System
 Employee -> UI:  Select "View Schedule"
