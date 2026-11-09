@@ -46,10 +46,6 @@ class TimeRegistration {
   startedAutomatically
   stoppedAutomatically
 }
-User "1" -- "0..*" Session : starts
-
-ShiftSchedule "1" -- "0..*" Shift : contains
-
 ShiftSwapRequest "0..*" -- "1" Shift : concerns
 
 Shift "1" -- "0..*" ShiftRelease : can be released
