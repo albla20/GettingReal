@@ -16,28 +16,18 @@ class Vagt {
   status
 }
 
-note right of Vagt
-  status: Tildelt / Tilgængelig / Frigivet
-  En Vagt uden en Medarbejder er tilgængelig
-end note
 
 class VagtBytteAnmodning {
   AnmodetDato
   status
 }
 
-note right of VagtBytteAnmodning
-  status: Sendt / Accepteret / Afvist
-end note
 
 class VagtFrigivelse {
   årsag
   frigivetDen
 }
 
-note right of VagtFrigivelse
-  årsag: Ikke tilgængelig / Syg
-end note
 
 VagtBytteAnmodning "0..*" -- "1" Vagt
 
