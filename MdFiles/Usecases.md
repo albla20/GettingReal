@@ -31,7 +31,6 @@
 
 - De har en computer, hvor programmet kan køre på.
 - De har et login til programmet, (sikkerhed)
-- De har den rigtige rolle (Medarbejder)
 
 **Hovedscenarier:**
 
@@ -284,8 +283,8 @@
 
 **Forudsætninger:**
 
-- At systemet har lavet en admin rolle
-- Ejer har admin roller
+- At systemet har lavet en admin login
+- Ejer har admin login
 
 **Hovedscenarier:**
 
@@ -295,7 +294,7 @@
 **Alternative Scenarier:**
 
 - Admin bruger findes ikke
-- Forkert rolle med admin login
+- Forkert login med admin login
 
 **Efter-betingelser:**
 
