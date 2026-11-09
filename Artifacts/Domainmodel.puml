@@ -1,8 +1,8 @@
 @startuml Vekto_Domain_Model
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
-skinparam ranksep 100
-skinparam nodesep 100
+skinparam ranksep 80
+skinparam nodesep 80
 hide methods
 hide circle
 abstract class Bruger {
@@ -25,13 +25,15 @@ class VagtBytteAnmodning {
 }
 
 class VagtFrigivelse {
-  årsag
-  frigivetDen
+  Årsag
+  FrigivetDato
 }
 
 VagtBytteAnmodning "0..*" -- "1" Vagt
 
 Vagt "1" -- "0..*" VagtFrigivelse
+
+Bruger "1" -- "0..*" VagtFrigivelse
 
 Vagt "0..*" -- "1" Bruger
 @enduml
