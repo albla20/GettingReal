@@ -18,7 +18,7 @@ participant ":System" as S
 
 Employee -> S : logIn(username, password)
 alt valid login
-    S --> Employee : loginOK(role)
+    S --> Employee : loginOK()
     Employee -> S : showShiftSchedule()
     S --> Employee : shiftSchedule
     Employee -> S : logOut()
@@ -47,7 +47,7 @@ actor Employee
 participant ":System" as S
 
 Employee -> S : logIn(username, password)
-S --> Employee : loginOK(role)
+S --> Employee : loginOK()
 Employee -> S : showShiftSchedule()
 S --> Employee : shiftSchedule
 Employee -> S : requestShiftSwap(shiftId, otherEmployeeId)
@@ -82,7 +82,7 @@ participant ":System" as S
 
 Owner -> S : logIn(username, password)
 alt valid login
-    S --> Owner : loginOK(role)
+    S --> Owner : loginOK()
     Owner -> S : showAvailableShifts()
     S --> Owner : list of available shifts
     loop for each shift to assign
@@ -115,7 +115,7 @@ actor Employee
 participant ":System" as S
 
 Employee -> S : logIn(username, password)
-S --> Employee : loginOK(role)
+S --> Employee : loginOK()
 Employee -> S : showShiftSchedule()
 S --> Employee : shiftSchedule
 Employee -> S : cancelShift(shiftId, reason)
@@ -148,7 +148,7 @@ participant ":System" as S
 
 User -> S : logIn(username, password)
 alt valid login
-    S --> User : loginOK(role, startPage)
+    S --> User : loginOK(startPage)
 else invalid login
     S --> User : error(wrong username or password)
 end
@@ -195,7 +195,7 @@ actor "Employee/Owner" as User
 participant ":System" as S
 
 User -> S : logIn(username, password)
-S --> User : loginOK(role)
+S --> User : loginOK()
 User -> S : showAvailableShifts()
 alt available shifts exist
     S --> User : list of available shifts
@@ -227,7 +227,7 @@ actor "Employee/Owner" as User
 participant ":System" as S
 
 User -> S : logIn(username, password)
-S --> User : loginOK(role)
+S --> User : loginOK()
 User -> S : showShiftSchedule()
 S --> User : shiftSchedule
 User -> S : addEmployee(name, contactInfo)
@@ -257,7 +257,7 @@ actor Owner
 participant ":System" as S
 
 Owner -> S : logIn(username, password)
-S --> Owner : loginOK(role)
+S --> Owner : loginOK()
 Owner -> S : showShiftSchedule()
 S --> Owner : shiftSchedule with assigned employees
 Owner -> S : removeEmployee(employeeId)
@@ -290,10 +290,10 @@ participant ":System" as S
 
 Owner -> S : logInAsAdmin(username, password)
 alt valid admin
-    S --> Owner : loginOK(adminRole)
+    S --> Owner : loginOK(admin)
     Owner -> S : showAdminOptions()
     S --> Owner : list of admin functions
-else admin does not exist / wrong role
+else admin does not exist
     S --> Owner : error(no admin access)
 end
 @enduml
@@ -317,7 +317,7 @@ actor Owner
 participant ":System" as S
 
 Owner -> S : logInAsAdmin(username, password)
-S --> Owner : loginOK(adminRole)
+S --> Owner : loginOK(admin)
 Owner -> S : showAdminOptions()
 S --> Owner : list of admin functions
 Owner -> S : getEmployeeList()
@@ -353,10 +353,10 @@ actor Owner
 participant ":System" as S
 
 Owner -> S : logInAsAdmin(username, password)
-S --> Owner : loginOK(adminRole)
+S --> Owner : loginOK(admin)
 Owner -> S : showAdminOptions()
 S --> Owner : list of admin functions
-Owner -> S : createEmployeeLogin(fullName, username, password, role)
+Owner -> S : createEmployeeLogin(fullName, username, password)
 alt information valid
     S --> Owner : confirmation(employee created with login)
 else invalid information / username exists
@@ -383,7 +383,7 @@ actor "Employee/Owner" as User
 participant ":System" as S
 
 User -> S : logIn(username, password)
-S --> User : loginOK(role)
+S --> User : loginOK()
 User -> S : showShift()
 S --> User : current shift
 User -> S : startShift(shiftId)
@@ -410,7 +410,7 @@ actor "Employee/Owner" as User
 participant ":System" as S
 
 User -> S : logIn(username, password)
-S --> User : loginOK(role)
+S --> User : loginOK()
 User -> S : showShift()
 S --> User : ongoing shift
 User -> S : stopShift(shiftId)
