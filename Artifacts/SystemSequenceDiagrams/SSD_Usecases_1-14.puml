@@ -1,0 +1,419 @@
+@startuml UC1
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC1: Show the shift schedule
+actor Employee
+participant ":System" as S
+
+Employee -> S : logIn(username, password)
+alt valid login
+    S --> Employee : loginOK(role)
+    Employee -> S : showShiftSchedule()
+    S --> Employee : shiftSchedule
+    Employee -> S : logOut()
+    S --> Employee : loggedOut
+else invalid login
+    S --> Employee : error(invalid login)
+end
+@enduml
+
+@startuml UC2
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC2: Swap shift with another employee
+actor Employee
+participant ":System" as S
+
+Employee -> S : logIn(username, password)
+S --> Employee : loginOK(role)
+Employee -> S : showShiftSchedule()
+S --> Employee : shiftSchedule
+Employee -> S : requestShiftSwap(shiftId, otherEmployeeId)
+alt swap request sent
+    S --> Employee : confirmation(request sent)
+    Employee -> S : showShiftSchedule()
+    S --> Employee : updated shiftSchedule
+else request failed
+    S --> Employee : error(swap could not be sent)
+end
+Employee -> S : logOut()
+S --> Employee : loggedOut
+@enduml
+
+@startuml UC3
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC3: Assign shifts
+actor Owner
+participant ":System" as S
+
+Owner -> S : logIn(username, password)
+alt valid login
+    S --> Owner : loginOK(role)
+    Owner -> S : showAvailableShifts()
+    S --> Owner : list of available shifts
+    loop for each shift to assign
+        Owner -> S : assignShift(shiftId, employeeId)
+        S --> Owner : confirmation(shift assigned)
+    end
+    Owner -> S : logOut()
+    S --> Owner : loggedOut
+else invalid login
+    S --> Owner : error(invalid login)
+end
+@enduml
+
+@startuml UC4
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC4: Cancel shift
+actor Employee
+participant ":System" as S
+
+Employee -> S : logIn(username, password)
+S --> Employee : loginOK(role)
+Employee -> S : showShiftSchedule()
+S --> Employee : shiftSchedule
+Employee -> S : cancelShift(shiftId, reason)
+alt cancellation possible
+    S --> Employee : confirmation(shift released as available)
+else cancellation not possible
+    S --> Employee : error(shift is kept)
+end
+Employee -> S : logOut()
+S --> Employee : loggedOut
+@enduml
+
+@startuml UC5
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC5: Log in
+actor "Employee/Owner" as User
+participant ":System" as S
+
+User -> S : logIn(username, password)
+alt valid login
+    S --> User : loginOK(role, startPage)
+else invalid login
+    S --> User : error(wrong username or password)
+end
+@enduml
+
+@startuml UC6
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC6: Log out
+actor "Employee/Owner" as User
+participant ":System" as S
+
+User -> S : logOut()
+S --> User : loggedOut(login screen)
+@enduml
+
+@startuml UC7
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC7: See available shifts
+actor "Employee/Owner" as User
+participant ":System" as S
+
+User -> S : logIn(username, password)
+S --> User : loginOK(role)
+User -> S : showAvailableShifts()
+alt available shifts exist
+    S --> User : list of available shifts
+    opt user wants to take a shift
+        User -> S : takeShift(shiftId)
+        S --> User : confirmation(shift assigned)
+    end
+else no available shifts
+    S --> User : no available shifts
+end
+@enduml
+
+@startuml UC8
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC8: Add new employee to the shift schedule
+actor "Employee/Owner" as User
+participant ":System" as S
+
+User -> S : logIn(username, password)
+S --> User : loginOK(role)
+User -> S : showShiftSchedule()
+S --> User : shiftSchedule
+User -> S : addEmployee(name, contactInfo)
+alt information valid
+    S --> User : confirmation(employee saved)
+else invalid information / not saved
+    S --> User : error(employee not saved)
+end
+@enduml
+
+@startuml UC9
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC9: Remove existing employee from the shift schedule
+actor Owner
+participant ":System" as S
+
+Owner -> S : logIn(username, password)
+S --> Owner : loginOK(role)
+Owner -> S : showShiftSchedule()
+S --> Owner : shiftSchedule with assigned employees
+Owner -> S : removeEmployee(employeeId)
+S --> Owner : request for confirmation
+Owner -> S : confirmRemoval(employeeId)
+alt removal succeeded
+    S --> Owner : confirmation(employee removed)
+else connection error
+    S --> Owner : error(employee stays on the schedule)
+end
+@enduml
+
+@startuml UC10
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC10: Log in as admin user
+actor Owner
+participant ":System" as S
+
+Owner -> S : logInAsAdmin(username, password)
+alt valid admin
+    S --> Owner : loginOK(adminRole)
+    Owner -> S : showAdminOptions()
+    S --> Owner : list of admin functions
+else admin does not exist / wrong role
+    S --> Owner : error(no admin access)
+end
+@enduml
+
+@startuml UC11
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC11: Edit employee information
+actor Owner
+participant ":System" as S
+
+Owner -> S : logInAsAdmin(username, password)
+S --> Owner : loginOK(adminRole)
+Owner -> S : showAdminOptions()
+S --> Owner : list of admin functions
+Owner -> S : getEmployeeList()
+S --> Owner : list of employees
+Owner -> S : selectEmployee(employeeId)
+S --> Owner : employeeInformation
+Owner -> S : editEmployee(employeeId, newData)
+alt data valid and permissions OK
+    S --> Owner : confirmation(data saved)
+else invalid data or missing permissions
+    S --> Owner : error(change not saved)
+end
+Owner -> S : logOut()
+S --> Owner : loggedOut
+@enduml
+
+@startuml UC12
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC12: Create login for employee
+actor Owner
+participant ":System" as S
+
+Owner -> S : logInAsAdmin(username, password)
+S --> Owner : loginOK(adminRole)
+Owner -> S : showAdminOptions()
+S --> Owner : list of admin functions
+Owner -> S : createEmployeeLogin(fullName, username, password, role)
+alt information valid
+    S --> Owner : confirmation(employee created with login)
+else invalid information / username exists
+    S --> Owner : error(login not created)
+end
+@enduml
+
+@startuml UC13
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC13: Start shift
+actor "Employee/Owner" as User
+participant ":System" as S
+
+User -> S : logIn(username, password)
+S --> User : loginOK(role)
+User -> S : showShift()
+S --> User : current shift
+User -> S : startShift(shiftId)
+S --> User : confirmation(shift started, startTime)
+note right of S : Alternatively the shift starts\nautomatically at the scheduled time
+@enduml
+
+@startuml UC14
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC14: Stop shift
+actor "Employee/Owner" as User
+participant ":System" as S
+
+User -> S : logIn(username, password)
+S --> User : loginOK(role)
+User -> S : showShift()
+S --> User : ongoing shift
+User -> S : stopShift(shiftId)
+S --> User : confirmation(shift stopped, hoursWorked)
+note right of S : Alternatively the shift stops\nautomatically at a given time
+@enduml

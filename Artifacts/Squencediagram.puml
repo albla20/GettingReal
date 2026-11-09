@@ -1,10 +1,17 @@
 @startuml UC1_View_Schedule
 hide footbox
 autonumber
+<<<<<<< HEAD
 title UC1: View Schedule
 actor Employee #white
 participant "User Interface" as UI #white
 participant " System" as System #white
+=======
+title UC1: View Schedule 
+actor Employee #White
+participant "User Interface" as UI
+participant "Shift System" as System
+>>>>>>> 9314e48aa5291b8e6a3a2a46145d878aecd12123
 Employee -> UI:  Select "View Schedule"
 UI -> System:  Request employee schedule
 System --> UI:  Return schedule data
