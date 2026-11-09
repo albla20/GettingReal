@@ -91,11 +91,15 @@
 - Ejer logger ind
 - Systemet validerer om login er korrekt
 - Systemet viser et overblik over tilgængelige vagter
-- Medarbejder kan logge ud
+- Ejer vælger medarbejder
+- Systemet viser mulige vagter
+- Ejer vælger en vagt til den medarbejder
+- systemet validerer at vagten er tildelt
+- Ejer kan logge ud
 
 **Alternative Scenarier:**
 
--
+- Muligt at medarbejder selv kan tildele sig en vagt.
 
 **Efter-betingelser:**
 
@@ -212,7 +216,7 @@
 
 **Efter-betingelser:**
 
-- Medarbejder har taget en tilgængelig vagt
+- Medarbejder kan se tilgængelige vagter
 
 ---
 
