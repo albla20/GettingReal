@@ -2,9 +2,9 @@
 hide footbox
 autonumber
 title UC1: View Schedule
-actor Employee
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Employee #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Employee -> UI:  Select "View Schedule"
 UI -> System:  Request employee schedule
 System --> UI:  Return schedule data
@@ -12,12 +12,12 @@ UI --> Employee:  Display schedule
 @enduml
 
 @startuml UC2_Swap_Shift
-hide footbox
+hide footbox 
 autonumber
 title UC2: Swap Shift with Another Employee
-actor Employee
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Employee #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Employee -> UI:  Select "Swap Shift"
 UI -> System:  Request shift swap
 System --> UI:  Validate and confirm request
@@ -28,9 +28,9 @@ UI --> Employee:  Display updated schedule
 hide footbox
 autonumber
 title UC3: Assign Shifts
-actor Owner
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Owner #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Owner -> UI:  View available shifts
 UI -> System:  Fetch available shifts
 System --> UI:  Return available shifts
@@ -44,9 +44,9 @@ UI --> Owner:  Display updated schedule
 hide footbox
 autonumber
 title UC4: Release Shift
-actor Employee
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Employee #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Employee -> UI:  Select shift to release
 UI -> System:  Post shift as available
 System --> UI:  Confirm shift released
@@ -57,9 +57,9 @@ UI --> Employee:  Display updated status
 hide footbox
 autonumber
 title UC5: Log In
-actor "Employee / Owner" as User
-participant "User Interface" as UI
-participant "Shift System" as System
+actor "Employee / Owner" as User #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 User -> UI:  Open app & select "Log In"
 User -> UI:  Enter credentials
 UI -> System:  Validate credentials
@@ -76,9 +76,9 @@ end
 hide footbox
 autonumber
 title UC6: Log Out
-actor "Employee / Owner" as User
-participant "User Interface" as UI
-participant "Shift System" as System
+actor "Employee / Owner" as User #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 User -> UI:  Click account icon
 User -> UI:  Click "Log Out"
 UI -> System:  Terminate session
@@ -90,9 +90,9 @@ UI --> User:  Redirect to login screen
 hide footbox
 autonumber
 title UC7: View Available Shifts
-actor Employee
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Employee #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Employee -> UI:  Click "Available Shifts" tab
 UI -> System:  Request open shifts
 System --> UI:  Return open shifts
@@ -103,9 +103,9 @@ UI --> Employee:  Display available shifts
 hide footbox
 autonumber
 title UC8: Add New Employee to Schedule
-actor Owner
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Owner #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Owner -> UI:  Add employee details to schedule
 UI -> System:  Save employee schedule assignment
 System --> UI:  Confirm saved assignment
@@ -116,9 +116,9 @@ UI --> Owner:  Display updated schedule
 hide footbox
 autonumber
 title UC9: Remove Existing Employee from Schedule
-actor Owner
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Owner #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Owner -> UI:  Select employee to remove
 Owner -> UI:  Confirm removal
 UI -> System:  Remove employee from schedule
@@ -135,11 +135,11 @@ end
 hide footbox
 autonumber
 title UC10: Log In as Admin
-actor Owner
-participant "User Interface" as UI
-participant "Shift System" as System
+actor Owner #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Owner -> UI:  Enter admin credentials
-UI -> System:  Validate admin credentials
+UI -> System:  Validate credentials
 System --> UI:  Grant admin privileges
 UI --> Owner:  Display admin dashboard
 @enduml
@@ -148,9 +148,9 @@ UI --> Owner:  Display admin dashboard
 hide footbox
 autonumber
 title UC11: Edit Employee Information
-actor "Owner (Admin)" as Owner
-participant "User Interface" as UI
-participant "Shift System" as System
+actor "Owner (Admin)" as Owner #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Owner -> UI:  Select employee from list
 UI -> System:  Fetch employee details
 System --> UI:  Display details
@@ -164,11 +164,11 @@ UI --> Owner:  Display updated info
 hide footbox
 autonumber
 title UC12: Create Employee Login
-actor "Owner (Admin)" as Owner
-participant "User Interface" as UI
-participant "Shift System" as System
+actor "Owner (Admin)" as Owner #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 Owner -> UI:  Select "Create New User Login"
-Owner -> UI:  Enter full name & permissions
+Owner -> UI:  Enter full name & information
 UI -> System:  Register new user account
 System --> UI:  Confirm user creation
 UI --> Owner:  Display success notification
@@ -178,9 +178,9 @@ UI --> Owner:  Display success notification
 hide footbox
 autonumber
 title UC13: Start Shift
-actor "Employee / Owner" as User
-participant "User Interface" as UI
-participant "Shift System" as System
+actor "Employee / Owner" as User #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 User -> UI:  Select current shift
 User -> UI:  Click "Start Shift"
 UI -> System:  Record start timestamp
@@ -192,9 +192,9 @@ UI --> User:  Display active timer
 hide footbox
 autonumber
 title UC14: Stop Shift
-actor "Employee / Owner" as User
-participant "User Interface" as UI
-participant "Shift System" as System
+actor "Employee / Owner" as User #white
+participant "User Interface" as UI #white
+participant " System" as System #white
 User -> UI:  Select active shift
 User -> UI:  Click "Stop Shift"
 UI -> System:  Record end timestamp & calculate total hours
