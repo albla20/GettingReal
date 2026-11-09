@@ -3,40 +3,10 @@ skinparam classAttributeIconSize 0
 skinparam linetype ortho
 hide methods
 hide circle
-
-class Workshop {
-  name
-}
-
 abstract class User {
   fullName
   username
   password
-  active
-}
-
-class Employee
-class Owner
-
-note right of Owner
-  Peter Pedal
-end note
-
-class Role {
-  name
-}
-
-note right of Role
-  Employee / Admin
-end note
-
-class Session {
-  loggedInAt
-  loggedOutAt
-}
-
-class ShiftSchedule {
-  period
 }
 
 class Shift {
@@ -80,14 +50,11 @@ class TimeRegistration {
 User <|-- Employee
 User <|-- Owner
 
-Workshop "1" o-- "1" Owner : owned by
-Workshop "1" o-- "0..*" Employee : employs
-Workshop "1" *-- "1" ShiftSchedule : has
-
-User "0..*" -- "1..*" Role : has
 User "1" -- "0..*" Session : starts
 
-ShiftSchedule "1" *-- "0..*" Shift : contains
+Owner "1" -- "0..*" Employee : manages
+
+ShiftSchedule "1" -- "0..*" Shift : contains
 Owner "1" -- "0..*" Shift : assigns
 Employee "0..1" -- "0..*" Shift : works
 
