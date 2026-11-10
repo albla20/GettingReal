@@ -16,7 +16,6 @@ class Vagt {
   Dato
   PlanlagtStart
   PlanlagtSlut
-  status
 }
 
 class VagtBytteAnmodning {
@@ -27,6 +26,7 @@ class VagtBytteAnmodning {
 class VagtFrigivelse {
   Årsag
   FrigivetDato
+  Status
 }
 
 VagtBytteAnmodning "0..*" -- "1" Vagt
