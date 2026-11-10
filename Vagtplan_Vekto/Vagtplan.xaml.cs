@@ -25,6 +25,7 @@ namespace Vagtplan_Vekto
 
         private void BtnBackToMain_Click(object sender, RoutedEventArgs e)
         {
+            //tilbage til hovedmenuen
             MainWindow main = new MainWindow($"");
             main.Show();
             this.Close();
