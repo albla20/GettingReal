@@ -10,17 +10,16 @@ namespace VektoWorkshop.Services
 
         public UserFileService()
         {
+            string projectFolder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..","..",".."));
+
             // Find mappen, hvor brugerdata skal gemmes
-            string folder = Path.Combine(
-                Environment.GetFolderPath(
-                    Environment.SpecialFolder.LocalApplicationData),
-                "VektoWorkshop");
+            string dataFolder = Path.Combine(projectFolder, "Data");
 
             // Opret mappen, hvis den ikke findes
-            Directory.CreateDirectory(folder);
+            Directory.CreateDirectory(dataFolder);
 
             // Filen, hvor brugerne gemmes
-            filePath = Path.Combine(folder, "users.txt");
+            filePath = Path.Combine(dataFolder, "users.txt");
 
             // Opret en testbruger, hvis filen ikke findes
             if (!File.Exists(filePath))
