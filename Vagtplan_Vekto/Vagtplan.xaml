@@ -12,7 +12,6 @@
         FontFamily="Segoe UI">
 
     <Window.Resources>
-        <!-- Farver & Stilarter -->
         <SolidColorBrush x:Key="DarkTextBrush" Color="#1E1E1E"/>
         <SolidColorBrush x:Key="SubtleTextBrush" Color="#666666"/>
         <SolidColorBrush x:Key="AccentYellowBrush" Color="#E59400"/>
@@ -20,7 +19,6 @@
         <SolidColorBrush x:Key="BorderBrush" Color="#D9D5CB"/>
         <SolidColorBrush x:Key="ShiftBgBrush" Color="#F4F2EC"/>
 
-        <!-- Kort-stil til ugedage -->
         <Style x:Key="DayCardStyle" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource CardBgBrush}"/>
             <Setter Property="CornerRadius" Value="8"/>
@@ -29,7 +27,6 @@
             <Setter Property="Padding" Value="10"/>
         </Style>
 
-        <!-- Stil til individuelle vagtkort -->
         <Style x:Key="ShiftItemStyle" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource ShiftBgBrush}"/>
             <Setter Property="CornerRadius" Value="6"/>
@@ -39,7 +36,6 @@
             <Setter Property="BorderBrush" Value="{StaticResource AccentYellowBrush}"/>
         </Style>
 
-        <!-- Knap-stil -->
         <Style TargetType="Button">
             <Setter Property="Background" Value="{StaticResource DarkTextBrush}"/>
             <Setter Property="Foreground" Value="White"/>
@@ -62,30 +58,21 @@
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Top Header -->
             <RowDefinition Height="Auto"/>
-            <!-- Uge Status -->
             <RowDefinition Height="*"/>
-            <!-- Skema med ugedage -->
             <RowDefinition Height="Auto"/>
-            <!-- Bunden: Medarbejderoversigt -->
         </Grid.RowDefinitions>
 
-        <!-- 1. TOP HEADER MED TILBAGE-KNAP -->
+        <!-- Header med logo -->
         <Border Grid.Row="0" Background="#FFFFFF" CornerRadius="8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="15,10" Margin="0,0,0,15">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
-                    <!-- Tilbage-knap -->
                     <ColumnDefinition Width="Auto"/>
-                    <!-- Logo -->
                     <ColumnDefinition Width="*"/>
-                    <!-- Titel -->
                     <ColumnDefinition Width="Auto"/>
-                    <!-- Handlingsknapper -->
                 </Grid.ColumnDefinitions>
 
-                <!-- Tilbage til MainWindow knap -->
                 <Button x:Name="BtnBackToMain" 
                         Grid.Column="0" 
                         Content="← Hovedmenu" 
@@ -95,7 +82,6 @@
                         Padding="10,6"
                         Click="BtnBackToMain_Click"/>
 
-                <!-- Vekto Logo -->
                 <Image Grid.Column="1" 
                        Source="/Assets/vekto-logo.png" 
                        Height="50" 
@@ -103,13 +89,11 @@
                        RenderOptions.BitmapScalingMode="HighQuality"
                        VerticalAlignment="Center"/>
 
-                <!-- Titel -->
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                     <TextBlock Text="VEKTO-UGEPLAN" FontSize="22" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}"/>
                     <TextBlock Text="Bicycle Workshop • Værkstedsvagter" FontSize="12" Foreground="{StaticResource SubtleTextBrush}"/>
                 </StackPanel>
 
-                <!-- Uge-navigation & Ny Vagt -->
                 <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="&lt; Forrige" Background="Transparent" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,5,0"/>
                     <Button Content="Næste &gt;" Background="{StaticResource DarkTextBrush}" Margin="0,0,10,0"/>
@@ -118,7 +102,6 @@
             </Grid>
         </Border>
 
-        <!-- 2. UGE STATUS -->
         <Grid Grid.Row="1" Margin="5,0,5,10">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="Uge 46 - Vagtplan" FontSize="16" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}" VerticalAlignment="Center"/>
@@ -126,7 +109,7 @@
             </StackPanel>
         </Grid>
 
-        <!-- 3. UGEDAGE OG CYKELMEKANIKERE (GRID) -->
+        <!-- Skema -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -139,7 +122,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- MANDAG -->
+                <!-- Mandag -->
                 <Border Grid.Column="0" Style="{StaticResource DayCardStyle}" Margin="3">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
@@ -174,7 +157,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <!-- TIRSDAG -->
+                <!-- Tirsdag -->
                 <Border Grid.Column="1" Style="{StaticResource DayCardStyle}" Margin="3">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
@@ -209,7 +192,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <!-- ONSDAG -->
+                <!-- Onsdag -->
                 <Border Grid.Column="2" Style="{StaticResource DayCardStyle}" Margin="3">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
@@ -244,7 +227,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <!-- TORSDAG -->
+                <!-- Torsdag -->
                 <Border Grid.Column="3" Style="{StaticResource DayCardStyle}" Margin="3">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
@@ -279,7 +262,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <!-- FREDAG -->
+                <!-- Fredag -->
                 <Border Grid.Column="4" Style="{StaticResource DayCardStyle}" Margin="3">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
@@ -314,7 +297,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <!-- LØRDAG -->
+                <!-- Lørdag -->
                 <Border Grid.Column="5" Style="{StaticResource DayCardStyle}" Margin="3">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
@@ -349,7 +332,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <!-- SØNDAG -->
+                <!-- Søndag -->
                 <Border Grid.Column="6" Style="{StaticResource DayCardStyle}" Margin="3" Opacity="0.6">
                     <StackPanel>
                         <TextBlock Text="Søndag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
@@ -362,7 +345,7 @@
             </Grid>
         </ScrollViewer>
 
-        <!-- 4. MEDARBEJDER OVERBLIK I BUNDEN -->
+        <!-- Bundpanel -->
         <Border Grid.Row="3" Background="#FFFFFF" CornerRadius="6" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="10" Margin="0,10,0,0">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                 <TextBlock Text="Værkstedsteamets timer i ugen:" FontWeight="Bold" Margin="0,0,15,0" VerticalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
