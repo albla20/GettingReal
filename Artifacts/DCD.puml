@@ -1,0 +1,80 @@
+@startuml Vekto_DCD
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam ranksep 80
+skinparam nodesep 80
+hide circle
+
+enum SwapStatus {
+  SENT
+  ACCEPTED
+  REJECTED
+}
+
+enum ReleaseStatus {
+  PENDING
+  RELEASED
+  TAKEN_OVER
+}
+
+enum Reason {
+  UNAVAILABLE
+  SICK
+}
+
+abstract class User {
+  - firstName : String
+  - lastName : String
+  - username : String
+  - password : String
+  - role : string
+  --
+  + logIn(username : String, password : String) : boolean
+  + logOut() : void
+  + getShiftSchedule() : List<Shift>
+  + getAvailableShifts() : List<Shift>
+  + takeShift(shift : Shift) : void
+  + role(isadmin) : boolean
+}
+
+class Shift {
+  - date : LocalDate
+  - plannedStart : LocalTime
+  - plannedEnd : LocalTime
+  --
+  + isAvailable() : boolean
+  + assignUser(user : User) : void
+  + removeUser() : void
+  + release(reason : Reason) : ShiftRelease
+}
+
+class ShiftSwapRequest {
+  - requestedAt : LocalDateTime
+  - status : SwapStatus
+  --
+  + send() : void
+  + accept() : void
+  + reject() : void
+}
+
+class ShiftRelease {
+  - reason : Reason
+  - releasedAt : LocalDateTime
+  - status : ReleaseStatus
+  --
+  + updateStatus(status : ReleaseStatus) : void
+}
+
+Shift "0..*" --> "0..1" User : user
+
+ShiftSwapRequest "0..*" --> "1" Shift : shift
+ShiftSwapRequest "0..*" --> "1" User : requester
+ShiftSwapRequest "0..*" --> "1" User : colleague
+
+ShiftRelease "0..*" --> "1" Shift : shift
+ShiftRelease "0..*" --> "1" User : releasedBy
+
+ShiftSwapRequest ..> SwapStatus
+ShiftRelease ..> ReleaseStatus
+ShiftRelease ..> Reason
+@enduml
