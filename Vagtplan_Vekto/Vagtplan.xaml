@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Vagtplan_Vekto"
         mc:Ignorable="d"
-        Title="Vagtplan - Vekto Bicycle Workshop" 
+        Title="Vagtplan" 
         Height="720" Width="1150"
         MinHeight="600" MinWidth="900"
         Background="#FFF8F7F3"
