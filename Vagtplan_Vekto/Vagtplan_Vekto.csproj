@@ -8,4 +8,16 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Vekto Bicycle Workshop.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\vekto-logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\" />
+  </ItemGroup>
+
 </Project>

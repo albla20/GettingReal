@@ -1,0 +1,419 @@
+@startuml UC1
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC1: Vis vagtplanen
+actor Medarbejder
+participant ":System" as S
+
+Medarbejder -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Medarbejder : loginOK
+    Medarbejder -> S : visVagtplan()
+    S --> Medarbejder : vagtplan
+    Medarbejder -> S : logUd()
+    S --> Medarbejder : loggetUd
+else ugyldigt login
+    S --> Medarbejder : fejl(ugyldigt login)
+end
+@enduml
+
+@startuml UC2
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC2: Byt vagt med en anden medarbejder
+actor Medarbejder
+participant ":System" as S
+
+Medarbejder -> S : logInd(brugernavn, kode)
+S --> Medarbejder : loginOK
+Medarbejder -> S : visVagtplan()
+S --> Medarbejder : vagtplan
+Medarbejder -> S : anmodOmVagtbytte(vagtId, andenMedarbejderId)
+alt bytteanmodning sendt
+    S --> Medarbejder : bekræftelse(anmodning sendt)
+    Medarbejder -> S : visVagtplan()
+    S --> Medarbejder : opdateret vagtplan
+else anmodning mislykkedes
+    S --> Medarbejder : fejl(bytte kunne ikke sendes)
+end
+Medarbejder -> S : logUd()
+S --> Medarbejder : loggetUd
+@enduml
+
+@startuml UC3
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC3: Tildel vagter
+actor Ejer
+participant ":System" as S
+
+Ejer -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Ejer : loginOK
+    Ejer -> S : visTilgængeligeVagter()
+    S --> Ejer : liste af ledige vagter
+    loop for hver vagt der skal tildeles
+        Ejer -> S : tildelVagt(vagtId, medarbejderId)
+        S --> Ejer : bekræftelse(vagt tildelt)
+    end
+    Ejer -> S : logUd()
+    S --> Ejer : loggetUd
+else ugyldigt login
+    S --> Ejer : fejl(ugyldigt login)
+end
+@enduml
+
+@startuml UC4
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC4: Afmeld vagt
+actor Medarbejder
+participant ":System" as S
+
+Medarbejder -> S : logInd(brugernavn, kode)
+S --> Medarbejder : loginOK
+Medarbejder -> S : visVagtplan()
+S --> Medarbejder : vagtplan
+Medarbejder -> S : afmeldVagt(vagtId, årsag)
+alt afmelding mulig
+    S --> Medarbejder : bekræftelse(vagt lagt op som ledig)
+else afmelding ikke mulig
+    S --> Medarbejder : fejl(vagten beholdes)
+end
+Medarbejder -> S : logUd()
+S --> Medarbejder : loggetUd
+@enduml
+
+@startuml UC5
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC5: Log ind
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logInd(brugernavn, kode)
+alt gyldigt login
+    S --> Bruger : loginOK(startside)
+else ugyldigt login
+    S --> Bruger : fejl(forkert brugernavn eller kode)
+end
+@enduml
+
+@startuml UC6
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC6: Log ud
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logUd()
+S --> Bruger : loggetUd(login-skærm)
+@enduml
+
+@startuml UC7
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC7: Se tilgængelige vagter
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visTilgængeligeVagter()
+alt der findes ledige vagter
+    S --> Bruger : liste af tilgængelige vagter
+    opt bruger vil tage en vagt
+        Bruger -> S : tagVagt(vagtId)
+        S --> Bruger : bekræftelse(vagt tildelt)
+    end
+else ingen ledige vagter
+    S --> Bruger : ingen tilgængelige vagter
+end
+@enduml
+
+@startuml UC8
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC8: Tilføj ny medarbejder til vagtplanen
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visVagtplan()
+S --> Bruger : vagtplan
+Bruger -> S : tilføjMedarbejder(navn, kontaktinfo)
+alt oplysninger gyldige
+    S --> Bruger : bekræftelse(medarbejder gemt)
+else ugyldige oplysninger / ikke gemt
+    S --> Bruger : fejl(medarbejder ikke gemt)
+end
+@enduml
+
+@startuml UC9
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC9: Fjern eksisterende medarbejder fra vagtplanen
+actor Ejer
+participant ":System" as S
+
+Ejer -> S : logInd(brugernavn, kode)
+S --> Ejer : loginOK
+Ejer -> S : visVagtplan()
+S --> Ejer : vagtplan med tildelte medarbejdere
+Ejer -> S : fjernMedarbejder(medarbejderId)
+S --> Ejer : anmodning om bekræftelse
+Ejer -> S : bekræftFjernelse(medarbejderId)
+alt fjernelse lykkedes
+    S --> Ejer : bekræftelse(medarbejder fjernet)
+else forbindelsesfejl
+    S --> Ejer : fejl(medarbejder bevares på vagtplanen)
+end
+@enduml
+
+@startuml UC10
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC10: Log ind som admin bruger
+actor Ejer
+participant ":System" as S
+
+Ejer -> S : logIndSomAdmin(brugernavn, kode)
+alt gyldig admin
+    S --> Ejer : loginOK
+    Ejer -> S : visAdminMuligheder()
+    S --> Ejer : liste af admin-funktioner
+else admin findes ikke / ingen adgang
+    S --> Ejer : fejl(ingen adgang som admin)
+end
+@enduml
+
+@startuml UC11
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC11: Redigerer information om medarbejder
+actor Ejer
+participant ":System" as S
+
+Ejer -> S : logIndSomAdmin(brugernavn, kode)
+S --> Ejer : loginOK
+Ejer -> S : visAdminMuligheder()
+S --> Ejer : liste af admin-funktioner
+Ejer -> S : hentMedarbejderliste()
+S --> Ejer : liste over medarbejdere
+Ejer -> S : vælgMedarbejder(medarbejderId)
+S --> Ejer : medarbejderinformation
+Ejer -> S : redigerMedarbejder(medarbejderId, nyeData)
+alt data gyldig og rettigheder OK
+    S --> Ejer : bekræftelse(data gemt)
+else forkerte data eller manglende rettigheder
+    S --> Ejer : fejl(ændring ikke gemt)
+end
+Ejer -> S : logUd()
+S --> Ejer : loggetUd
+@enduml
+
+@startuml UC12
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC12: Opret login til medarbejder
+actor Ejer
+participant ":System" as S
+
+Ejer -> S : logIndSomAdmin(brugernavn, kode)
+S --> Ejer : loginOK
+Ejer -> S : visAdminMuligheder()
+S --> Ejer : liste af admin-funktioner
+Ejer -> S : opretMedarbejderLogin(fuldtNavn, brugernavn, kode)
+alt oplysninger gyldige
+    S --> Ejer : bekræftelse(medarbejder oprettet med login)
+else ugyldige oplysninger / brugernavn findes
+    S --> Ejer : fejl(login ikke oprettet)
+end
+@enduml
+
+@startuml UC13
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC13: Start vagt
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visVagt()
+S --> Bruger : dagens vagt
+Bruger -> S : startVagt(vagtId)
+S --> Bruger : bekræftelse(vagt startet, starttidspunkt)
+note right of S : Alternativt starter vagten\nautomatisk på det planlagte tidspunkt
+@enduml
+
+@startuml UC14
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam ArrowColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+title SSD UC14: Stop vagt
+actor "Medarbejder/Ejer" as Bruger
+participant ":System" as S
+
+Bruger -> S : logInd(brugernavn, kode)
+S --> Bruger : loginOK
+Bruger -> S : visVagt()
+S --> Bruger : igangværende vagt
+Bruger -> S : stopVagt(vagtId)
+S --> Bruger : bekræftelse(vagt stoppet, antal timer)
+note right of S : Alternativt stopper vagten\nautomatisk på et givent tidspunkt
+@enduml

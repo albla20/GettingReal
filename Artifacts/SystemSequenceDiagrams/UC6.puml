@@ -1,8 +1,0 @@
-@startuml UC6
-title SSD UC6: Log ud
-actor "Medarbejder/Ejer" as Bruger
-participant ":System" as S
-
-Bruger -> S : logUd()
-S --> Bruger : loggetUd(login-skærm)
-@enduml
