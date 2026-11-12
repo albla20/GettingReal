@@ -48,6 +48,7 @@ UI -> System: FetchAvailableShifts()
 activate System
 System -->> UI: availableShifts
 deactivate System
+System -[#transparent]->> UI:
 deactivate UI
 
 [-> UI: AssignShiftToEmployee(shiftId, employeeId)
@@ -215,6 +216,7 @@ UI -> System: FetchEmployeeDetails(employeeId)
 activate System
 System -->> UI: employeeDetails
 deactivate System
+System -[#transparent]->> UI:
 deactivate UI
 
 [-> UI: EditDataAndClickSave(updatedData)
