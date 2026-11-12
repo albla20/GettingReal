@@ -5,21 +5,16 @@ skinparam ranksep 80
 skinparam nodesep 80
 hide circle
 
-enum SwapStatus {
+enum SwapStatus <<enumeration>> {
   SENT
   ACCEPTED
   REJECTED
 }
 
-enum ReleaseStatus {
+enum ReleaseStatus <<enumeration>> { 
   PENDING
   RELEASED
   TAKEN_OVER
-}
-
-enum Reason {
-  UNAVAILABLE
-  SICK
 }
 
 abstract class User {
@@ -74,7 +69,6 @@ ShiftSwapRequest "0..*" --> "1" User : colleague
 ShiftRelease "0..*" --> "1" Shift : shift
 ShiftRelease "0..*" --> "1" User : releasedBy
 
-ShiftSwapRequest ..> SwapStatus
-ShiftRelease ..> ReleaseStatus
-ShiftRelease ..> Reason
+ShiftSwapRequest .. SwapStatus
+ShiftRelease .. ReleaseStatus
 @enduml
