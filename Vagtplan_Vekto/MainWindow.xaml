@@ -8,6 +8,10 @@
         Background="#F3F4F6">
 
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="49*"/>
+            <ColumnDefinition Width="167*"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="110"/>
             <RowDefinition Height="*"/>
@@ -15,7 +19,7 @@
 
         <!-- Header med logo -->
         <Border Grid.Row="0"
-                Background="#F8F7F3">
+                Background="#F8F7F3" Grid.ColumnSpan="2">
 
             <DockPanel Margin="30,10">
 
@@ -35,7 +39,7 @@
         </Border>
 
         <!-- Indhold -->
-        <StackPanel Grid.Row="1" Margin="40">
+        <StackPanel Grid.Row="1" Margin="40,40,40,40" Grid.ColumnSpan="2">
 
             <TextBlock x:Name="WelcomeTextBlock"
                        Text="Velkommen!"
@@ -51,22 +55,33 @@
 
             <UniformGrid Columns="3">
 
-                <Border Background="White"
-                        Margin="5"
+                <!-- Knap til Vagtplan -->
+                <Button Margin="5"
                         Padding="25"
-                        CornerRadius="8">
-
+                        Background="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        HorizontalContentAlignment="Left"
+                        Click="VagtplanButton_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
                     <StackPanel>
                         <TextBlock Text="Vagtplan"
                                    FontSize="20"
                                    FontWeight="Bold"/>
 
-                        <TextBlock
-                            Text="Kommer senere"
-                            Foreground="Gray"
-                            Margin="0,15,0,0"/>
+                        <TextBlock Text="Se ugentlige vagter"
+                                   Foreground="Gray"
+                                   Margin="0,15,0,0"/>
                     </StackPanel>
-                </Border>
+                </Button>
 
                 <Border Background="White"
                         Margin="5"

@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Vagtplan_Vekto;
 
 namespace VektoWorkshop
 {
@@ -22,6 +23,15 @@ namespace VektoWorkshop
 
             loginWindow.Show();
 
+            this.Close();
+        }
+
+        private void VagtplanButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Åbner Vagtplan-vinduet og lukker MainWindow
+            Vagtplan vagtplanWindow = new Vagtplan();
+            Application.Current.MainWindow = vagtplanWindow;
+            vagtplanWindow.Show();
             this.Close();
         }
     }
