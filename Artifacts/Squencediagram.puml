@@ -1,9 +1,14 @@
 @startuml UC1_View_Schedule
 hide footbox
+<<<<<<< HEAD
 skinparam BoxPadding 10
 skinparam ParticipantPadding 10
+=======
+autonumber
+>>>>>>> ee05204ffe8ceb4eb5f5c634c6c2baa3262c1ca2
 title UC1: View Schedule
 participant "User Interface" as UI #white
+<<<<<<< HEAD
 participant "Shift System" as System #white
 
 [-> UI: SelectViewSchedule()
@@ -14,6 +19,13 @@ System -->> UI: scheduleData
 deactivate System
 UI -->>[: DisplaySchedule(scheduleData)
 deactivate UI
+=======
+participant " System" as System #white
+Employee -> UI:  Select "View Schedule"
+UI -> System:  Request employee schedule
+System --> UI:  Return schedule data
+UI --> Employee:  Display schedule
+>>>>>>> ee05204ffe8ceb4eb5f5c634c6c2baa3262c1ca2
 @enduml
 
 @startuml UC2_Swap_Shift
