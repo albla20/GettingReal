@@ -1,210 +1,285 @@
 @startuml UC1_View_Schedule
 hide footbox
-autonumber
-<<<<<<< HEAD
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC1: View Schedule
-actor Employee #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-=======
-title UC1: View Schedule 
-actor Employee #White
-participant "User Interface" as UI
-participant "Shift System" as System
->>>>>>> 9314e48aa5291b8e6a3a2a46145d878aecd12123
-Employee -> UI:  Select "View Schedule"
-UI -> System:  Request employee schedule
-System --> UI:  Return schedule data
-UI --> Employee:  Display schedule
+participant "Shift System" as System #white
+
+[-> UI: SelectViewSchedule()
+activate UI
+UI -> System: RequestEmployeeSchedule(employeeId)
+activate System
+System -->> UI: scheduleData
+deactivate System
+UI -->>[: DisplaySchedule(scheduleData)
+deactivate UI
 @enduml
 
 @startuml UC2_Swap_Shift
-hide footbox 
-autonumber
+hide footbox
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC2: Swap Shift with Another Employee
-actor Employee #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Employee -> UI:  Select "Swap Shift"
-UI -> System:  Request shift swap
-System --> UI:  Validate and confirm request
-UI --> Employee:  Display updated schedule
+participant "System" as System #white
+
+[-> UI: SelectSwapShift(shiftId)
+activate UI
+UI -> System: RequestShiftSwap(shiftId, targetEmployeeId)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: DisplayUpdatedSchedule()
+deactivate UI
 @enduml
 
 @startuml UC3_Assign_Shifts
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC3: Assign Shifts
-actor Owner #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Owner -> UI:  View available shifts
-UI -> System:  Fetch available shifts
-System --> UI:  Return available shifts
-Owner -> UI:  Assign shift to employee
-UI -> System:  Save shift assignment
-System --> UI:  Confirm assignment
-UI --> Owner:  Display updated schedule
+participant "System" as System #white
+
+[-> UI: ViewAvailableShifts()
+activate UI
+UI -> System: FetchAvailableShifts()
+activate System
+System -->> UI: availableShifts
+deactivate System
+deactivate UI
+
+[-> UI: AssignShiftToEmployee(shiftId, employeeId)
+activate UI
+UI -> System: SaveShiftAssignment(shiftId, employeeId)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: DisplayUpdatedSchedule()
+deactivate UI
 @enduml
 
 @startuml UC4_Release_Shift
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC4: Release Shift
-actor Employee #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Employee -> UI:  Select shift to release
-UI -> System:  Post shift as available
-System --> UI:  Confirm shift released
-UI --> Employee:  Display updated status
+participant "System" as System #white
+
+[-> UI: SelectShiftToRelease(shiftId)
+activate UI
+UI -> System: PostShiftAsAvailable(shiftId)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: DisplayUpdatedStatus()
+deactivate UI
 @enduml
 
 @startuml UC5_Log_In
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC5: Log In
-actor "Employee / Owner" as User #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-User -> UI:  Open app & select "Log In"
-User -> UI:  Enter credentials
-UI -> System:  Validate credentials
+participant "System" as System #white
+
+[-> UI: OpenAppAndSelectLogin()
+[-> UI: EnterCredentials(username, password)
+activate UI
+UI -> System: ValidateCredentials(username, password)
+activate System
+
 alt Valid Credentials
-    System --> UI:  Approve login
-    UI --> User:  Display homepage
+    System -->> UI: ApproveLogin()
+    deactivate System
+    UI -->>[: DisplayHomepage()
 else Invalid Credentials
-    System --> UI:  Reject login
-    UI --> User:  Display error message
+    System -->> UI: RejectLogin()
+    UI -->>[: DisplayErrorMessage()
 end
+deactivate UI
 @enduml
 
 @startuml UC6_Log_Out
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC6: Log Out
-actor "Employee / Owner" as User #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-User -> UI:  Click account icon
-User -> UI:  Click "Log Out"
-UI -> System:  Terminate session
-System --> UI:  Confirm logout
-UI --> User:  Redirect to login screen
+participant "System" as System #white
+
+[-> UI: ClickAccountIcon()
+[-> UI: ClickLogOut()
+activate UI
+UI -> System: TerminateSession(sessionId)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: RedirectToLoginScreen()
+deactivate UI
 @enduml
 
 @startuml UC7_View_Available_Shifts
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC7: View Available Shifts
-actor Employee #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Employee -> UI:  Click "Available Shifts" tab
-UI -> System:  Request open shifts
-System --> UI:  Return open shifts
-UI --> Employee:  Display available shifts
+participant "System" as System #white
+
+[-> UI: ClickAvailableShiftsTab()
+activate UI
+UI -> System: RequestOpenShifts()
+activate System
+System -->> UI: openShifts
+deactivate System
+UI -->>[: DisplayAvailableShifts(openShifts)
+deactivate UI
 @enduml
 
 @startuml UC8_Add_Employee
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC8: Add New Employee to Schedule
-actor Owner #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Owner -> UI:  Add employee details to schedule
-UI -> System:  Save employee schedule assignment
-System --> UI:  Confirm saved assignment
-UI --> Owner:  Display updated schedule
+participant "System" as System #white
+
+[-> UI: AddEmployeeDetailsToSchedule(employeeData)
+activate UI
+UI -> System: SaveEmployeeScheduleAssignment(employeeData)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: DisplayUpdatedSchedule()
+deactivate UI
 @enduml
 
 @startuml UC9_Remove_Employee
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC9: Remove Existing Employee from Schedule
-actor Owner #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Owner -> UI:  Select employee to remove
-Owner -> UI:  Confirm removal
-UI -> System:  Remove employee from schedule
+participant "System" as System #white
+
+[-> UI: SelectEmployeeToRemove(employeeId)
+[-> UI: ConfirmRemoval()
+activate UI
+UI -> System: RemoveEmployeeFromSchedule(employeeId)
+activate System
+
 alt Success
-    System --> UI:  Confirm removal
-    UI --> Owner:  Display updated schedule
+    System -->> UI: ConfirmRemoval()
+    deactivate System
+    UI -->>[: DisplayUpdatedSchedule()
 else Connection Error
-    System --> UI:  Return server error
-    UI --> Owner:  Display error message
+    System -->> UI: ReturnServerError()
+    UI -->>[: DisplayErrorMessage()
 end
+deactivate UI
 @enduml
 
 @startuml UC10_Log_In_Admin
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC10: Log In as Admin
-actor Owner #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Owner -> UI:  Enter admin credentials
-UI -> System:  Validate credentials
-System --> UI:  Grant admin privileges
-UI --> Owner:  Display admin dashboard
+participant "System" as System #white
+
+[-> UI: EnterAdminCredentials(username, password)
+activate UI
+UI -> System: ValidateCredentials(username, password)
+activate System
+System -->> UI: GrantAdminPrivileges()
+deactivate System
+UI -->>[: DisplayAdminDashboard()
+deactivate UI
 @enduml
 
 @startuml UC11_Edit_Employee
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC11: Edit Employee Information
-actor "Owner (Admin)" as Owner #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Owner -> UI:  Select employee from list
-UI -> System:  Fetch employee details
-System --> UI:  Display details
-Owner -> UI:  Edit data & click "Save"
-UI -> System:  Save updated info
-System --> UI:  Confirm changes
-UI --> Owner:  Display updated info
+participant "System" as System #white
+
+[-> UI: SelectEmployeeFromList(employeeId)
+activate UI
+UI -> System: FetchEmployeeDetails(employeeId)
+activate System
+System -->> UI: employeeDetails
+deactivate System
+deactivate UI
+
+[-> UI: EditDataAndClickSave(updatedData)
+activate UI
+UI -> System: SaveUpdatedInfo(updatedData)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: DisplayUpdatedInfo()
+deactivate UI
 @enduml
 
 @startuml UC12_Create_Login
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC12: Create Employee Login
-actor "Owner (Admin)" as Owner #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-Owner -> UI:  Select "Create New User Login"
-Owner -> UI:  Enter full name & information
-UI -> System:  Register new user account
-System --> UI:  Confirm user creation
-UI --> Owner:  Display success notification
+participant "System" as System #white
+
+[-> UI: SelectCreateNewUserLogin()
+[-> UI: EnterFullNameAndInformation(userData)
+activate UI
+UI -> System: RegisterNewUserAccount(userData)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: DisplaySuccessNotification()
+deactivate UI
 @enduml
 
 @startuml UC13_Start_Shift
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC13: Start Shift
-actor "Employee / Owner" as User #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-User -> UI:  Select current shift
-User -> UI:  Click "Start Shift"
-UI -> System:  Record start timestamp
-System --> UI:  Confirm shift started
-UI --> User:  Display active timer
+participant "System" as System #white
+
+[-> UI: SelectCurrentShift(shiftId)
+[-> UI: ClickStartShift()
+activate UI
+UI -> System: RecordStartTimestamp(shiftId)
+activate System
+System -->> UI: confirmation
+deactivate System
+UI -->>[: DisplayActiveTimer()
+deactivate UI
 @enduml
 
 @startuml UC14_Stop_Shift
 hide footbox
-autonumber
+skinparam BoxPadding 10
+skinparam ParticipantPadding 10
 title UC14: Stop Shift
-actor "Employee / Owner" as User #white
 participant "User Interface" as UI #white
-participant " System" as System #white
-User -> UI:  Select active shift
-User -> UI:  Click "Stop Shift"
-UI -> System:  Record end timestamp & calculate total hours
-System --> UI:  Confirm shift stopped
-UI --> User:  Display total shift hours
+participant "System" as System #white
+
+[-> UI: SelectActiveShift(shiftId)
+[-> UI: ClickStopShift()
+activate UI
+UI -> System: RecordEndTimestampAndCalculateHours(shiftId)
+activate System
+System -->> UI: totalHours
+deactivate System
+UI -->>[: DisplayTotalShiftHours(totalHours)
+deactivate UI
 @enduml
