@@ -56,7 +56,7 @@ alt bytteanmodning sendt
     Medarbejder -> S : visVagtplan()
     S -->> Medarbejder : opdateret vagtplan
 else anmodning mislykkedes
-    S -->> Medarbejder : fejl(bytte kunne ikke sendes)
+    S -->> Medarbejder : fejl(vagtbytte kunne ikke sendes)
 end
 Medarbejder -> S : logUd()
 S -->> Medarbejder : loggetUd
@@ -173,7 +173,7 @@ actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
 Bruger -> S : logUd()
-S --> Bruger : loggetUd(login-skærm)
+S -->> Bruger : loggetUd(login-skærm)
 @enduml
 
 @startuml UC7

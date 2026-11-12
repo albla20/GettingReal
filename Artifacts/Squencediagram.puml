@@ -1,15 +1,10 @@
 @startuml UC1_View_Schedule
 hide footbox
-<<<<<<< HEAD
 skinparam BoxPadding 10
 skinparam ParticipantPadding 10
-=======
-autonumber
->>>>>>> ee05204ffe8ceb4eb5f5c634c6c2baa3262c1ca2
 title UC1: View Schedule
 participant "User Interface" as UI #white
-<<<<<<< HEAD
-participant "Shift System" as System #white
+participant "System" as System #white
 
 [-> UI: SelectViewSchedule()
 activate UI
@@ -17,15 +12,8 @@ UI -> System: RequestEmployeeSchedule(employeeId)
 activate System
 System -->> UI: scheduleData
 deactivate System
-UI -->>[: DisplaySchedule(scheduleData)
+UI -->>[: displaySchedule(scheduleData)
 deactivate UI
-=======
-participant " System" as System #white
-Employee -> UI:  Select "View Schedule"
-UI -> System:  Request employee schedule
-System --> UI:  Return schedule data
-UI --> Employee:  Display schedule
->>>>>>> ee05204ffe8ceb4eb5f5c634c6c2baa3262c1ca2
 @enduml
 
 @startuml UC2_Swap_Shift
@@ -42,7 +30,7 @@ UI -> System: RequestShiftSwap(shiftId, targetEmployeeId)
 activate System
 System -->> UI: confirmation
 deactivate System
-UI -->>[: DisplayUpdatedSchedule()
+UI -->>[: displayUpdatedSchedule()
 deactivate UI
 @enduml
 
@@ -68,7 +56,7 @@ UI -> System: SaveShiftAssignment(shiftId, employeeId)
 activate System
 System -->> UI: confirmation
 deactivate System
-UI -->>[: DisplayUpdatedSchedule()
+UI -->>[: displayUpdatedSchedule()
 deactivate UI
 @enduml
 
@@ -86,7 +74,7 @@ UI -> System: PostShiftAsAvailable(shiftId)
 activate System
 System -->> UI: confirmation
 deactivate System
-UI -->>[: DisplayUpdatedStatus()
+UI -->>[: displayUpdatedStatus()
 deactivate UI
 @enduml
 
@@ -105,12 +93,12 @@ UI -> System: ValidateCredentials(username, password)
 activate System
 
 alt Valid Credentials
-    System -->> UI: ApproveLogin()
+    System -->> UI: approveLogin()
     deactivate System
-    UI -->>[: DisplayHomepage()
+    UI -->>[: displayHomepage()
 else Invalid Credentials
-    System -->> UI: RejectLogin()
-    UI -->>[: DisplayErrorMessage()
+    System -->> UI: rejectLogin()
+    UI -->>[: displayErrorMessage()
 end
 deactivate UI
 @enduml
@@ -130,7 +118,7 @@ UI -> System: TerminateSession(sessionId)
 activate System
 System -->> UI: confirmation
 deactivate System
-UI -->>[: RedirectToLoginScreen()
+UI -->>[: redirectToLoginScreen()
 deactivate UI
 @enduml
 
@@ -148,7 +136,7 @@ UI -> System: RequestOpenShifts()
 activate System
 System -->> UI: openShifts
 deactivate System
-UI -->>[: DisplayAvailableShifts(openShifts)
+UI -->>[: displayAvailableShifts(openShifts)
 deactivate UI
 @enduml
 
@@ -166,7 +154,7 @@ UI -> System: SaveEmployeeScheduleAssignment(employeeData)
 activate System
 System -->> UI: confirmation
 deactivate System
-UI -->>[: DisplayUpdatedSchedule()
+UI -->>[: displayUpdatedSchedule()
 deactivate UI
 @enduml
 
@@ -185,12 +173,12 @@ UI -> System: RemoveEmployeeFromSchedule(employeeId)
 activate System
 
 alt Success
-    System -->> UI: ConfirmRemoval()
+    System -->> UI: confirmRemoval()
     deactivate System
-    UI -->>[: DisplayUpdatedSchedule()
+    UI -->>[: displayUpdatedSchedule()
 else Connection Error
-    System -->> UI: ReturnServerError()
-    UI -->>[: DisplayErrorMessage()
+    System -->> UI: returnServerError()
+    UI -->>[: displayErrorMessage()
 end
 deactivate UI
 @enduml
@@ -255,43 +243,5 @@ activate System
 System -->> UI: confirmation
 deactivate System
 UI -->>[: DisplaySuccessNotification()
-deactivate UI
-@enduml
-
-@startuml UC13_Start_Shift
-hide footbox
-skinparam BoxPadding 10
-skinparam ParticipantPadding 10
-title UC13: Start Shift
-participant "User Interface" as UI #white
-participant "System" as System #white
-
-[-> UI: SelectCurrentShift(shiftId)
-[-> UI: ClickStartShift()
-activate UI
-UI -> System: RecordStartTimestamp(shiftId)
-activate System
-System -->> UI: confirmation
-deactivate System
-UI -->>[: DisplayActiveTimer()
-deactivate UI
-@enduml
-
-@startuml UC14_Stop_Shift
-hide footbox
-skinparam BoxPadding 10
-skinparam ParticipantPadding 10
-title UC14: Stop Shift
-participant "User Interface" as UI #white
-participant "System" as System #white
-
-[-> UI: SelectActiveShift(shiftId)
-[-> UI: ClickStopShift()
-activate UI
-UI -> System: RecordEndTimestampAndCalculateHours(shiftId)
-activate System
-System -->> UI: totalHours
-deactivate System
-UI -->>[: DisplayTotalShiftHours(totalHours)
 deactivate UI
 @enduml
