@@ -109,7 +109,6 @@ Operationer, der kun læser data (`User.getShiftSchedule()` i UC1 og `User.getAv
 ## Use cases uden kontrakt
 
 - **UC8, UC9, UC11 og UC12** (tilføj, fjern, rediger og opret medarbejder): DCD'et har ingen operationer eller klasser til at oprette, ændre eller slette brugere.
-- **UC13 og UC14** (start og stop vagt): DCD'et har ingen klasse til de faktiske timer.
 
 ## Forbehold
 
