@@ -13,7 +13,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Vekto Bicycle Workshop.png" />
+    <Resource Include="Assets\vekto-logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\" />
   </ItemGroup>
 
 </Project>

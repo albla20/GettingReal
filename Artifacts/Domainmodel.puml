@@ -10,6 +10,7 @@ abstract class Bruger {
   Efternavn
   Brugernavn
   Kodeord
+  Rolle
 }
 
 class Vagt {
@@ -37,5 +38,5 @@ Bruger "1" -- "0..*" VagtFrigivelse
 
 Vagt "0..*" -- "1" Bruger
 
-VagtBytteAnmodning "0..*" -- "1" Bruger
+VagtBytteAnmodning "0..*" -- "1..2" Bruger
 @enduml

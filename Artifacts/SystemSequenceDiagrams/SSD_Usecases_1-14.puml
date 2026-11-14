@@ -18,13 +18,13 @@ participant ":System" as S
 
 Medarbejder -> S : logInd(brugernavn, kode)
 alt gyldigt login
-    S --> Medarbejder : loginOK
+    S -->> Medarbejder : loginOK
     Medarbejder -> S : visVagtplan()
-    S --> Medarbejder : vagtplan
+    S -->> Medarbejder : vagtplan
     Medarbejder -> S : logUd()
-    S --> Medarbejder : loggetUd
+    S -->> Medarbejder : loggetUd
 else ugyldigt login
-    S --> Medarbejder : fejl(ugyldigt login)
+    S -->> Medarbejder : fejl(ugyldigt login)
 end
 @enduml
 
@@ -47,19 +47,19 @@ actor Medarbejder
 participant ":System" as S
 
 Medarbejder -> S : logInd(brugernavn, kode)
-S --> Medarbejder : loginOK
+S -->> Medarbejder : loginOK
 Medarbejder -> S : visVagtplan()
-S --> Medarbejder : vagtplan
+S -->> Medarbejder : vagtplan
 Medarbejder -> S : anmodOmVagtbytte(vagtId, andenMedarbejderId)
 alt bytteanmodning sendt
-    S --> Medarbejder : bekræftelse(anmodning sendt)
+    S -->> Medarbejder : bekræftelse(anmodning sendt)
     Medarbejder -> S : visVagtplan()
-    S --> Medarbejder : opdateret vagtplan
+    S -->> Medarbejder : opdateret vagtplan
 else anmodning mislykkedes
-    S --> Medarbejder : fejl(bytte kunne ikke sendes)
+    S -->> Medarbejder : fejl(vagtbytte kunne ikke sendes)
 end
 Medarbejder -> S : logUd()
-S --> Medarbejder : loggetUd
+S -->> Medarbejder : loggetUd
 @enduml
 
 @startuml UC3
@@ -82,17 +82,17 @@ participant ":System" as S
 
 Ejer -> S : logInd(brugernavn, kode)
 alt gyldigt login
-    S --> Ejer : loginOK
+    S -->> Ejer : loginOK
     Ejer -> S : visTilgængeligeVagter()
-    S --> Ejer : liste af ledige vagter
+    S -->> Ejer : liste af ledige vagter
     loop for hver vagt der skal tildeles
         Ejer -> S : tildelVagt(vagtId, medarbejderId)
-        S --> Ejer : bekræftelse(vagt tildelt)
+        S -->> Ejer : bekræftelse(vagt tildelt)
     end
     Ejer -> S : logUd()
-    S --> Ejer : loggetUd
+    S -->> Ejer : loggetUd
 else ugyldigt login
-    S --> Ejer : fejl(ugyldigt login)
+    S -->> Ejer : fejl(ugyldigt login)
 end
 @enduml
 
@@ -115,17 +115,17 @@ actor Medarbejder
 participant ":System" as S
 
 Medarbejder -> S : logInd(brugernavn, kode)
-S --> Medarbejder : loginOK
+S -->> Medarbejder : loginOK
 Medarbejder -> S : visVagtplan()
-S --> Medarbejder : vagtplan
+S -->> Medarbejder : vagtplan
 Medarbejder -> S : afmeldVagt(vagtId, årsag)
 alt afmelding mulig
-    S --> Medarbejder : bekræftelse(vagt lagt op som ledig)
+    S -->> Medarbejder : bekræftelse(vagt lagt op som ledig)
 else afmelding ikke mulig
-    S --> Medarbejder : fejl(vagten beholdes)
+    S -->> Medarbejder : fejl(vagten beholdes)
 end
 Medarbejder -> S : logUd()
-S --> Medarbejder : loggetUd
+S -->> Medarbejder : loggetUd
 @enduml
 
 @startuml UC5
@@ -148,9 +148,9 @@ participant ":System" as S
 
 Bruger -> S : logInd(brugernavn, kode)
 alt gyldigt login
-    S --> Bruger : loginOK(startside)
+    S -->> Bruger : loginOK(startside)
 else ugyldigt login
-    S --> Bruger : fejl(forkert brugernavn eller kode)
+    S -->> Bruger : fejl(forkert brugernavn eller kode)
 end
 @enduml
 
@@ -173,7 +173,7 @@ actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
 Bruger -> S : logUd()
-S --> Bruger : loggetUd(login-skærm)
+S -->> Bruger : loggetUd(login-skærm)
 @enduml
 
 @startuml UC7
@@ -195,16 +195,16 @@ actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
 Bruger -> S : logInd(brugernavn, kode)
-S --> Bruger : loginOK
+S -->> Bruger : loginOK
 Bruger -> S : visTilgængeligeVagter()
 alt der findes ledige vagter
-    S --> Bruger : liste af tilgængelige vagter
+    S -->> Bruger : liste af tilgængelige vagter
     opt bruger vil tage en vagt
         Bruger -> S : tagVagt(vagtId)
-        S --> Bruger : bekræftelse(vagt tildelt)
+        S -->> Bruger : bekræftelse(vagt tildelt)
     end
 else ingen ledige vagter
-    S --> Bruger : ingen tilgængelige vagter
+    S -->> Bruger : ingen tilgængelige vagter
 end
 @enduml
 
@@ -227,14 +227,14 @@ actor "Medarbejder/Ejer" as Bruger
 participant ":System" as S
 
 Bruger -> S : logInd(brugernavn, kode)
-S --> Bruger : loginOK
+S -->> Bruger : loginOK
 Bruger -> S : visVagtplan()
-S --> Bruger : vagtplan
+S -->> Bruger : vagtplan
 Bruger -> S : tilføjMedarbejder(navn, kontaktinfo)
 alt oplysninger gyldige
-    S --> Bruger : bekræftelse(medarbejder gemt)
+    S -->> Bruger : bekræftelse(medarbejder gemt)
 else ugyldige oplysninger / ikke gemt
-    S --> Bruger : fejl(medarbejder ikke gemt)
+    S -->> Bruger : fejl(medarbejder ikke gemt)
 end
 @enduml
 
@@ -257,16 +257,16 @@ actor Ejer
 participant ":System" as S
 
 Ejer -> S : logInd(brugernavn, kode)
-S --> Ejer : loginOK
+S -->> Ejer : loginOK
 Ejer -> S : visVagtplan()
-S --> Ejer : vagtplan med tildelte medarbejdere
+S -->> Ejer : vagtplan med tildelte medarbejdere
 Ejer -> S : fjernMedarbejder(medarbejderId)
-S --> Ejer : anmodning om bekræftelse
+S -->> Ejer : anmodning om bekræftelse
 Ejer -> S : bekræftFjernelse(medarbejderId)
 alt fjernelse lykkedes
-    S --> Ejer : bekræftelse(medarbejder fjernet)
+    S -->> Ejer : bekræftelse(medarbejder fjernet)
 else forbindelsesfejl
-    S --> Ejer : fejl(medarbejder bevares på vagtplanen)
+    S -->> Ejer : fejl(medarbejder bevares på vagtplanen)
 end
 @enduml
 
@@ -290,11 +290,11 @@ participant ":System" as S
 
 Ejer -> S : logIndSomAdmin(brugernavn, kode)
 alt gyldig admin
-    S --> Ejer : loginOK
+    S -->> Ejer : loginOK
     Ejer -> S : visAdminMuligheder()
-    S --> Ejer : liste af admin-funktioner
+    S -->> Ejer : liste af admin-funktioner
 else admin findes ikke / ingen adgang
-    S --> Ejer : fejl(ingen adgang som admin)
+    S -->> Ejer : fejl(ingen adgang som admin)
 end
 @enduml
 
@@ -317,21 +317,21 @@ actor Ejer
 participant ":System" as S
 
 Ejer -> S : logIndSomAdmin(brugernavn, kode)
-S --> Ejer : loginOK
+S -->> Ejer : loginOK
 Ejer -> S : visAdminMuligheder()
-S --> Ejer : liste af admin-funktioner
+S -->> Ejer : liste af admin-funktioner
 Ejer -> S : hentMedarbejderliste()
-S --> Ejer : liste over medarbejdere
+S -->> Ejer : liste over medarbejdere
 Ejer -> S : vælgMedarbejder(medarbejderId)
-S --> Ejer : medarbejderinformation
+S -->> Ejer : medarbejderinformation
 Ejer -> S : redigerMedarbejder(medarbejderId, nyeData)
 alt data gyldig og rettigheder OK
-    S --> Ejer : bekræftelse(data gemt)
+    S -->> Ejer : bekræftelse(data gemt)
 else forkerte data eller manglende rettigheder
-    S --> Ejer : fejl(ændring ikke gemt)
+    S -->> Ejer : fejl(ændring ikke gemt)
 end
 Ejer -> S : logUd()
-S --> Ejer : loggetUd
+S -->> Ejer : loggetUd
 @enduml
 
 @startuml UC12
@@ -353,67 +353,14 @@ actor Ejer
 participant ":System" as S
 
 Ejer -> S : logIndSomAdmin(brugernavn, kode)
-S --> Ejer : loginOK
+S -->> Ejer : loginOK
 Ejer -> S : visAdminMuligheder()
-S --> Ejer : liste af admin-funktioner
+S -->> Ejer : liste af admin-funktioner
 Ejer -> S : opretMedarbejderLogin(fuldtNavn, brugernavn, kode)
 alt oplysninger gyldige
-    S --> Ejer : bekræftelse(medarbejder oprettet med login)
+    S -->> Ejer : bekræftelse(medarbejder oprettet med login)
 else ugyldige oplysninger / brugernavn findes
-    S --> Ejer : fejl(login ikke oprettet)
+    S -->> Ejer : fejl(login ikke oprettet)
 end
 @enduml
 
-@startuml UC13
-hide footbox
-skinparam backgroundColor white
-skinparam shadowing false
-skinparam ParticipantBackgroundColor white
-skinparam ParticipantBorderColor black
-skinparam ActorBackgroundColor white
-skinparam ActorBorderColor black
-skinparam SequenceLifeLineBorderColor black
-skinparam ArrowColor black
-skinparam SequenceGroupBackgroundColor white
-skinparam SequenceGroupBorderColor black
-skinparam NoteBackgroundColor white
-skinparam NoteBorderColor black
-title SSD UC13: Start vagt
-actor "Medarbejder/Ejer" as Bruger
-participant ":System" as S
-
-Bruger -> S : logInd(brugernavn, kode)
-S --> Bruger : loginOK
-Bruger -> S : visVagt()
-S --> Bruger : dagens vagt
-Bruger -> S : startVagt(vagtId)
-S --> Bruger : bekræftelse(vagt startet, starttidspunkt)
-note right of S : Alternativt starter vagten\nautomatisk på det planlagte tidspunkt
-@enduml
-
-@startuml UC14
-hide footbox
-skinparam backgroundColor white
-skinparam shadowing false
-skinparam ParticipantBackgroundColor white
-skinparam ParticipantBorderColor black
-skinparam ActorBackgroundColor white
-skinparam ActorBorderColor black
-skinparam SequenceLifeLineBorderColor black
-skinparam ArrowColor black
-skinparam SequenceGroupBackgroundColor white
-skinparam SequenceGroupBorderColor black
-skinparam NoteBackgroundColor white
-skinparam NoteBorderColor black
-title SSD UC14: Stop vagt
-actor "Medarbejder/Ejer" as Bruger
-participant ":System" as S
-
-Bruger -> S : logInd(brugernavn, kode)
-S --> Bruger : loginOK
-Bruger -> S : visVagt()
-S --> Bruger : igangværende vagt
-Bruger -> S : stopVagt(vagtId)
-S --> Bruger : bekræftelse(vagt stoppet, antal timer)
-note right of S : Alternativt stopper vagten\nautomatisk på et givent tidspunkt
-@enduml

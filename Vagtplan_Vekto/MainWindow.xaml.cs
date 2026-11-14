@@ -1,26 +1,38 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using System.IO;
-using System;
+﻿using System.Windows;
+using Vagtplan_Vekto;
 
-namespace Vagtplan_Vekto
+namespace VektoWorkshop
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        public MainWindow(string username)
         {
             InitializeComponent();
+
+            WelcomeTextBlock.Text =
+                $"Velkommen, {username}!";
+        }
+
+        private void LogoutButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            LoginWindow loginWindow = new LoginWindow();
+
+            Application.Current.MainWindow = loginWindow;
+
+            loginWindow.Show();
+
+            this.Close();
+        }
+
+        private void VagtplanButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Åbner Vagtplan-vinduet og lukker MainWindow
+            Vagtplan vagtplanWindow = new Vagtplan();
+            Application.Current.MainWindow = vagtplanWindow;
+            vagtplanWindow.Show();
+            this.Close();
         }
     }
 }
