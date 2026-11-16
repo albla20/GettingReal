@@ -1,0 +1,99 @@
+﻿<Window x:Class="Vagtplan_Vekto.OpretNyVagt"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Vagtplan_Vekto"
+        mc:Ignorable="d"
+        Title="OpretNyVagt" Height="720" Width="1150">
+
+    <Window.Resources>
+        <!-- Farver -->
+        <SolidColorBrush x:Key="DarkTextBrush" Color="#2C2C2C"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#D6D3CD"/>
+
+        <!-- Styles -->
+        <Style x:Key="RoundButton" TargetType="Button">
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="6"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+
+        <Style x:Key="RoundTextBox" TargetType="TextBox">
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="6"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+        
+                
+
+
+
+
+          
+    </Window.Resources>
+
+    <Grid Background="#FFF4F2EC">
+        <!-- Topbar -->
+        <Border Grid.Row="0" Background="White" CornerRadius="10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="15,10" Margin="15,10,15,622">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="BtnBackToVagtplan" 
+                        Grid.Column="0" 
+                        Style="{StaticResource RoundButton}"
+                        Content="← Vagtplan" 
+                        Background="#EFECE6" 
+                        Foreground="#2C2C2C" 
+                        Margin="0,0,10,0" 
+                        Padding="15"
+                        Click="BtnBackToMain_Click" Height="50" VerticalAlignment="Top"/>
+
+                <Image Grid.Column="1" 
+                       Source="/Assets/vekto-logo.png" 
+                       Height="50" 
+                       Margin="0,0,15,0"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Text="Opret vagt" FontSize="22" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Hovedboks til formular -->
+        <Border x:Name="OpretVagtBorder" CornerRadius="6" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="32,102,473,38" Background="White" Padding="25,20">
+            <!-- En Border må kun have ét barn, så vi lægger et Grid indeni til alle dine felter -->
+            <Grid>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <TextBlock Text="Vagtinformation" FontSize="16" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,0,12"/>
+                    <TextBlock Text="Titel på vagt" FontSize="13" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="Dagvagt" 
+                             Style="{StaticResource RoundTextBox}"
+                             Text="Dagvagt" 
+                             Width="250" 
+                             Height="32"/>
+                  
+
+                    <!-- Her kobles din RoundTextBox style på -->
+                </StackPanel>
+                <TextBlock FontSize="13" Foreground="{StaticResource DarkTextBrush}" Margin="10,120,333,359" FontWeight="Bold"><Run Text="Dato"/><LineBreak/><Run Text="Vælg"/><LineBreak/><Run/><LineBreak/><Run/></TextBlock>
+            </Grid>
+        </Border>
+        <TextBox HorizontalAlignment="Left" Margin="58,291,0,0" TextWrapping="Wrap" Text="Vælg dato" VerticalAlignment="Top" Width="225" Height="30" FontWeight="Bold"/>
+        <Label Content="Label" HorizontalAlignment="Left" Margin="710,331,0,0" VerticalAlignment="Top"/>
+    </Grid>
+</Window>
