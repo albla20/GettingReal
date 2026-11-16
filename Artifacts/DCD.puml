@@ -69,8 +69,8 @@ class ShiftRelease {
 Shift "0..*" -- "0..1" User : Shift
 
 ShiftSwapRequest "0..*" --> "1" Shift : shift
-ShiftSwapRequest "0..*" <-- "1" User : requester
-ShiftSwapRequest "0..*" --> "1" User : colleague
+ShiftSwapRequest "0..*" -- "1" User : requester/collegue
+
 User "1" -- "1" Admin : admin
 
 ShiftRelease "0..*" --> "1" Shift : shift
