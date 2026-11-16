@@ -34,19 +34,20 @@ namespace Vagtplan_Vekto
                 PasswordInput.Password,
                 out string errorMessage);
 
-            if (!created)
+            if (created == true)
+            {
+                ErrorTextBlock.Visibility = Visibility.Collapsed;
+                MessageBox.Show("Medarbejder oprettet.");
+
+                FullNameTextBox.Clear();
+                UsernameTextBox.Clear();
+                PasswordInput.Clear();
+            }
+            else
             {
                 ErrorTextBlock.Text = errorMessage;
                 ErrorTextBlock.Visibility = Visibility.Visible;
-                return;
             }
-
-            ErrorTextBlock.Visibility = Visibility.Collapsed;
-            MessageBox.Show("Medarbejder oprettet.");
-
-            FullNameTextBox.Clear();
-            UsernameTextBox.Clear();
-            PasswordInput.Clear();
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
