@@ -1,25 +1,59 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using VektoWorkshop;
+using VektoWorkshop.Services;
 
 namespace Vagtplan_Vekto
 {
-    /// <summary>
-    /// Interaction logic for MedarbejderVindue.xaml
-    /// </summary>
     public partial class MedarbejderVindue : Window
     {
-        public MedarbejderVindue()
+        private readonly string _loggedInUsername;
+        private readonly string _loggedInRole;
+        private readonly UserFileService _userService = new UserFileService();
+
+        public MedarbejderVindue(string loggedInUsername, string loggedInRole)
         {
             InitializeComponent();
+            _loggedInUsername = loggedInUsername;
+            _loggedInRole = loggedInRole;
+
+            if (!string.Equals(_loggedInRole, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Kun admin har adgang.");
+                MainWindow main = new MainWindow(_loggedInUsername, _loggedInRole);
+                main.Show();
+                Close();
+            }
+        }
+
+        private void CreateEmployeeButton_Click(object sender, RoutedEventArgs e)
+        {
+            bool created = _userService.TryCreateEmployee(
+                FullNameTextBox.Text,
+                UsernameTextBox.Text,
+                PasswordInput.Password,
+                out string errorMessage);
+
+            if (!created)
+            {
+                ErrorTextBlock.Text = errorMessage;
+                ErrorTextBlock.Visibility = Visibility.Visible;
+                return;
+            }
+
+            ErrorTextBlock.Visibility = Visibility.Collapsed;
+            MessageBox.Show("Medarbejder oprettet.");
+
+            FullNameTextBox.Clear();
+            UsernameTextBox.Clear();
+            PasswordInput.Clear();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow main = new MainWindow(_loggedInUsername, _loggedInRole);
+            main.Show();
+            Close();
         }
     }
 }

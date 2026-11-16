@@ -35,5 +35,18 @@ namespace VektoWorkshop
             vagtplanWindow.Show();
             this.Close();
         }
+        private void EmployeesButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!string.Equals(_role, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Kun admin har adgang til medarbejdere.");
+                return;
+            }
+
+            MedarbejderVindue window = new MedarbejderVindue(_username, _role);
+            Application.Current.MainWindow = window;
+            window.Show();
+            Close();
+        }
     }
 }
