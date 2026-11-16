@@ -17,25 +17,31 @@ enum ReleaseStatus <<enumeration>> {
   TAKEN_OVER
 }
 
-abstract class User {
+class User {
   - firstName : String
   - lastName : String
   - username : String
   - password : String
-  - role : string
+  - role : String
   --
   + logIn(username : String, password : String) : boolean
   + logOut() : void
-  + getShiftSchedule() : List<Shift>
   + getAvailableShifts() : List<Shift>
   + takeShift(shift : Shift) : void
-  + role(isadmin) : boolean
+  - isAdmin() : boolean
+}
+
+class Admin {
+  + createShift(admin : Shift) : void
+  + createUser(admin : User) : void
+  + deleteUser(admin : User) : void
+  + appointUserToShift(admin : User, shift : Shift) : void
 }
 
 class Shift {
-  - date : LocalDate
-  - plannedStart : LocalTime
-  - plannedEnd : LocalTime
+  + date : LocalDate
+  + plannedStart : LocalTime
+  + plannedEnd : LocalTime
   --
   + isAvailable() : boolean
   + assignUser(user : User) : void
@@ -44,8 +50,8 @@ class Shift {
 }
 
 class ShiftSwapRequest {
-  - requestedAt : LocalDateTime
-  - status : SwapStatus
+  + requestedAt : LocalDateTime
+  + status : SwapStatus
   --
   + send() : void
   + accept() : void
@@ -53,18 +59,19 @@ class ShiftSwapRequest {
 }
 
 class ShiftRelease {
-  - reason : Reason
-  - releasedAt : LocalDateTime
-  - status : ReleaseStatus
+  + reason : Reason
+  + releasedAt : LocalDateTime
+  + status : ReleaseStatus
   --
-  + updateStatus(status : ReleaseStatus) : void
+  updateStatus(shift : ReleaseStatus) : void
 }
 
-Shift "0..*" --> "0..1" User : user
+Shift "0..*" -- "0..1" User : Shift
 
 ShiftSwapRequest "0..*" --> "1" Shift : shift
 ShiftSwapRequest "0..*" <-- "1" User : requester
 ShiftSwapRequest "0..*" --> "1" User : colleague
+User "1" -- "1" Admin : admin
 
 ShiftRelease "0..*" --> "1" Shift : shift
 ShiftRelease "0..*" --> "1" User : releasedBy
