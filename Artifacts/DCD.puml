@@ -18,11 +18,11 @@ enum ReleaseStatus <<enumeration>> {
 }
 
 class User {
-  - firstName : String
-  - lastName : String
-  - username : String
+  + firstName : String
+  + lastName : String
+  + username : String
   - password : String
-  - role : String
+  + role : String
   --
   + logIn(username : String, password : String) : boolean
   + logOut() : void
@@ -32,10 +32,10 @@ class User {
 }
 
 class Admin {
-  + createShift(admin : Shift) : void
-  + createUser(admin : User) : void
-  + deleteUser(admin : User) : void
-  + appointUserToShift(admin : User, shift : Shift) : void
+  - createShift(admin : Shift) : void
+  - createUser(admin : User) : void
+  - deleteUser(admin : User) : void
+  - appointUserToShift(admin : User, shift : Shift) : void
 }
 
 class Shift {

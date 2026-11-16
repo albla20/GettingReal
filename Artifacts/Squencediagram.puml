@@ -92,7 +92,7 @@ participant "System" as System #white
 activate UI
 UI -> System: ValidateCredentials(username, password)
 activate System
-
+System -->> UI: validateCredentials()
 alt Valid Credentials
     System -->> UI: approveLogin()
     deactivate System
