@@ -24,22 +24,25 @@ namespace VektoWorkshop.Services
             // Opret en testbruger, hvis filen ikke findes
             if (!File.Exists(filePath))
             {
-                CreateUser("medarbejder", "Vekto123!");
+                CreateUser("medarbejder", "Vekto123!", "Employee");
+                CreateUser("Admin", "Vekto1234!", "Admin");
             }
         }
 
         // Gem en ny bruger i tekstfilen
-        public void CreateUser(string username, string password)
+        public void CreateUser(string username, string password, string role)
         {
             using (StreamWriter writer = new StreamWriter(filePath, true))
             {
-                writer.WriteLine(username + "|" + password);
+                writer.WriteLine($"{username}|{password}|{role}");
             }
         }
 
         // Kontroller brugernavn og password
-        public bool ValidateLogin(string username, string password)
+        public bool ValidateLogin(string username, string password, out string role)
         {
+            role = string.Empty;
+
             using (StreamReader reader = new StreamReader(filePath))
             {
                 string? line;
@@ -50,15 +53,17 @@ namespace VektoWorkshop.Services
                     // Del brugernavn og password op
                     string[] userData = line.Split('|');
 
-                    if (userData.Length == 2)
+                    if (userData.Length >= 2)
                     {
                         string savedUsername = userData[0];
                         string savedPassword = userData[1];
+                        string savedRole = userData.Length >= 3 ? userData[2] : "Employee";
 
                         // Kontroller om oplysningerne passer
                         if (username == savedUsername &&
                             password == savedPassword)
                         {
+                            role = savedRole;
                             return true;
                         }
                     }

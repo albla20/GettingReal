@@ -17,9 +17,7 @@ namespace VektoWorkshop
             userService = new UserFileService();
         }
 
-        private void LoginButton_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             string username = UsernameTextBox.Text.Trim();
             string password = PasswordInput.Password;
@@ -33,19 +31,14 @@ namespace VektoWorkshop
 
             try
             {
-                bool isValid =
-                    userService.ValidateLogin(username, password);
+                bool isValid = userService.ValidateLogin(username, password, out string role);
 
                 if (isValid)
                 {
                     // Login lykkedes - åbn forsiden
-                    MainWindow mainWindow =
-                        new MainWindow(username);
-
+                    MainWindow mainWindow = new MainWindow(username, role);
                     Application.Current.MainWindow = mainWindow;
-
                     mainWindow.Show();
-
                     this.Close();
                 }
                 else

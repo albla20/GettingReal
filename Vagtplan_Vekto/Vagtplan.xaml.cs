@@ -18,15 +18,19 @@ namespace Vagtplan_Vekto
     /// </summary>
     public partial class Vagtplan : Window
     {
-        public Vagtplan()
+        private readonly string _username;
+        private readonly string _role;
+        public Vagtplan(string username, string role)
         {
             InitializeComponent();
+            _username = username;
+            _role = role;
         }
 
         private void BtnBackToMain_Click(object sender, RoutedEventArgs e)
         {
             //tilbage til hovedmenuen
-            MainWindow main = new MainWindow($"");
+            MainWindow main = new MainWindow(_username, _role);
             main.Show();
             this.Close();
         }
