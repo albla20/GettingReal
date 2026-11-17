@@ -1,6 +1,6 @@
-﻿
-using System;
+﻿using System;
 using System.IO;
+using Vagtplan_Vekto.Models;
 
 namespace VektoWorkshop.Services
 {
@@ -125,6 +125,69 @@ namespace VektoWorkshop.Services
             }
             // Ingen bruger med de oplysninger blev fundet
             return false;
+        }
+
+        public User? GetUser(string username, string password)
+        {
+            using StreamReader reader = new StreamReader(filePath);
+
+            string? line;
+
+            while ((line = reader.ReadLine()) != null)
+            {
+                string[] userData = line.Split('|');
+
+                if (userData.Length < 4)
+                {
+                    continue;
+                }
+
+                string fullName = userData[0];
+                string savedUsername = userData[1];
+                string savedPassword = userData[2];
+                string savedRole = userData[3];
+
+                if (username != savedUsername ||
+                    password != savedPassword)
+                {
+                    continue;
+                }
+
+                string[] nameParts =
+                    fullName.Split(
+                        ' ',
+                        StringSplitOptions.RemoveEmptyEntries);
+
+                string firstName =
+                    nameParts.Length > 0
+                        ? nameParts[0]
+                        : string.Empty;
+
+                string lastName =
+                    nameParts.Length > 1
+                        ? string.Join(
+                            " ",
+                            nameParts, 1, nameParts.Length - 1)
+                        : string.Empty;
+
+                if (savedRole == "Admin")
+                {
+                    return new Admin(
+                        firstName,
+                        lastName,
+                        savedUsername,
+                        savedPassword);
+                }
+
+                return new User(
+                    firstName,
+                    lastName,
+                    savedUsername,
+                    savedPassword,
+                    savedRole);
+            }
+
+            return null;
         }
     }
 }

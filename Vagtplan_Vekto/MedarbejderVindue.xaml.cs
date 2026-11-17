@@ -2,25 +2,25 @@
 using System.Windows;
 using VektoWorkshop;
 using VektoWorkshop.Services;
+using Vagtplan_Vekto.Models;
 
 namespace Vagtplan_Vekto
 {
     public partial class MedarbejderVindue : Window
     {
-        private readonly string _loggedInUsername;
-        private readonly string _loggedInRole;
+        private readonly User _user;
         private readonly UserFileService _userService = new UserFileService();
 
-        public MedarbejderVindue(string loggedInUsername, string loggedInRole)
+        public MedarbejderVindue(User user)
         {
             InitializeComponent();
-            _loggedInUsername = loggedInUsername;
-            _loggedInRole = loggedInRole;
+            _user = user;
 
-            if (!string.Equals(_loggedInRole, "Admin", StringComparison.OrdinalIgnoreCase))
+            if (!_user.IsAdmin())
             {
                 MessageBox.Show("Kun admin har adgang.");
-                MainWindow main = new MainWindow(_loggedInUsername, _loggedInRole);
+                MainWindow main = new MainWindow(_user);
+
                 main.Show();
                 Close();
             }
@@ -52,7 +52,7 @@ namespace Vagtplan_Vekto
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            MainWindow main = new MainWindow(_loggedInUsername, _loggedInRole);
+            MainWindow main = new MainWindow(_user);
             main.Show();
             Close();
         }
