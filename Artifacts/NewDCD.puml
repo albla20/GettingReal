@@ -37,6 +37,7 @@ class User {
   + getUsername() : String
   + getRole() : String
   + logOut() : void
+  + logIn() : void
   + isAdmin() : boolean
 }
 
@@ -54,8 +55,6 @@ class Shift {
   - plannedEnd : LocalTime
   --
   + isAvailable() : boolean
-  + assignUser(user : User) : void
-  + removeUser() : void
   + release(reason : String) : ShiftRelease
 }
 
@@ -80,18 +79,18 @@ class ShiftRelease {
 Admin --|> User : inherits >
 
 ' Controller afhængigheder for almindelige medarbejder-handlinger
-ShiftController ..> Shift : manages >
-ShiftController ..> User : manages >
-ShiftController ..> ShiftSwapRequest : coordinates >
+ShiftController ..> Shift : manages 
+ShiftController ..> User : manages 
+ShiftController ..> ShiftSwapRequest : coordinates 
 
 ' Klasserelationer
-Shift "0..*" -- "0..1" User : assigned to >
+Shift "0..*" -- "0..1" User : assigned to 
 
-ShiftSwapRequest "0..*" --> "1" Shift : shift >
-ShiftSwapRequest "0..*" -- "1" User : requester/colleague >
+ShiftSwapRequest "0..*" --> "1" Shift : shift 
+ShiftSwapRequest "0..*" -- "1" User : requester/colleague 
 
-ShiftRelease "0..*" --> "1" Shift : shift >
-ShiftRelease "0..*" --> "1" User : releasedBy >
+ShiftRelease "0..*" --> "1" Shift : shift 
+ShiftRelease "0..*" --> "1" User : releasedBy 
 
 ShiftSwapRequest .. SwapStatus
 ShiftRelease .. ReleaseStatus
