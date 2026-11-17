@@ -5,11 +5,6 @@ skinparam ranksep 80
 skinparam nodesep 80
 hide circle
 
-enum SwapStatus <<enumeration>> {
-  SENT
-  ACCEPTED
-  REJECTED
-}
 
 enum ReleaseStatus <<enumeration>> { 
   PENDING
@@ -18,11 +13,8 @@ enum ReleaseStatus <<enumeration>> {
 }
 
 class ShiftController {
-  + takeShift(user : User, shift : Shift) : void
   + requestSwap(shift : Shift, requester : User) : ShiftSwapRequest
   + releaseShift(shift : Shift, reason : String) : ShiftRelease
-  + acceptSwap(request : ShiftSwapRequest) : void
-  + rejectSwap(request : ShiftSwapRequest) : void
 }
 
 class User {
@@ -63,8 +55,6 @@ class ShiftSwapRequest {
   - status : SwapStatus
   --
   + send() : void
-  + accept() : void
-  + reject() : void
 }
 
 class ShiftRelease {
@@ -73,25 +63,25 @@ class ShiftRelease {
   - status : ReleaseStatus
   --
   + updateStatus(status : ReleaseStatus) : void
+  + getreason() : String
 }
 
 ' Arv
-Admin --|> User : inherits >
+Admin --|> User : inherits
 
 ' Controller afhængigheder for almindelige medarbejder-handlinger
 ShiftController ..> Shift : manages 
-ShiftController ..> User : manages 
+ShiftController ..> User #transparent : <color:transparent>Usynlig tekst</color>
 ShiftController ..> ShiftSwapRequest : coordinates 
 
 ' Klasserelationer
 Shift "0..*" -- "0..1" User : assigned to 
 
-ShiftSwapRequest "0..*" --> "1" Shift : shift 
+ShiftSwapRequest "0..*" --> "1" Shift 
 ShiftSwapRequest "0..*" -- "1" User : requester/colleague 
 
 ShiftRelease "0..*" --> "1" Shift : shift 
 ShiftRelease "0..*" --> "1" User : releasedBy 
 
-ShiftSwapRequest .. SwapStatus
 ShiftRelease .. ReleaseStatus
 @enduml
