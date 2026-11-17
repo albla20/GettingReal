@@ -1,22 +1,20 @@
 ﻿using System.Windows;
 using Vagtplan_Vekto;
+using Vagtplan_Vekto.Models;
 
 namespace VektoWorkshop
 {
     public partial class MainWindow : Window
     {
-        private readonly string _username;
-        private readonly string _role;
-        public MainWindow(string username, string role)
+        private readonly User _user;
+
+        public MainWindow(User user)
         {
             InitializeComponent();
-            _username = username;
-            _role = role;
+            _user = user;
 
-            WelcomeTextBlock.Text =$"Velkommen, {username}!";
-
-            bool isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
-            EmployeesButton.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
+            WelcomeTextBlock.Text = $"Velkommen, {user.GetUsername()}!";
+            EmployeesButton.Visibility = user.IsAdmin() ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
@@ -30,10 +28,27 @@ namespace VektoWorkshop
         private void VagtplanButton_Click(object sender, RoutedEventArgs e)
         {
             // Åbner Vagtplan-vinduet og lukker MainWindow
-            Vagtplan vagtplanWindow = new Vagtplan(_username, _role);
+            Vagtplan vagtplanWindow = new Vagtplan(_user);
             Application.Current.MainWindow = vagtplanWindow;
             vagtplanWindow.Show();
             this.Close();
+        }
+        private void EmployeesButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            if (!_user.IsAdmin())
+            {
+                MessageBox.Show("Kun admin har adgang til medarbejdere.");
+                return;
+            }
+
+            MedarbejderVindue window =
+                new MedarbejderVindue(_user);
+
+            Application.Current.MainWindow = window;
+            window.Show();
+            Close();
         }
     }
 }

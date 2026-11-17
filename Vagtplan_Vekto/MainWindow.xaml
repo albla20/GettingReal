@@ -84,13 +84,14 @@
                 </Button>
 
                 <Button x:Name="EmployeesButton"
-                        Margin="5"
-                        Padding="25"
-                        Background="White"
-                        BorderThickness="0"
-                        Cursor="Hand"
-                        HorizontalContentAlignment="Left"
-                        Visibility="Collapsed">
+        Margin="5"
+        Padding="25"
+        Background="White"
+        BorderThickness="0"
+        Cursor="Hand"
+        HorizontalContentAlignment="Left"
+        Visibility="Collapsed"
+        Click="EmployeesButton_Click">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border Background="{TemplateBinding Background}"

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.IO;
 using System.Windows;
-using Vagtplan_Vekto;
 using VektoWorkshop.Services;
+using Vagtplan_Vekto.Models;
 
 namespace VektoWorkshop
 {
@@ -31,15 +31,18 @@ namespace VektoWorkshop
 
             try
             {
-                bool isValid = userService.ValidateLogin(username, password, out string role);
+                User? user = userService.GetUser(
+                    username,
+                    password);
 
-                if (isValid)
+                if (user != null)
                 {
-                    // Login lykkedes - åbn forsiden
-                    MainWindow mainWindow = new MainWindow(username, role);
+                    MainWindow mainWindow =
+                        new MainWindow(user);
+
                     Application.Current.MainWindow = mainWindow;
                     mainWindow.Show();
-                    this.Close();
+                    Close();
                 }
                 else
                 {
