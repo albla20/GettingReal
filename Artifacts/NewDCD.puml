@@ -22,6 +22,7 @@ class ShiftController {
   + requestSwap(shift : Shift, requester : User) : ShiftSwapRequest
   + releaseShift(shift : Shift, reason : String) : ShiftRelease
   + acceptSwap(request : ShiftSwapRequest) : void
+  + rejectSwap(request : ShiftSwapRequest) : void
 }
 
 class User {
