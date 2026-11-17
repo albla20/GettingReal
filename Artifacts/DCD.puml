@@ -5,11 +5,6 @@ skinparam ranksep 80
 skinparam nodesep 80
 hide circle
 
-enum SwapStatus <<enumeration>> {
-  SENT
-  ACCEPTED
-  REJECTED
-}
 
 enum ReleaseStatus <<enumeration>> { 
   PENDING
@@ -17,65 +12,76 @@ enum ReleaseStatus <<enumeration>> {
   TAKEN_OVER
 }
 
+class ShiftController {
+  + requestSwap(shift : Shift, requester : User) : ShiftSwapRequest
+  + releaseShift(shift : Shift, reason : String) : ShiftRelease
+}
+
 class User {
-  + firstName : String
-  + lastName : String
-  + username : String
+  - firstName : String
+  - lastName : String
+  - username : String
   - password : String
-  + role : String
+  - role : String
   --
-  + logIn(username : String, password : String) : boolean
+  + getFirstName() : String
+  + getLastName() : String
+  + getUsername() : String
+  + getRole() : String
   + logOut() : void
-  + getAvailableShifts() : List<Shift>
-  + takeShift(shift : Shift) : void
-  - isAdmin() : boolean
+  + logIn() : void
+  + isAdmin() : boolean
 }
 
 class Admin {
-  - createShift(admin : Shift) : void
-  - createUser(admin : User) : void
-  - deleteUser(admin : User) : void
-  - appointUserToShift(admin : User, shift : Shift) : void
+  + createShift(date : LocalDate, start : LocalTime, end : LocalTime) : void
+  + deleteShift(shift : Shift) : void
+  + createUser(user : User) : void
+  + deleteUser(user : User) : void
+  + assignUserToShift(user : User, shift : Shift) : void
 }
 
 class Shift {
-  + date : LocalDate
-  + plannedStart : LocalTime
-  + plannedEnd : LocalTime
+  - date : LocalDate
+  - plannedStart : LocalTime
+  - plannedEnd : LocalTime
   --
   + isAvailable() : boolean
-  + assignUser(user : User) : void
-  + removeUser() : void
-  + release(reason : Reason) : ShiftRelease
+  + release(reason : String) : ShiftRelease
 }
 
 class ShiftSwapRequest {
-  + requestedAt : LocalDateTime
-  + status : SwapStatus
+  - requestedAt : LocalDateTime
+  - status : SwapStatus
   --
   + send() : void
-  + accept() : void
-  + reject() : void
 }
 
 class ShiftRelease {
-  + reason : Reason
-  + releasedAt : LocalDateTime
-  + status : ReleaseStatus
+  - reason : String
+  - releasedAt : LocalDateTime
+  - status : ReleaseStatus
   --
-  updateStatus(shift : ReleaseStatus) : void
+  + updateStatus(status : ReleaseStatus) : void
+  + getreason() : String
 }
 
-Shift "0..*" -- "0..1" User : Shift
+' Arv
+Admin --|> User : inherits
 
-ShiftSwapRequest "0..*" --> "1" Shift : shift
-ShiftSwapRequest "0..*" -- "1" User : requester/collegue
+' Controller afhængigheder for almindelige medarbejder-handlinger
+ShiftController ..> Shift : manages 
+ShiftController ..> User #transparent : <color:transparent>Usynlig tekst</color>
+ShiftController ..> ShiftSwapRequest : coordinates 
 
-User "1" -- "1" Admin : admin
+' Klasserelationer
+Shift "0..*" -- "0..1" User : assigned to 
 
-ShiftRelease "0..*" --> "1" Shift : shift
-ShiftRelease "0..*" --> "1" User : releasedBy
+ShiftSwapRequest "0..*" --> "1" Shift 
+ShiftSwapRequest "0..*" -- "1" User : requester/colleague 
 
-ShiftSwapRequest .. SwapStatus
+ShiftRelease "0..*" --> "1" Shift : shift 
+ShiftRelease "0..*" --> "1" User : releasedBy 
+
 ShiftRelease .. ReleaseStatus
 @enduml
