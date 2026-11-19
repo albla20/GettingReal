@@ -10,26 +10,30 @@ namespace Vagtplan_Vekto.Models
         public Admin(
             string firstName,
             string lastName,
-            string username,
-            string password)
+            string initials,
+            string password,
+            string email,
+            int phonenumber)
             : base(
                 firstName,
                 lastName,
-                username,
+                initials,
                 password,
-                "Admin")
+                "Admin",
+                email,
+                phonenumber)
         {
             shifts = new List<Shift>();
         }
 
         public void CreateUser(User user)
         {
-            // UserFileService skal senere gemme brugeren.
+            // UserFileRepository skal senere gemme brugeren.
         }
 
         public void DeleteUser(User user)
         {
-            // UserFileService skal senere slette brugeren.
+            // UserFileRepository skal senere slette brugeren.
         }
 
         public void CreateShift(

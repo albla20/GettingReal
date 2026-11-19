@@ -13,18 +13,18 @@ skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 title SSD UC1: Vis vagtplanen
-actor Medarbejder
+actor Bruger
 participant ":System" as S
 
-Medarbejder -> S : logInd(brugernavn, kode)
+Bruger -> S : logInd(initialer, kode)
 alt gyldigt login
-    S -->> Medarbejder : loginOK
-    Medarbejder -> S : visVagtplan()
-    S -->> Medarbejder : vagtplan
-    Medarbejder -> S : logUd()
-    S -->> Medarbejder : loggetUd
+    S -->> Bruger : loginOK
+    Bruger -> S : visVagtplan()
+    S -->> Bruger : vagtplan
+    Bruger -> S : logUd()
+    S -->> Bruger : loggetUd
 else ugyldigt login
-    S -->> Medarbejder : fejl(ugyldigt login)
+    S -->> Bruger : fejl(ugyldigt login)
 end
 @enduml
 
@@ -42,24 +42,24 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC2: Byt vagt med en anden medarbejder
-actor Medarbejder
+title SSD UC2: Byt vagt med en anden Brugers vagt
+actor Bruger
 participant ":System" as S
 
-Medarbejder -> S : logInd(brugernavn, kode)
-S -->> Medarbejder : loginOK
-Medarbejder -> S : visVagtplan()
-S -->> Medarbejder : vagtplan
-Medarbejder -> S : anmodOmVagtbytte(vagtId, andenMedarbejderId)
+Bruger -> S : logInd(Initialer, kode)
+S -->> Bruger : loginOK
+Bruger -> S : visVagtplan()
+S -->> Bruger : vagtplan
+Bruger -> S : anmodOmVagtbytte(vagtId, andenBrugerId)
 alt bytteanmodning sendt
-    S -->> Medarbejder : bekræftelse(anmodning sendt)
-    Medarbejder -> S : visVagtplan()
-    S -->> Medarbejder : opdateret vagtplan
+    S -->> Bruger : bekræftelse(anmodning sendt)
+    Bruger -> S : visVagtplan()
+    S -->> Bruger : opdateret vagtplan
 else anmodning mislykkedes
-    S -->> Medarbejder : fejl(vagtbytte kunne ikke sendes)
+    S -->> Bruger : fejl(vagtbytte kunne ikke sendes)
 end
-Medarbejder -> S : logUd()
-S -->> Medarbejder : loggetUd
+Bruger -> S : logUd()
+S -->> Bruger : loggetUd
 @enduml
 
 @startuml UC3
@@ -77,22 +77,22 @@ skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 title SSD UC3: Tildel vagter
-actor Ejer
+actor Admin
 participant ":System" as S
 
-Ejer -> S : logInd(brugernavn, kode)
+Admin -> S : logInd(Initialer, kode)
 alt gyldigt login
-    S -->> Ejer : loginOK
-    Ejer -> S : visTilgængeligeVagter()
-    S -->> Ejer : liste af ledige vagter
+    S -->> Admin : loginOK
+    Admin -> S : visTilgængeligeVagter()
+    S -->> Admin : liste af ledige vagter
     loop for hver vagt der skal tildeles
-        Ejer -> S : tildelVagt(vagtId, medarbejderId)
-        S -->> Ejer : bekræftelse(vagt tildelt)
+        Admin -> S : tildelVagt(vagtId, brugerId)
+        S -->> Admin : bekræftelse(vagt tildelt)
     end
-    Ejer -> S : logUd()
-    S -->> Ejer : loggetUd
+    Admin -> S : logUd()
+    S -->> Admin : loggetUd
 else ugyldigt login
-    S -->> Ejer : fejl(ugyldigt login)
+    S -->> Admin : fejl(ugyldigt login)
 end
 @enduml
 
@@ -111,21 +111,21 @@ skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 title SSD UC4: Afmeld vagt
-actor Medarbejder
+actor Bruger
 participant ":System" as S
 
-Medarbejder -> S : logInd(brugernavn, kode)
-S -->> Medarbejder : loginOK
-Medarbejder -> S : visVagtplan()
-S -->> Medarbejder : vagtplan
-Medarbejder -> S : afmeldVagt(vagtId, årsag)
+Bruger -> S : logInd(Initialer, kode)
+S -->> Bruger : loginOK
+Bruger -> S : visVagtplan()
+S -->> Bruger : vagtplan
+Bruger -> S : afmeldVagt(vagtId, årsag)
 alt afmelding mulig
-    S -->> Medarbejder : bekræftelse(vagt lagt op som ledig)
+    S -->> Bruger : bekræftelse(vagt lagt op som ledig)
 else afmelding ikke mulig
-    S -->> Medarbejder : fejl(vagten beholdes)
+    S -->> Bruger : fejl(vagten beholdes)
 end
-Medarbejder -> S : logUd()
-S -->> Medarbejder : loggetUd
+Bruger -> S : logUd()
+S -->> Bruger : loggetUd
 @enduml
 
 @startuml UC5
@@ -143,14 +143,14 @@ skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 title SSD UC5: Log ind
-actor "Medarbejder/Ejer" as Bruger
+actor "Bruger/Admin" as Bruger
 participant ":System" as S
 
-Bruger -> S : logInd(brugernavn, kode)
+Bruger -> S : logInd(Initialer, kode)
 alt gyldigt login
     S -->> Bruger : loginOK(startside)
 else ugyldigt login
-    S -->> Bruger : fejl(forkert brugernavn eller kode)
+    S -->> Bruger : fejl(forkert initialer eller kode)
 end
 @enduml
 
@@ -169,7 +169,7 @@ skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 title SSD UC6: Log ud
-actor "Medarbejder/Ejer" as Bruger
+actor "Bruger/Admin" as Bruger
 participant ":System" as S
 
 Bruger -> S : logUd()
@@ -191,10 +191,10 @@ skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 title SSD UC7: Se tilgængelige vagter
-actor "Medarbejder/Ejer" as Bruger
+actor "Bruger/Admin" as Bruger
 participant ":System" as S
 
-Bruger -> S : logInd(brugernavn, kode)
+Bruger -> S : logInd(Initialer, kode)
 S -->> Bruger : loginOK
 Bruger -> S : visTilgængeligeVagter()
 alt der findes ledige vagter
@@ -222,19 +222,19 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC8: Tilføj ny medarbejder til vagtplanen
-actor "Medarbejder/Ejer" as Bruger
+title SSD UC8: Tilføj ny bruger til vagtplanen
+actor "Bruger/Admin" as Bruger
 participant ":System" as S
 
-Bruger -> S : logInd(brugernavn, kode)
+Bruger -> S : logInd(Initialer, kode)
 S -->> Bruger : loginOK
 Bruger -> S : visVagtplan()
 S -->> Bruger : vagtplan
-Bruger -> S : tilføjMedarbejder(navn, kontaktinfo)
+Bruger -> S : tilføjBruger(navn, kontaktinfo)
 alt oplysninger gyldige
-    S -->> Bruger : bekræftelse(medarbejder gemt)
+    S -->> Bruger : bekræftelse(bruger gemt)
 else ugyldige oplysninger / ikke gemt
-    S -->> Bruger : fejl(medarbejder ikke gemt)
+    S -->> Bruger : fejl(bruger ikke gemt)
 end
 @enduml
 
@@ -252,21 +252,21 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC9: Fjern eksisterende medarbejder fra vagtplanen
-actor Ejer
+title SSD UC9: Fjern eksisterende bruger fra vagtplanen
+actor Admin
 participant ":System" as S
 
-Ejer -> S : logInd(brugernavn, kode)
-S -->> Ejer : loginOK
-Ejer -> S : visVagtplan()
-S -->> Ejer : vagtplan med tildelte medarbejdere
-Ejer -> S : fjernMedarbejder(medarbejderId)
-S -->> Ejer : anmodning om bekræftelse
-Ejer -> S : bekræftFjernelse(medarbejderId)
+Admin -> S : logInd(Initialer, kode)
+S -->> Admin : loginOK
+Admin -> S : visVagtplan()
+S -->> Admin : vagtplan med tildelte brugere
+Admin -> S : fjernBruger(brugerId)
+S -->> Admin : anmodning om bekræftelse
+Admin -> S : bekræftFjernelse(brugerId)
 alt fjernelse lykkedes
-    S -->> Ejer : bekræftelse(medarbejder fjernet)
+    S -->> Admin : bekræftelse(bruger fjernet)
 else forbindelsesfejl
-    S -->> Ejer : fejl(medarbejder bevares på vagtplanen)
+    S -->> Admin : fejl(bruger bevares på vagtplanen)
 end
 @enduml
 
@@ -285,16 +285,16 @@ skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 title SSD UC10: Log ind som admin bruger
-actor Ejer
+actor Admin
 participant ":System" as S
 
-Ejer -> S : logIndSomAdmin(brugernavn, kode)
+Admin -> S : logIndSomAdmin(initialer, kode)
 alt gyldig admin
-    S -->> Ejer : loginOK
-    Ejer -> S : visAdminMuligheder()
-    S -->> Ejer : liste af admin-funktioner
+    S -->> Admin : loginOK
+    Admin -> S : visAdminMuligheder()
+    S -->> Admin : liste af admin-funktioner
 else admin findes ikke / ingen adgang
-    S -->> Ejer : fejl(ingen adgang som admin)
+    S -->> Admin : fejl(ingen adgang som admin)
 end
 @enduml
 
@@ -312,26 +312,26 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC11: Redigerer information om medarbejder
-actor Ejer
+title SSD UC11: Redigér information om bruger
+actor Admin
 participant ":System" as S
 
-Ejer -> S : logIndSomAdmin(brugernavn, kode)
-S -->> Ejer : loginOK
-Ejer -> S : visAdminMuligheder()
-S -->> Ejer : liste af admin-funktioner
-Ejer -> S : hentMedarbejderliste()
-S -->> Ejer : liste over medarbejdere
-Ejer -> S : vælgMedarbejder(medarbejderId)
-S -->> Ejer : medarbejderinformation
-Ejer -> S : redigerMedarbejder(medarbejderId, nyeData)
+Admin -> S : logIndSomAdmin(initialer, kode)
+S -->> Admin : loginOK
+Admin -> S : visAdminMuligheder()
+S -->> Admin : liste af admin-funktioner
+Admin -> S : hentBrugerliste()
+S -->> Admin : liste over brugere
+Admin -> S : vælgBruger(brugerId)
+S -->> Admin : brugerinformation
+Admin -> S : redigerBruger(brugerId, nyeData)
 alt data gyldig og rettigheder OK
-    S -->> Ejer : bekræftelse(data gemt)
+    S -->> Admin : bekræftelse(data gemt)
 else forkerte data eller manglende rettigheder
-    S -->> Ejer : fejl(ændring ikke gemt)
+    S -->> Admin : fejl(ændring ikke gemt)
 end
-Ejer -> S : logUd()
-S -->> Ejer : loggetUd
+Admin -> S : logUd()
+S -->> Admin : loggetUd
 @enduml
 
 @startuml UC12
@@ -348,19 +348,19 @@ skinparam SequenceGroupBackgroundColor white
 skinparam SequenceGroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
-title SSD UC12: Opret login til medarbejder
-actor Ejer
+title SSD UC12: Opret login til bruger
+actor Admin
 participant ":System" as S
 
-Ejer -> S : logIndSomAdmin(brugernavn, kode)
-S -->> Ejer : loginOK
-Ejer -> S : visAdminMuligheder()
-S -->> Ejer : liste af admin-funktioner
-Ejer -> S : opretMedarbejderLogin(fuldtNavn, brugernavn, kode)
+Admin -> S : logIndSomAdmin(initialer, kode)
+S -->> Admin : loginOK
+Admin -> S : visAdminMuligheder()
+S -->> Admin : liste af admin-funktioner
+Admin -> S : opretBrugerLogin(fuldtNavn, initialer, kode)
 alt oplysninger gyldige
-    S -->> Ejer : bekræftelse(medarbejder oprettet med login)
-else ugyldige oplysninger / brugernavn findes
-    S -->> Ejer : fejl(login ikke oprettet)
+    S -->> Admin : bekræftelse(bruger oprettet med login)
+else ugyldige oplysninger / initialer findes allerede
+    S -->> Admin : fejl(login ikke oprettet)
 end
 @enduml
 

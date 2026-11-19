@@ -7,22 +7,28 @@ namespace Vagtplan_Vekto.Models
     {
         private string firstName;
         private string lastName;
-        private string username;
+        private string initials;
         private string password;
         private string role;
+        private int phonenumber;
+        private string email;
 
         public User(
             string firstName,
             string lastName,
-            string username,
+            string initials,
             string password,
-            string role)
+            string role,
+            string email,
+            int phonenumber)
         {
             this.firstName = firstName;
             this.lastName = lastName;
-            this.username = username;
+            this.initials = initials;
             this.password = password;
             this.role = role;
+            this.email = email;
+            this.phonenumber = phonenumber;
         }
 
         public string GetFirstName()
@@ -35,9 +41,9 @@ namespace Vagtplan_Vekto.Models
             return lastName;
         }
 
-        public string GetUsername()
+        public string GetInitials()
         {
-            return username;
+            return initials;
         }
 
         public string GetRole()
@@ -45,6 +51,15 @@ namespace Vagtplan_Vekto.Models
             return role;
         }
 
+        public int GetPhonenumber()
+        {
+            return phonenumber;
+        }
+
+        public string GetEmail()
+        {
+            return email;
+        }
         public void LogIn()
         {
             // Login bliver kontrolleret af UserFileService.

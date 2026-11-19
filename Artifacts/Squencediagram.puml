@@ -8,7 +8,7 @@ participant "System" as System #white
 
 [-> UI: SelectViewSchedule()
 activate UI
-UI -> System: RequestEmployeeSchedule(employeeId)
+UI -> System: RequestUserSchedule(userId)
 activate System
 System -->> UI: scheduleData
 deactivate System
@@ -20,13 +20,13 @@ deactivate UI
 hide footbox
 skinparam BoxPadding 10
 skinparam ParticipantPadding 10
-title UC2: Swap Shift with Another Employee
+title UC2: Swap Shift with Another User
 participant "User Interface" as UI #white
 participant "System" as System #white
 
 [-> UI: SelectSwapShift(shiftId)
 activate UI
-UI -> System: RequestShiftSwap(shiftId, targetEmployeeId)
+UI -> System: RequestShiftSwap(shiftId, targetUserId)
 activate System
 System -->> UI: confirmation
 deactivate System
@@ -51,9 +51,9 @@ deactivate System
 System -[#transparent]->> UI:
 deactivate UI
 
-[-> UI: AssignShiftToEmployee(shiftId, employeeId)
+[-> UI: AssignShiftToUser(shiftId, userId)
 activate UI
-UI -> System: SaveShiftAssignment(shiftId, employeeId)
+UI -> System: SaveShiftAssignment(shiftId, userId)
 activate System
 System -->> UI: confirmation
 deactivate System
@@ -88,9 +88,9 @@ participant "User Interface" as UI #white
 participant "System" as System #white
 
 [-> UI: OpenAppAndSelectLogin()
-[-> UI: EnterCredentials(username, password)
+[-> UI: EnterCredentials(initials, password)
 activate UI
-UI -> System: ValidateCredentials(username, password)
+UI -> System: ValidateCredentials(initials, password)
 activate System
 System -->> UI: validateCredentials()
 alt Valid Credentials
@@ -141,17 +141,17 @@ UI -->>[: displayAvailableShifts(openShifts)
 deactivate UI
 @enduml
 
-@startuml UC8_Add_Employee
+@startuml UC8_Add_User_to_Schedule
 hide footbox
 skinparam BoxPadding 10
 skinparam ParticipantPadding 10
-title UC8: Add New Employee to Schedule
+title UC8: Add New User to Schedule
 participant "User Interface" as UI #white
 participant "System" as System #white
 
-[-> UI: AddEmployeeDetailsToSchedule(employeeData)
+[-> UI: AddUserDataToSchedule(userData)
 activate UI
-UI -> System: SaveEmployeeScheduleAssignment(employeeData)
+UI -> System: SaveUserScheduleAssignment(userData)
 activate System
 System -->> UI: confirmation
 deactivate System
@@ -159,18 +159,18 @@ UI -->>[: displayUpdatedSchedule()
 deactivate UI
 @enduml
 
-@startuml UC9_Remove_Employee
+@startuml UC9_Remove_User
 hide footbox
 skinparam BoxPadding 10
 skinparam ParticipantPadding 10
-title UC9: Remove Existing Employee from Schedule
+title UC9: Remove Existing User from Schedule
 participant "User Interface" as UI #white
 participant "System" as System #white
 
-[-> UI: SelectEmployeeToRemove(employeeId)
+[-> UI: SelectUserToRemove(userId)
 [-> UI: ConfirmRemoval()
 activate UI
-UI -> System: RemoveEmployeeFromSchedule(employeeId)
+UI -> System: RemoveUserFromSchedule(userId)
 activate System
 
 alt Success
@@ -192,9 +192,9 @@ title UC10: Log In as Admin
 participant "User Interface" as UI #white
 participant "System" as System #white
 
-[-> UI: EnterAdminCredentials(username, password)
+[-> UI: EnterAdminCredentials(initials, password)
 activate UI
-UI -> System: ValidateCredentials(username, password)
+UI -> System: ValidateCredentials(initials, password)
 activate System
 System -->> UI: GrantAdminPrivileges()
 deactivate System
@@ -202,19 +202,19 @@ UI -->>[: DisplayAdminDashboard()
 deactivate UI
 @enduml
 
-@startuml UC11_Edit_Employee
+@startuml UC11_Edit_User
 hide footbox
 skinparam BoxPadding 10
 skinparam ParticipantPadding 10
-title UC11: Edit Employee Information
+title UC11: Edit User Information
 participant "User Interface" as UI #white
 participant "System" as System #white
 
-[-> UI: SelectEmployeeFromList(employeeId)
+[-> UI: SelectUserFromList(userId)
 activate UI
-UI -> System: FetchEmployeeDetails(employeeId)
+UI -> System: FetchUserDetails(userId)
 activate System
-System -->> UI: employeeDetails
+System -->> UI: userDetails
 deactivate System
 System -[#transparent]->> UI:
 deactivate UI
@@ -233,7 +233,7 @@ deactivate UI
 hide footbox
 skinparam BoxPadding 10
 skinparam ParticipantPadding 10
-title UC12: Create Employee Login
+title UC12: Create User Login
 participant "User Interface" as UI #white
 participant "System" as System #white
 

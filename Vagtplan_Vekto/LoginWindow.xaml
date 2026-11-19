@@ -51,10 +51,10 @@
                            Foreground="Gray"
                            Margin="0,0,0,30"/>
 
-                <TextBlock Text="Brugernavn"
+                <TextBlock Text="Initialer"
                            Margin="0,0,0,8"/>
 
-                <TextBox x:Name="UsernameTextBox"
+                <TextBox x:Name="InitialsTextBox"
                          Height="42"
                          Padding="10"
                          Margin="0,0,0,20"/>

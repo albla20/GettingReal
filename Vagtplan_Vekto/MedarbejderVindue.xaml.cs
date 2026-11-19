@@ -30,10 +30,13 @@ namespace Vagtplan_Vekto
 
         private void CreateEmployeeButton_Click(object sender, RoutedEventArgs e)
         {
+            int.TryParse(PhoneNumberTextBox.Text, out int phonenumber);
             bool created = _employeeService.TryCreateEmployee(
                 FullNameTextBox.Text,
-                UsernameTextBox.Text,
+                InitialsTextBox.Text,
                 PasswordInput.Password,
+                EmailTextBox.Text,
+                phonenumber,
                 out string errorMessage);
 
             if (created == true)
@@ -42,7 +45,7 @@ namespace Vagtplan_Vekto
                 MessageBox.Show("Medarbejder oprettet.");
 
                 FullNameTextBox.Clear();
-                UsernameTextBox.Clear();
+                InitialsTextBox.Clear();
                 PasswordInput.Clear();
             }
             else
