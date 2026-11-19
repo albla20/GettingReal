@@ -21,6 +21,7 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
             {
                 CreateUser("Standard Medarbejder", "medarbejder", "Vekto123!", "Employee");
                 CreateUser("System Admin","Admin","Vekto1234!","Admin");
+                CreateUser("Peter Pedal", "Peter", "vekto", "Admin");
             }
         }
         public void CreateUser(string fullName, string username, string password,string role)
