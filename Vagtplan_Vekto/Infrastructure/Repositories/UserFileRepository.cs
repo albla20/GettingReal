@@ -11,13 +11,7 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
 
         public UserFileRepository()
         {
-            string projectFolder = Path.GetFullPath(
-                Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "..",
-                    "..",
-                    ".."));
-
+            string projectFolder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"..","..",".."));
             string dataFolder = Path.Combine(projectFolder, "Data");
             Directory.CreateDirectory(dataFolder);
 
@@ -25,17 +19,8 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
 
             if (!File.Exists(filePath))
             {
-                CreateUser(
-                    "Standard Medarbejder",
-                    "medarbejder",
-                    "Vekto123!",
-                    "Employee");
-
-                CreateUser(
-                    "System Admin",
-                    "Admin",
-                    "Vekto1234!",
-                    "Admin");
+                CreateUser("Standard Medarbejder", "medarbejder", "Vekto123!", "Employee");
+                CreateUser("System Admin","Admin","Vekto1234!","Admin");
             }
         }
         public void CreateUser(string fullName, string username, string password,string role)
@@ -101,11 +86,7 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
                     : string.Empty;
 
                 string lastName = nameParts.Length > 1
-                    ? string.Join(
-                        " ",
-                        nameParts,
-                        1,
-                        nameParts.Length - 1)
+                    ? string.Join(" ", nameParts, 1, nameParts.Length - 1)
                     : string.Empty;
 
                 if (savedRole == "Admin")
