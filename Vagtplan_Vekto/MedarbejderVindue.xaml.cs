@@ -32,7 +32,7 @@ namespace Vagtplan_Vekto
         {
             bool created = _employeeService.TryCreateEmployee(
                 FullNameTextBox.Text,
-                UsernameTextBox.Text,
+                InitialsTextBox.Text,
                 PasswordInput.Password,
                 out string errorMessage);
 
@@ -42,7 +42,7 @@ namespace Vagtplan_Vekto
                 MessageBox.Show("Medarbejder oprettet.");
 
                 FullNameTextBox.Clear();
-                UsernameTextBox.Clear();
+                InitialsTextBox.Clear();
                 PasswordInput.Clear();
             }
             else

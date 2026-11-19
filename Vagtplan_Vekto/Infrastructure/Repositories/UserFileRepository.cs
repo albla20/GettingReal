@@ -24,13 +24,13 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
                 CreateUser("Peter Pedal", "Peter", "vekto", "Admin");
             }
         }
-        public void CreateUser(string fullName, string username, string password,string role)
+        public void CreateUser(string fullName, string initials, string password,string role)
         {
             using StreamWriter writer = new StreamWriter(filePath, true);
-            writer.WriteLine($"{fullName}|{username}|{password}|{role}");
+            writer.WriteLine($"{fullName}|{initials}|{password}|{role}");
         }
 
-        public bool UsernameExists(string username)
+        public bool UsernameExists(string initials)
         {
             using StreamReader reader = new StreamReader(filePath);
 
@@ -40,23 +40,22 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
             {
                 string[] userData = line.Split('|');
 
-                string? existingUsername = userData.Length >= 4
+                string? existingInitials = userData.Length >= 4
                         ? userData[1]
                         : userData.Length >= 3
                             ? userData[0]
                             : null;
 
-                if (existingUsername != null && string.Equals(existingUsername, username, StringComparison.OrdinalIgnoreCase))
+                if (existingInitials != null && string.Equals(existingInitials, initials, StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
             }
             return false;
         }
-        public User? GetUser(string username, string password)
+        public User? GetUser(string initials, string password)
         {
-            using StreamReader reader =
-                new StreamReader(filePath);
+            using StreamReader reader = new StreamReader(filePath);
 
             string? line;
 
@@ -69,11 +68,11 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
                     continue;
                 }
                 string fullName = userData[0];
-                string savedUsername = userData[1];
+                string savedInitials = userData[1];
                 string savedPassword = userData[2];
                 string savedRole = userData[3];
 
-                if (username != savedUsername || password != savedPassword)
+                if (initials != savedInitials || password != savedPassword)
                 {
                     continue;
                 }
@@ -92,9 +91,9 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
 
                 if (savedRole == "Admin")
                 {
-                    return new Admin(firstName,lastName,savedUsername,savedPassword);
+                    return new Admin(firstName,lastName,savedInitials,savedPassword);
                 }
-                return new User(firstName, lastName, savedUsername, savedPassword, savedRole);
+                return new User(firstName, lastName, savedInitials, savedPassword, savedRole);
             }
             return null;
         }

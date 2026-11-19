@@ -12,9 +12,9 @@ namespace Vagtplan_Vekto.Application.Services
             this.userRepository = userRepository;
         }
 
-        public User? Login(string username, string password)
+        public User? Login(string initials, string password)
         {
-            return userRepository.GetUser(username, password);
+            return userRepository.GetUser(initials, password);
         }
     }
 }

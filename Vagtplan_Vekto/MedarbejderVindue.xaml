@@ -20,8 +20,8 @@
                 <TextBlock Text="Navn"/>
                 <TextBox x:Name="FullNameTextBox" Height="36" Margin="0,6,0,14"/>
 
-                <TextBlock Text="Brugernavn"/>
-                <TextBox x:Name="UsernameTextBox" Height="36" Margin="0,6,0,14"/>
+                <TextBlock Text="Initialer"/>
+                <TextBox x:Name="InitialsTextBox" Height="36" Margin="0,6,0,14"/>
 
                 <TextBlock Text="Adgangskode"/>
                 <PasswordBox x:Name="PasswordInput" Height="36" Margin="0,6,0,14"/>

@@ -13,7 +13,7 @@ namespace VektoWorkshop
             InitializeComponent();
             _user = user;
 
-            WelcomeTextBlock.Text = $"Velkommen, {user.GetUsername()}!";
+            WelcomeTextBlock.Text = $"Velkommen, {user.GetInitials()}!";
             EmployeesButton.Visibility = user.IsAdmin() ? Visibility.Visible : Visibility.Collapsed;
         }
 

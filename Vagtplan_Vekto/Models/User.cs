@@ -7,20 +7,20 @@ namespace Vagtplan_Vekto.Models
     {
         private string firstName;
         private string lastName;
-        private string username;
+        private string initials;
         private string password;
         private string role;
 
         public User(
             string firstName,
             string lastName,
-            string username,
+            string initials,
             string password,
             string role)
         {
             this.firstName = firstName;
             this.lastName = lastName;
-            this.username = username;
+            this.initials = initials;
             this.password = password;
             this.role = role;
         }
@@ -35,9 +35,9 @@ namespace Vagtplan_Vekto.Models
             return lastName;
         }
 
-        public string GetUsername()
+        public string GetInitials()
         {
-            return username;
+            return initials;
         }
 
         public string GetRole()

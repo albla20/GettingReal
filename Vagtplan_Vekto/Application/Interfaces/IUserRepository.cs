@@ -7,10 +7,10 @@ namespace Vagtplan_Vekto.Application.Interfaces
 {
     public interface IUserRepository
     {
-        User? GetUser(string username, string password);
+        User? GetUser(string initials, string password);
 
-        bool UsernameExists(string username);
+        bool UsernameExists(string initials);
 
-        void CreateUser(string fullName, string username, string password, string role);
+        void CreateUser(string fullName, string initials, string password, string role);
     }
 }

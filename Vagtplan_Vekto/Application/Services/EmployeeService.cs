@@ -11,25 +11,25 @@ namespace Vagtplan_Vekto.Application.Services
             this.userRepository = userRepository;
         }
 
-        public bool TryCreateEmployee(string fullName, string username, string password, out string errorMessage)
+        public bool TryCreateEmployee(string fullName, string initials, string password, out string errorMessage)
         {
             fullName = fullName.Trim();
-            username = username.Trim();
+            initials = initials.Trim();
 
             if (string.IsNullOrWhiteSpace(fullName) ||
-                string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(initials) ||
                 string.IsNullOrWhiteSpace(password))
             {
                 errorMessage = "Alle felter er påkrævet.";
                 return false;
             }
 
-            if (userRepository.UsernameExists(username))
+            if (userRepository.UsernameExists(initials))
             {
-                errorMessage = "Brugernavn findes allerede.";
+                errorMessage = "Initialerne findes allerede.";
                 return false;
             }
-            userRepository.CreateUser(fullName, username, password,"Employee");
+            userRepository.CreateUser(fullName, initials, password,"Employee");
             errorMessage = string.Empty;
             return true;
         }

@@ -20,10 +20,10 @@ namespace VektoWorkshop
 
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
-            string username = UsernameTextBox.Text.Trim();
+            string initials = InitialsTextBox.Text.Trim();
             string password = PasswordInput.Password;
 
-            if (string.IsNullOrWhiteSpace(username) ||
+            if (string.IsNullOrWhiteSpace(initials) ||
                 string.IsNullOrEmpty(password))
             {
                 ShowError("Udfyld brugernavn og adgangskode.");
@@ -32,7 +32,7 @@ namespace VektoWorkshop
 
             try
             {
-                User? user = authenticationService.Login(username, password);
+                User? user = authenticationService.Login(initials, password);
 
                 if (user != null)
                 {
@@ -46,7 +46,7 @@ namespace VektoWorkshop
                 else
                 {
                     ShowError(
-                        "Forkert brugernavn eller adgangskode.");
+                        "Forkert indtastet initialer eller adgangskode.");
 
                     PasswordInput.Clear();
                 }

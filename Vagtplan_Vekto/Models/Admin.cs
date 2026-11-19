@@ -10,12 +10,12 @@ namespace Vagtplan_Vekto.Models
         public Admin(
             string firstName,
             string lastName,
-            string username,
+            string initials,
             string password)
             : base(
                 firstName,
                 lastName,
-                username,
+                initials,
                 password,
                 "Admin")
         {
