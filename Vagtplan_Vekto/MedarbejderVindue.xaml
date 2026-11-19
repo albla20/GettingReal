@@ -20,6 +20,12 @@
                 <TextBlock Text="Navn"/>
                 <TextBox x:Name="FullNameTextBox" Height="36" Margin="0,6,0,14"/>
 
+                <TextBlock Text="Email"/>
+                <TextBox x:Name="EmailTextBox" Height="36" Margin="0,6,0,14"/>
+
+                <TextBlock Text="Telefonnummer"/>
+                <TextBox x:Name="PhoneNumberTextBox" Height="36" Margin="0,6,0,14"/>
+
                 <TextBlock Text="Initialer"/>
                 <TextBox x:Name="InitialsTextBox" Height="36" Margin="0,6,0,14"/>
 

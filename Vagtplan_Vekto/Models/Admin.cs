@@ -12,16 +12,16 @@ namespace Vagtplan_Vekto.Models
             string lastName,
             string initials,
             string password,
-            string phonenumber,
-            string email)
+            string email,
+            int phonenumber)
             : base(
                 firstName,
                 lastName,
                 initials,
                 password,
-                phonenumber,
+                "Admin",
                 email,
-                "Admin")
+                phonenumber)
         {
             shifts = new List<Shift>();
         }

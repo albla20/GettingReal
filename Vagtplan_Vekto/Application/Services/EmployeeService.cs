@@ -11,14 +11,15 @@ namespace Vagtplan_Vekto.Application.Services
             this.userRepository = userRepository;
         }
 
-        public bool TryCreateEmployee(string fullName, string initials, string password, out string errorMessage)
+        public bool TryCreateEmployee(string fullName, string initials, string password, string email, int phonenumber, out string errorMessage)
         {
             fullName = fullName.Trim();
             initials = initials.Trim();
 
             if (string.IsNullOrWhiteSpace(fullName) ||
                 string.IsNullOrWhiteSpace(initials) ||
-                string.IsNullOrWhiteSpace(password))
+                string.IsNullOrWhiteSpace(password) ||
+                string.IsNullOrWhiteSpace(email))
             {
                 errorMessage = "Alle felter er påkrævet.";
                 return false;
@@ -29,7 +30,7 @@ namespace Vagtplan_Vekto.Application.Services
                 errorMessage = "Initialerne findes allerede.";
                 return false;
             }
-            userRepository.CreateUser(fullName, initials, password,"Employee");
+            userRepository.CreateUser(fullName, initials, password, "Employee", email, phonenumber);
             errorMessage = string.Empty;
             return true;
         }
