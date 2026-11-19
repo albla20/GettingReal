@@ -45,7 +45,10 @@ namespace Vagtplan_Vekto.Models
         {
             return initials;
         }
-
+        public string GetPassword()
+        {
+            return password;
+        }
         public string GetRole()
         {
             return role;
