@@ -1,20 +1,21 @@
 ﻿using System;
 using System.IO;
 using System.Windows;
-using VektoWorkshop.Services;
 using Vagtplan_Vekto.Models;
+using Vagtplan_Vekto.Application.Services;
+using Vagtplan_Vekto.Infrastructure.Repositories;
 
 namespace VektoWorkshop
 {
     public partial class LoginWindow : Window
     {
-        private readonly UserFileService userService;
+        private readonly AuthenticationService authenticationService;
 
         public LoginWindow()
         {
             InitializeComponent();
 
-            userService = new UserFileService();
+            authenticationService = new AuthenticationService(new UserFileRepository());
         }
 
         private void LoginButton_Click(object sender, RoutedEventArgs e)
@@ -31,9 +32,7 @@ namespace VektoWorkshop
 
             try
             {
-                User? user = userService.GetUser(
-                    username,
-                    password);
+                User? user = authenticationService.Login(username, password);
 
                 if (user != null)
                 {

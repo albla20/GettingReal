@@ -1,20 +1,22 @@
 ﻿using System;
 using System.Windows;
 using VektoWorkshop;
-using VektoWorkshop.Services;
 using Vagtplan_Vekto.Models;
+using Vagtplan_Vekto.Application.Services;
+using Vagtplan_Vekto.Infrastructure.Repositories;
 
 namespace Vagtplan_Vekto
 {
     public partial class MedarbejderVindue : Window
     {
         private readonly User _user;
-        private readonly UserFileService _userService = new UserFileService();
+        private readonly EmployeeService _employeeService;
 
         public MedarbejderVindue(User user)
         {
             InitializeComponent();
             _user = user;
+            _employeeService = new EmployeeService(new UserFileRepository());
 
             if (!_user.IsAdmin())
             {
@@ -28,7 +30,7 @@ namespace Vagtplan_Vekto
 
         private void CreateEmployeeButton_Click(object sender, RoutedEventArgs e)
         {
-            bool created = _userService.TryCreateEmployee(
+            bool created = _employeeService.TryCreateEmployee(
                 FullNameTextBox.Text,
                 UsernameTextBox.Text,
                 PasswordInput.Password,
