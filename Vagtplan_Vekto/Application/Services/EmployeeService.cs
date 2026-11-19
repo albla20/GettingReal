@@ -1,4 +1,6 @@
 ﻿using Vagtplan_Vekto.Application.Interfaces;
+using Vagtplan_Vekto.Models;
+using System.Collections.Generic;
 
 namespace Vagtplan_Vekto.Application.Services
 {
@@ -33,6 +35,49 @@ namespace Vagtplan_Vekto.Application.Services
             userRepository.CreateUser(fullName, initials, password, "Employee", email, phonenumber);
             errorMessage = string.Empty;
             return true;
+        }
+        public bool TryUpdateEmployee(string originalInitials,string fullName,string initials,string password,string email,int phonenumber,out string errorMessage)
+        {
+            fullName = fullName.Trim();
+            initials = initials.Trim();
+            email = email.Trim();
+
+            if (string.IsNullOrWhiteSpace(fullName) ||
+                string.IsNullOrWhiteSpace(initials) ||
+                string.IsNullOrWhiteSpace(email))
+            {
+                errorMessage = "Navn, initialer og email er påkrævet.";
+                return false;
+            }
+            bool initialsChanged =
+                !string.Equals(
+                    originalInitials,
+                    initials,
+                    StringComparison.OrdinalIgnoreCase);
+
+            if (initialsChanged &&
+                userRepository.UsernameExists(initials))
+            {
+                errorMessage = "Initialerne findes allerede.";
+                return false;
+            }
+            userRepository.UpdateUser(originalInitials,fullName,initials,password,"Employee",email,phonenumber);
+
+            errorMessage = string.Empty;
+            return true;
+        }
+        public IReadOnlyList<User> GetEmployees()
+        {
+            List<User> employees = new List<User>();
+
+            foreach (User user in userRepository.GetAllUsers())
+            {
+                if (user.GetRole() == "Employee")
+                {
+                    employees.Add(user);
+                }
+            }
+            return employees;
         }
     }
 }

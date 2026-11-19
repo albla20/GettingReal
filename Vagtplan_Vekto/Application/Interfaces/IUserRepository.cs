@@ -12,5 +12,8 @@ namespace Vagtplan_Vekto.Application.Interfaces
         bool UsernameExists(string initials);
 
         void CreateUser(string fullName, string initials, string password, string role, string email, int phonenumber);
+
+        IReadOnlyList<User> GetAllUsers();
+        void UpdateUser(string originalInitials,string fullName,string initials, string password, string role, string email, int phonenumber);
     }
 }
