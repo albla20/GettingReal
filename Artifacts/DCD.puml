@@ -20,13 +20,13 @@ class ShiftController {
 class User {
   - firstName : String
   - lastName : String
-  - username : String
+  - initials : String
   - password : String
   - role : String
   --
   + getFirstName() : String
   + getLastName() : String
-  + getUsername() : String
+  + getInitials() : String
   + getRole() : String
   + logOut() : void
   + logIn() : void
