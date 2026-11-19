@@ -23,11 +23,15 @@ class User {
   - initials : String
   - password : String
   - role : String
+  - email : String
+  - phonenumber int
   --
   + getFirstName() : String
   + getLastName() : String
   + getInitials() : String
   + getRole() : String
+  + getEmail() : String
+  + getPhonenumber() : int
   + logOut() : void
   + logIn() : void
   + isAdmin() : boolean
