@@ -19,16 +19,16 @@ namespace Vagtplan_Vekto.Models
             string initials,
             string password,
             string role,
-            int phonenumber,
-            string email)
+            string email,
+            int phonenumber)
         {
             this.firstName = firstName;
             this.lastName = lastName;
             this.initials = initials;
             this.password = password;
             this.role = role;
-            this.phonenumber = phonenumber;
             this.email = email;
+            this.phonenumber = phonenumber;
         }
 
         public string GetFirstName()

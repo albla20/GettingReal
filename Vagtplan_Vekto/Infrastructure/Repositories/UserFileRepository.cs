@@ -19,15 +19,15 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
 
             if (!File.Exists(filePath))
             {
-                CreateUser("Standard Medarbejder", "medarbejder", "Vekto123!", "Employee");
-                CreateUser("System Admin","Admin","Vekto1234!","Admin");
-                CreateUser("Peter Pedal", "Peter", "vekto", "Admin");
+                CreateUser("Standard Medarbejder", "medarbejder", "Vekto123!", "Employee", "medarbejder@email.dk", 12345678);
+                CreateUser("System Admin","Admin","Vekto1234!","Admin", "Admin@email.dk", 12345678);
+                CreateUser("Peter Pedal", "Peter", "vekto", "Admin", "Peterpedal@email.dk", 12345678);
             }
         }
-        public void CreateUser(string fullName, string initials, string password,string role)
+        public void CreateUser(string fullName, string initials, string password,string role, string email, int phonenumber)
         {
             using StreamWriter writer = new StreamWriter(filePath, true);
-            writer.WriteLine($"{fullName}|{initials}|{password}|{role}");
+            writer.WriteLine($"{fullName}|{initials}|{password}|{role}|{email}{phonenumber}");
         }
 
         public bool UsernameExists(string initials)
@@ -71,6 +71,9 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
                 string savedInitials = userData[1];
                 string savedPassword = userData[2];
                 string savedRole = userData[3];
+                string savedEmail = userData.Length > 4 ? userData[4] : "";
+                int savedPhonenumber = userData.Length > 5 && int.TryParse(userData[5], out int phone)
+                    ? phone : 0;
 
                 if (initials != savedInitials || password != savedPassword)
                 {
@@ -91,9 +94,9 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
 
                 if (savedRole == "Admin")
                 {
-                    return new Admin(firstName,lastName,savedInitials,savedPassword);
+                    return new Admin(firstName,lastName,savedInitials,savedPassword, savedEmail, savedPhonenumber);
                 }
-                return new User(firstName, lastName, savedInitials, savedPassword, savedRole);
+                return new User(firstName, lastName, savedInitials, savedPassword, savedRole, savedEmail, savedPhonenumber);
             }
             return null;
         }
