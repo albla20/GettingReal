@@ -24,12 +24,12 @@ namespace Vagtplan_Vekto.Models
 
         public void CreateUser(User user)
         {
-            // UserFileService skal senere gemme brugeren.
+            // UserFileRepository skal senere gemme brugeren.
         }
 
         public void DeleteUser(User user)
         {
-            // UserFileService skal senere slette brugeren.
+            // UserFileRepository skal senere slette brugeren.
         }
 
         public void CreateShift(
