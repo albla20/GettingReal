@@ -10,15 +10,19 @@ namespace Vagtplan_Vekto.Models
         private TimeSpan plannedStart;
         private TimeSpan plannedEnd;
         private User? assignedUser;
-
+        private string note; // tilføjet felt til at gemme evt. noter til vagten
+        public static List<Shift> AllShifts { get; } = new List<Shift>();
+        //Tilføjet:valgfri parameter "note" (default = tom streng), så gamle kald stadig virker
         public Shift(
             DateTime date,
             TimeSpan plannedStart,
-            TimeSpan plannedEnd)
+            TimeSpan plannedEnd,
+            string note = "")
         {
             this.date = date;
             this.plannedStart = plannedStart;
             this.plannedEnd = plannedEnd;
+            this.note = note; //Tilføjet:Gemmer noten på vagten
             assignedUser = null;
         }
 
@@ -37,34 +41,16 @@ namespace Vagtplan_Vekto.Models
             assignedUser = null;
         }
 
-        public ShiftRelease Release(
-            string reason)
+        public ShiftRelease Release(string reason)
         {
             assignedUser = null;
-
-            return new ShiftRelease(
-                this,
-                reason);
+            return new ShiftRelease(this, reason);
         }
 
-        public DateTime GetDate()
-        {
-            return date;
-        }
-
-        public TimeSpan GetPlannedStart()
-        {
-            return plannedStart;
-        }
-
-        public TimeSpan GetPlannedEnd()
-        {
-            return plannedEnd;
-        }
-
-        public User? GetAssignedUser()
-        {
-            return assignedUser;
-        }
+        public DateTime GetDate() => date;
+        public TimeSpan GetPlannedStart() => plannedStart;
+        public TimeSpan GetPlannedEnd() => plannedEnd;
+        public User? GetAssignedUser() => assignedUser;
+        public string GetNote() => note; //Tilføjet: Getter så vi kan hente noten ud igen i vagtplanen
     }
 }
