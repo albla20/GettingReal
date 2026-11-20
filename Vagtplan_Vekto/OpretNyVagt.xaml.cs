@@ -27,6 +27,21 @@ namespace Vagtplan_Vekto
 
         }
 
-       
+        private void BtnBackToVagtPlan_Click(object sender, RoutedEventArgs e)
+        {
+            Vagtplan vagtPlan = new Vagtplan();
+            vagtPlan.Show();
+            this.Close();
+        }
+
+        private void BtnAnnuller_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void BtnGemVagt_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
