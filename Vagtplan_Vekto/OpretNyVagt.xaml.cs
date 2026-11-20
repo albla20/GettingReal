@@ -27,7 +27,7 @@ namespace Vagtplan_Vekto
 
         }
 
-        private void BtnBackToVagtPlan_Click(object sender, RoutedEventArgs e)
+        private void BtnBackToVagtplan_Click(object sender, RoutedEventArgs e)
         {
             Vagtplan vagtPlan = new Vagtplan();
             vagtPlan.Show();
