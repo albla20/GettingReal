@@ -26,5 +26,14 @@ namespace Vagtplan_Vekto
             main.Show();
             this.Close();
         }
+
+        private void Medarbjder_Click(object sender, RoutedEventArgs e)
+        {
+            //Over til opret vagt vinduet
+            OpretNyVagt nyVagt = new OpretNyVagt();
+            nyVagt.Show();
+            this.Close();
+
+        }
     }
 }
