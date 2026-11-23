@@ -35,18 +35,20 @@ namespace Vagtplan_Vekto
             }
 
             EmployeesList.ItemsSource = employees;
+            EmployeeComboBox.ItemsSource = employees;
             EmployeeComboBox.SelectedItem = null;
             _selectedEmployee = null;
         }
+
         private void EmployeeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (EmployeeComboBox_SelectedItem is EmployeeListItem employeeItem)
+            if (EmployeeComboBox.SelectedItem is EmployeeListItem employeeItem)
             {
                 _selectedEmployee = employeeItem.User;
             }
             else
             {
-                _selectedEmployee= null;
+                _selectedEmployee = null;
             }
         }
 
@@ -66,30 +68,42 @@ namespace Vagtplan_Vekto
             Close();
         }
 
-        private void DeleteEmployeeButton_Click(Object sender,RoutedEventArgs e)
+        private void DeleteEmployeeButton_Click(object sender, RoutedEventArgs e)
         {
             if (!_user.IsAdmin())
             {
                 MessageBox.Show("Kun Admin kan fjerne medarbejdere!");
                 return;
             }
+
             if (_selectedEmployee == null)
             {
                 MessageBox.Show("Vælg den medarbejder, der skal fjernes!");
                 return;
             }
-            MessageBoxResult result = MessageBox.Show($"Er du sikker på, at" + $"{_selectedEmployee.GetFirstName()}" +
-                $"{_selectedEmployee.GetLastName()}skal fjernes?", "Bekræft sletning", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+            MessageBoxResult result = MessageBox.Show(
+                $"Er du sikker på, at {_selectedEmployee.GetFirstName()} {_selectedEmployee.GetLastName()} skal fjernes?",
+                "Bekræft sletning",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
             if (result != MessageBoxResult.Yes)
             {
                 return;
             }
-            bool deleted = _employeeService.TryDeleteEmployee(_user, _selectedEmployee.GetInitials, out string errorMessage);
+
+            bool deleted = _employeeService.TryDeleteEmployee(
+                _user,
+                _selectedEmployee.GetInitials(),
+                out string errorMessage);
+
             if (!deleted) 
             {
                 MessageBox.Show(errorMessage);
                 return;
             }
+
             MessageBox.Show("Medarbejderen er blevet fjernet!");
             LoadEmployees();
         }
