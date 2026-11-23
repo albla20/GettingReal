@@ -31,6 +31,24 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
             writer.WriteLine($"{fullName}|{initials}|{password}|{role}|{email}|{phonenumber}");
         }
 
+        public void DeleteUser(string initials)
+        {
+            string[] lines = File.ReadAllLines(filePath);
+            List<string> updatedLines = new List<string>();
+
+            foreach (string line in lines)
+            {
+                string[] userData = line.Split('|');
+                if (userData.Length >= 2 && string.Equals(userData[1], initials, StringComparison.OrdinalIgnoreCase));
+                {
+                    continue;
+                }
+                updatedLines.Add(line);
+            }
+
+            File.WriteAllLines(filePath, updatedLines);
+        }
+
         public IReadOnlyList<User> GetAllUsers()
         {
             List<User> users = new List<User>();

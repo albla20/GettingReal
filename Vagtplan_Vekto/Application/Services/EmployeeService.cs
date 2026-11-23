@@ -36,6 +36,34 @@ namespace Vagtplan_Vekto.Application.Services
             errorMessage = string.Empty;
             return true;
         }
+        public bool TryDeleteEmployee(User actor, string initials, out string errorMessage)
+        {
+            if (!actor.IsAdmin())
+            {
+                errorMessage = "Kun admin kan fjerne medarbejdere!"; 
+                return false;
+            }
+            initials = initials.Trim();
+            if (!string.IsNullOrWhiteSpace(initials))
+            {
+                errorMessage = "Medarbejder kan ikke identificeres!";
+                return false;
+            }
+            if (!userRepository.UsernameExists(initials))
+            {
+                errorMessage = "Medarbejder findes ikke!";
+                return false;
+            }
+            if (string.Equals(actor.GetInitials(), initials, StringComparison.OrdinalIgnoreCase))
+            {
+                errorMessage = "Du kan ikke slette adminbruger!";
+                return false;
+            }
+            userRepository.DeleteUser(initials);
+            errorMessage = string.Empty;
+            return true;
+            
+        }
         public bool TryUpdateEmployee(string originalInitials,string fullName,string initials,string password,string email,int phonenumber,out string errorMessage)
         {
             fullName = fullName.Trim();

@@ -83,18 +83,24 @@
                     Orientation="Horizontal"
                     Margin="0,20,0,0">
 
-            <Button Content="+ Tilføj medarbejder"
+            <Button x:Name="TilføjeMedarbejder" Content="+ Tilføj medarbejder"
                     Width="180"
                     Height="42"
                     Margin="0,0,12,0"
                     Style="{StaticResource RoundedButtonStyle}"
                     Click="AddEmployeeButton_Click"/>
-
-            <Button Content="Rediger medarbejder"
+            <Button x:Name="RedigerMedarbejder" Content="Rediger medarbejder"
                     Width="180"
                     Height="42"
+                    Margin="0,0,12,0"
                     Style="{StaticResource RoundedButtonStyle}"
                     Click="EditEmployeeButton_Click"/>
+            <Button x:Name="DeleteEmployeeBtn" Content="- Slet Medarbejder"
+                    Width="180"
+                    Height="42"
+                    Margin="0,0,12,0"
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Click="DeleteEmployeeButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>

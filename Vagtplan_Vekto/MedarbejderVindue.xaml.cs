@@ -17,8 +17,8 @@ namespace Vagtplan_Vekto
             InitializeComponent();
 
             _user = user;
-            _employeeService =
-                new EmployeeService(new UserFileRepository());
+            _employeeService = new EmployeeService(new UserFileRepository());
+            DeleteEmployeeBtn.Visibility = _user.IsAdmin() ? Visibility.Visible : Visibility.Collapsed;
 
             LoadEmployees();
         }
@@ -44,6 +44,14 @@ namespace Vagtplan_Vekto
         }
 
         private void EditEmployeeButton_Click(object sender,RoutedEventArgs e)
+        {
+            RedigerMedarbejderVindue window = new RedigerMedarbejderVindue(_user);
+
+            window.Show();
+            Close();
+        }
+
+        private void DeleteEmployeeButton_Click(Object sender,RoutedEventArgs e)
         {
             RedigerMedarbejderVindue window = new RedigerMedarbejderVindue(_user);
 
