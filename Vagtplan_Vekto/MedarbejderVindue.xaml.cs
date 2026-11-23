@@ -25,8 +25,7 @@ namespace Vagtplan_Vekto
 
         private void LoadEmployees()
         {
-            List<EmployeeListItem> employees =
-                new List<EmployeeListItem>();
+            List<EmployeeListItem> employees = new List<EmployeeListItem>();
 
             foreach (User employee in _employeeService.GetEmployees())
             {

@@ -55,8 +55,7 @@ namespace Vagtplan_Vekto.Application.Services
                     initials,
                     StringComparison.OrdinalIgnoreCase);
 
-            if (initialsChanged &&
-                userRepository.UsernameExists(initials))
+            if (initialsChanged && userRepository.UsernameExists(initials))
             {
                 errorMessage = "Initialerne findes allerede.";
                 return false;
