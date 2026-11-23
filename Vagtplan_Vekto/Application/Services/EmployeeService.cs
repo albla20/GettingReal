@@ -44,7 +44,7 @@ namespace Vagtplan_Vekto.Application.Services
                 return false;
             }
             initials = initials.Trim();
-            if (!string.IsNullOrWhiteSpace(initials))
+            if (string.IsNullOrWhiteSpace(initials))
             {
                 errorMessage = "Medarbejder kan ikke identificeres!";
                 return false;

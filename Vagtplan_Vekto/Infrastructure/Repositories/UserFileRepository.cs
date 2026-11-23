@@ -39,7 +39,7 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
             foreach (string line in lines)
             {
                 string[] userData = line.Split('|');
-                if (userData.Length >= 2 && string.Equals(userData[1], initials, StringComparison.OrdinalIgnoreCase));
+                if (userData.Length >= 2 && string.Equals(userData[1], initials, StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }

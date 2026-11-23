@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Controls;
 using VektoWorkshop;
 using Vagtplan_Vekto.Application.Services;
 using Vagtplan_Vekto.Infrastructure.Repositories;
@@ -11,6 +12,7 @@ namespace Vagtplan_Vekto
     {
         private readonly User _user;
         private readonly EmployeeService _employeeService;
+        private User? _selectedEmployee;
 
         public MedarbejderVindue(User user)
         {
@@ -33,6 +35,19 @@ namespace Vagtplan_Vekto
             }
 
             EmployeesList.ItemsSource = employees;
+            EmployeeComboBox.SelectedItem = null;
+            _selectedEmployee = null;
+        }
+        private void EmployeeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (EmployeeComboBox_SelectedItem is EmployeeListItem employeeItem)
+            {
+                _selectedEmployee = employeeItem.User;
+            }
+            else
+            {
+                _selectedEmployee= null;
+            }
         }
 
         private void AddEmployeeButton_Click(object sender,RoutedEventArgs e)
@@ -53,10 +68,30 @@ namespace Vagtplan_Vekto
 
         private void DeleteEmployeeButton_Click(Object sender,RoutedEventArgs e)
         {
-            RedigerMedarbejderVindue window = new RedigerMedarbejderVindue(_user);
-
-            window.Show();
-            Close();
+            if (!_user.IsAdmin())
+            {
+                MessageBox.Show("Kun Admin kan fjerne medarbejdere!");
+                return;
+            }
+            if (_selectedEmployee == null)
+            {
+                MessageBox.Show("Vælg den medarbejder, der skal fjernes!");
+                return;
+            }
+            MessageBoxResult result = MessageBox.Show($"Er du sikker på, at" + $"{_selectedEmployee.GetFirstName()}" +
+                $"{_selectedEmployee.GetLastName()}skal fjernes?", "Bekræft sletning", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result != MessageBoxResult.Yes)
+            {
+                return;
+            }
+            bool deleted = _employeeService.TryDeleteEmployee(_user, _selectedEmployee.GetInitials, out string errorMessage);
+            if (!deleted) 
+            {
+                MessageBox.Show(errorMessage);
+                return;
+            }
+            MessageBox.Show("Medarbejderen er blevet fjernet!");
+            LoadEmployees();
         }
 
         private void BackButton_Click(object sender,RoutedEventArgs e)

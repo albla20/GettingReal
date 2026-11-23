@@ -53,30 +53,35 @@
                 Background="White"
                 CornerRadius="8"
                 Padding="20">
+            <StackPanel>
+                <TextBlock Text="Vælg medarbejder" FontWeight="Bold" Margin="0,0,0,6" />
+                <ComboBox x:Name="EmployeeComboBox" Height="36" Margin="0,0,0,12" DisplayMemberPath="DisplayName"
+                          SelectionChanged="EmployeeComboBox_SelectionChanged" />
 
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <ItemsControl x:Name="EmployeesList">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Background="#F8F9FA"
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="EmployeesList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#F8F9FA"
                                     CornerRadius="8"
                                     Padding="16"
                                     Margin="0,0,0,10">
 
-                                <StackPanel>
-                                    <TextBlock Text="{Binding DisplayName}"
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding DisplayName}"
                                                FontSize="17"
                                                FontWeight="Bold"/>
 
-                                    <TextBlock Text="{Binding ContactInformation}"
+                                        <TextBlock Text="{Binding ContactInformation}"
                                                Foreground="Gray"
                                                Margin="0,5,0,0"/>
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
         </Border>
 
         <StackPanel Grid.Row="2"
