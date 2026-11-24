@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Vagtplan_Vekto.Application.Services;
 using Vagtplan_Vekto.Models;
 
 namespace Vagtplan_Vekto
@@ -18,7 +19,8 @@ namespace Vagtplan_Vekto
     /// </summary>
     public partial class OpretNyVagt : Window
     {
-       private User currentUser;
+        private readonly User currentUser;
+        private readonly ShiftService shiftService;
         private bool _erGemt = false;
 
         //modtager brugeren fra Vagtplan
@@ -26,6 +28,7 @@ namespace Vagtplan_Vekto
         {
             InitializeComponent();
             currentUser = user;
+            shiftService = ((App)System.Windows.Application.Current).ShiftService;
 
             DpVagtDato.SelectedDate = DateTime.Today;
         }
@@ -50,10 +53,12 @@ namespace Vagtplan_Vekto
                 medarbejderNavn = "Ikke tildelt";
             }
 
-            var nyVagt = new Shift(dato, start, slut, TxtNote.Text.Trim(), medarbejderNavn);
-
-            Shift.AllShifts.Add(nyVagt);
-            Shift.GemVagter();
+            shiftService.CreateShift(
+                dato,
+                start,
+                slut,
+                TxtNote.Text.Trim(),
+                medarbejderNavn);
 
             MessageBox.Show("Vagten er oprettet og gemt!");
 

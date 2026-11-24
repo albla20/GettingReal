@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Vagtplan_Vekto.Application.Services;
 using Vagtplan_Vekto.Models;
 using VektoWorkshop;
 
@@ -14,6 +15,8 @@ namespace Vagtplan_Vekto
     public partial class Vagtplan : Window
     {
         private readonly User _user;
+        private readonly ShiftService _shiftService;
+        private List<Shift> _shifts = new List<Shift>();
         private DateTime _valgtMandag;
         private Shift? _valgtVagt;
 
@@ -21,19 +24,25 @@ namespace Vagtplan_Vekto
         {
             InitializeComponent();
             _user = user;
+            _shiftService = ((App)System.Windows.Application.Current).ShiftService;
 
             _valgtMandag = FindMandag(DateTime.Today);
 
-            Shift.IndlæsVagter();
+            HentVagter();
             OpdaterVagtplan();
 
             Medarbjder.Visibility = _user?.IsAdmin() == true ? Visibility.Visible : Visibility.Collapsed;
 
             this.Loaded += (s, e) =>
             {
-                Shift.IndlæsVagter();
+                HentVagter();
                 OpdaterVagtplan();
             };
+        }
+
+        private void HentVagter()
+        {
+            _shifts = _shiftService.GetAllShifts().ToList();
         }
 
         private static DateTime FindMandag(DateTime dato)
@@ -50,7 +59,10 @@ namespace Vagtplan_Vekto
 
             TextBlock[] datoFelter = { TxtMandagDato, TxtTirsdagDato, TxtOnsdagDato, TxtTorsdagDato, TxtFredagDato, TxtLoerdagDato, TxtSøndagDato };
             ItemsControl[] vagtLister = { MandagListe, TirsdagListe, OnsdagListe, TorsdagListe, FredagListe, LoerdagListe };
-            var ugensVagter = Shift.AllShifts.Where(v => v.GetDate().Date >= _valgtMandag && v.GetDate().Date <= søndag).ToList();
+            var ugensVagter = _shifts
+                .Where(v => v.GetDate().Date >= _valgtMandag &&
+                            v.GetDate().Date <= søndag)
+                .ToList();
 
             for (int i = 0; i < 7; i++)
             {
@@ -98,7 +110,7 @@ namespace Vagtplan_Vekto
             if (_valgtVagt == null) return;
 
             _valgtVagt.EmployeeNote = TxtNoteInput.Text.Trim();
-            Shift.GemVagter();
+            _shiftService.SaveShifts(_shifts);
             NoteOverlay.Visibility = Visibility.Collapsed;
             OpdaterVagtplan();
         }
@@ -122,8 +134,8 @@ namespace Vagtplan_Vekto
         {
             if (_valgtVagt == null) return;
 
-            Shift.AllShifts.Remove(_valgtVagt);
-            Shift.GemVagter();
+            _shiftService.DeleteShift(_valgtVagt);
+            HentVagter();
             AdministrerVagtOverlay.Visibility = Visibility.Collapsed;
             OpdaterVagtplan();
         }
