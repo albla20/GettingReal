@@ -24,14 +24,14 @@ namespace Vagtplan_Vekto
 
             _valgtMandag = FindMandag(DateTime.Today);
 
-            Shift.IndlaesVagter();
+            Shift.IndlæsVagter();
             OpdaterVagtplan();
 
             Medarbjder.Visibility = _user?.IsAdmin() == true ? Visibility.Visible : Visibility.Collapsed;
 
             this.Loaded += (s, e) =>
             {
-                Shift.IndlaesVagter();
+                Shift.IndlæsVagter();
                 OpdaterVagtplan();
             };
         }
