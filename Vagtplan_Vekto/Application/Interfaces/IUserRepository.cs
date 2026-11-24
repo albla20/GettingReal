@@ -13,6 +13,8 @@ namespace Vagtplan_Vekto.Application.Interfaces
 
         void CreateUser(string fullName, string initials, string password, string role, string email, int phonenumber);
 
+        void DeleteUser(string initials);
+
         IReadOnlyList<User> GetAllUsers();
         void UpdateUser(string originalInitials,string fullName,string initials, string password, string role, string email, int phonenumber);
     }
