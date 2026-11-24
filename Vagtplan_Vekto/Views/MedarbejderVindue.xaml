@@ -1,6 +1,7 @@
 ﻿<Window x:Class="Vagtplan_Vekto.MedarbejderVindue"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:presentation="clr-namespace:Vagtplan_Vekto.Presentation"
         Title="Medarbejdere"
         Height="600"
         Width="800"
@@ -8,6 +9,7 @@
         Background="#F3F4F6">
 
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         <Style x:Key="RoundedButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -40,7 +42,7 @@
             <Button Content="← Tilbage"
                     Width="110"
                     Height="35"
-                    Click="BackButton_Click"/>
+                    Command="{Binding BackCommand}"/>
 
             <TextBlock Text="Medarbejdere"
                        FontSize="26"
@@ -55,11 +57,13 @@
                 Padding="20">
             <StackPanel>
                 <TextBlock Text="Vælg medarbejder" FontWeight="Bold" Margin="0,0,0,6" />
-                <ComboBox x:Name="EmployeeComboBox" Height="36" Margin="0,0,0,12" DisplayMemberPath="DisplayName"
-                          SelectionChanged="EmployeeComboBox_SelectionChanged" />
+                <ComboBox Height="36" Margin="0,0,0,12"
+                          ItemsSource="{Binding Employees}"
+                          SelectedItem="{Binding SelectedEmployee}"
+                          DisplayMemberPath="DisplayName" />
 
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <ItemsControl x:Name="EmployeesList">
+                    <ItemsControl ItemsSource="{Binding Employees}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Background="#F8F9FA"
@@ -93,19 +97,20 @@
                     Height="42"
                     Margin="0,0,12,0"
                     Style="{StaticResource RoundedButtonStyle}"
-                    Click="AddEmployeeButton_Click"/>
+                    Command="{Binding AddEmployeeCommand}"/>
             <Button x:Name="RedigerMedarbejder" Content="Rediger medarbejder"
                     Width="180"
                     Height="42"
                     Margin="0,0,12,0"
                     Style="{StaticResource RoundedButtonStyle}"
-                    Click="EditEmployeeButton_Click"/>
-            <Button x:Name="DeleteEmployeeBtn" Content="- Slet Medarbejder"
+                    Command="{Binding EditEmployeeCommand}"/>
+            <Button Content="- Slet Medarbejder"
                     Width="180"
                     Height="42"
                     Margin="0,0,12,0"
                     Style="{StaticResource RoundedButtonStyle}"
-                    Click="DeleteEmployeeButton_Click"/>
+                    Command="{Binding DeleteEmployeeCommand}"
+                    Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
         </StackPanel>
     </Grid>
 </Window>
