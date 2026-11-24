@@ -1,6 +1,6 @@
 ﻿using System.Windows;
-using Vagtplan_Vekto;
 using Vagtplan_Vekto.Models;
+using Vagtplan_Vekto;
 
 namespace VektoWorkshop
 {
