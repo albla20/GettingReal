@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:Vagtplan_Vekto"
         mc:Ignorable="d"
         Title="Opret Vagt" 
-        Height="600" Width="750"
-        MinHeight="520" MinWidth="650"
+        Height="630" Width="750"
+        MinHeight="580" MinWidth="650"
         WindowStartupLocation="CenterScreen"
         Background="#FFF8F7F3"
         FontFamily="Segoe UI">
@@ -189,48 +189,46 @@
             </Grid>
         </Border>
 
-        <!-- RÆKKE 1: FORMULAR TIL VAGTOPLYSNINGER -->
+        <!-- RÆKKE 1: FORMULAR TIL VAGTOPLYSNINGER (uden ScrollViewer) -->
         <Border Grid.Row="1" Style="{StaticResource FormCardStyle}">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <TextBlock Text="Vagtoplysninger" FontSize="16" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,0,15"/>
+            <StackPanel>
+                <TextBlock Text="Vagtoplysninger" FontSize="16" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,0,15"/>
 
-                    <!-- Skriv medarbejderens navn -->
-                    <TextBlock Text="Medarbejder" Style="{StaticResource FieldLabelStyle}"/>
-                    <TextBox x:Name="TxtMedarbejder" Margin="0,0,0,15"/>
+                <!-- Skriv medarbejderens navn -->
+                <TextBlock Text="Medarbejder" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="TxtMedarbejder" Margin="0,0,0,15"/>
 
-                    <!-- Vælg dato -->
-                    <TextBlock Text="Dato" Style="{StaticResource FieldLabelStyle}"/>
-                    <DatePicker x:Name="DpVagtDato" Margin="0,0,0,15"/>
+                <!-- Vælg dato -->
+                <TextBlock Text="Dato" Style="{StaticResource FieldLabelStyle}"/>
+                <DatePicker x:Name="DpVagtDato" Margin="0,0,0,15"/>
 
-                    <!-- Start- og sluttidspunkt placeret side om side -->
-                    <Grid Margin="0,0,0,15">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="15"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                <!-- Start- og sluttidspunkt placeret side om side -->
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="Starttidspunkt" Style="{StaticResource FieldLabelStyle}"/>
-                            <TextBox x:Name="TxtStartTid" Text="08:00"/>
-                        </StackPanel>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Starttidspunkt" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox x:Name="TxtStartTid" Text="08:00"/>
+                    </StackPanel>
 
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Sluttidspunkt" Style="{StaticResource FieldLabelStyle}"/>
-                            <TextBox x:Name="TxtSlutTid" Text="16:00"/>
-                        </StackPanel>
-                    </Grid>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Sluttidspunkt" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox x:Name="TxtSlutTid" Text="16:00"/>
+                    </StackPanel>
+                </Grid>
 
-                    <!-- Fritekstfelt til noter -->
-                    <TextBlock Text="Evt. noter til vagten" Style="{StaticResource FieldLabelStyle}"/>
-                    <TextBox x:Name="TxtNote" 
-                             Height="90" 
-                             TextWrapping="Wrap" 
-                             AcceptsReturn="True" 
-                             VerticalContentAlignment="Top"/>
-                </StackPanel>
-            </ScrollViewer>
+                <!-- Fritekstfelt til noter -->
+                <TextBlock Text="Evt. noter til vagten" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="TxtNote" 
+                         Height="80" 
+                         TextWrapping="Wrap" 
+                         AcceptsReturn="True" 
+                         VerticalContentAlignment="Top"/>
+            </StackPanel>
         </Border>
 
         <!-- RÆKKE 2: BUNDPANEL MED HANDLINGSKNAPPER -->

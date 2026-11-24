@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Globalization;
 using System.Windows;
-using VektoWorkshop;
+using System.Windows.Controls;
+using System.Windows.Media;
 using Vagtplan_Vekto.Models;
+using VektoWorkshop;
 
 namespace Vagtplan_Vekto
 {
@@ -11,29 +14,136 @@ namespace Vagtplan_Vekto
     public partial class Vagtplan : Window
     {
         private readonly User _user;
+        private DateTime _valgtMandag;
+        private Shift? _valgtVagt;
 
         public Vagtplan(User user)
         {
             InitializeComponent();
             _user = user;
+
+            _valgtMandag = FindMandag(DateTime.Today);
+
+            Shift.IndlaesVagter();
+            OpdaterVagtplan();
+
+            Medarbjder.Visibility = _user?.IsAdmin() == true ? Visibility.Visible : Visibility.Collapsed;
+
+            this.Loaded += (s, e) =>
+            {
+                Shift.IndlaesVagter();
+                OpdaterVagtplan();
+            };
         }
 
+        private static DateTime FindMandag(DateTime dato)
+        {
+            int diff = (7 + (dato.DayOfWeek - DayOfWeek.Monday)) % 7;
+            return dato.Date.AddDays(-diff);
+        }
+
+        private void OpdaterVagtplan()
+        {
+            DateTime søndag = _valgtMandag.AddDays(6);
+            TxtUgeNummer.Text = $"Uge {ISOWeek.GetWeekOfYear(_valgtMandag)}";
+            TxtUgeDatoer.Text = $"({_valgtMandag:dd. MMM} - {søndag:dd. MMM})";
+
+            TextBlock[] datoFelter = { TxtMandagDato, TxtTirsdagDato, TxtOnsdagDato, TxtTorsdagDato, TxtFredagDato, TxtLoerdagDato, TxtSøndagDato };
+            ItemsControl[] vagtLister = { MandagListe, TirsdagListe, OnsdagListe, TorsdagListe, FredagListe, LoerdagListe };
+            var ugensVagter = Shift.AllShifts.Where(v => v.GetDate().Date >= _valgtMandag && v.GetDate().Date <= søndag).ToList();
+
+            for (int i = 0; i < 7; i++)
+            {
+                DateTime dag = _valgtMandag.AddDays(i);
+                datoFelter[i].Text = dag.ToString("dd. MMM");
+                if (i < vagtLister.Length) vagtLister[i].ItemsSource = ugensVagter.Where(v => v.GetDate().Date == dag).ToList();
+            }
+
+            TeamTimerListe.ItemsSource = ugensVagter
+                .Where(v => !string.IsNullOrWhiteSpace(v.EmployeeName))
+                .GroupBy(v => v.EmployeeName.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Select(g => $"{g.First().EmployeeName.Trim()}: {g.Sum(v => Math.Max(0, (v.PlannedEnd - v.PlannedStart).TotalHours)).ToString("0.0", CultureInfo.InvariantCulture)} t");
+        }
 
         private void BtnBackToMain_Click(object sender, RoutedEventArgs e)
         {
-            //tilbage til hovedmenuen
             MainWindow main = new MainWindow(_user);
+            System.Windows.Application.Current.MainWindow = main;
             main.Show();
             this.Close();
         }
 
         private void Medarbjder_Click(object sender, RoutedEventArgs e)
         {
-            //Over til opret vagt vinduet
-            OpretNyVagt nyVagt = new OpretNyVagt();
+            OpretNyVagt nyVagt = new OpretNyVagt(_user);
+            System.Windows.Application.Current.MainWindow = nyVagt;
             nyVagt.Show();
             this.Close();
-
         }
+
+        
+        private void BtnNoteIkon_Click(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            if (sender is not FrameworkElement { DataContext: Shift vagt }) return;
+
+            _valgtVagt = vagt;
+            TxtNoteTitel.Text = $"Note til vagt - {vagt.EmployeeName}";
+            TxtNoteInput.Text = vagt.EmployeeNote;
+            NoteOverlay.Visibility = Visibility.Visible;
+        }
+
+        private void BtnGemNote_Click(object sender, RoutedEventArgs e)
+        {
+            if (_valgtVagt == null) return;
+
+            _valgtVagt.EmployeeNote = TxtNoteInput.Text.Trim();
+            Shift.GemVagter();
+            NoteOverlay.Visibility = Visibility.Collapsed;
+            OpdaterVagtplan();
+        }
+
+        private void BtnLukNote_Click(object sender, RoutedEventArgs e)
+        {
+            NoteOverlay.Visibility = Visibility.Collapsed;
+        }
+
+     
+        private void Vagtkasse_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (_user?.IsAdmin() != true || sender is not FrameworkElement { DataContext: Shift vagt }) return;
+
+            _valgtVagt = vagt;
+            TxtSletVagtInfo.Text = $"Vagt: {vagt.EmployeeName}\n{vagt.GetDate():dd-MM-yyyy} ({vagt.PlannedStart:hh\\:mm} - {vagt.PlannedEnd:hh\\:mm})";
+            AdministrerVagtOverlay.Visibility = Visibility.Visible;
+        }
+
+        private void BtnSletVagt_Click(object sender, RoutedEventArgs e)
+        {
+            if (_valgtVagt == null) return;
+
+            Shift.AllShifts.Remove(_valgtVagt);
+            Shift.GemVagter();
+            AdministrerVagtOverlay.Visibility = Visibility.Collapsed;
+            OpdaterVagtplan();
+        }
+
+        private void BtnLukAdministrerVagt_Click(object sender, RoutedEventArgs e)
+        {
+            AdministrerVagtOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        private void BtnForrigeUge_Click(object sender, RoutedEventArgs e)
+        {
+            _valgtMandag = _valgtMandag.AddDays(-7);
+            OpdaterVagtplan();
+        }
+
+        private void BtnNaesteUge_Click(object sender, RoutedEventArgs e)
+        {
+            _valgtMandag = _valgtMandag.AddDays(7);
+            OpdaterVagtplan();
+        }
+
     }
 }
