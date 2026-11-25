@@ -2,21 +2,8 @@ namespace Vagtplan_Vekto.Models
 {
     public class Admin : User
     {
-        public Admin(
-            string firstName,
-            string lastName,
-            string initials,
-            string password,
-            string email,
-            int phonenumber)
-            : base(
-                firstName,
-                lastName,
-                initials,
-                password,
-                "Admin",
-                email,
-                phonenumber)
+        public Admin(string firstName,string lastName,string initials,string password,string email,int phonenumber)
+            : base(firstName,lastName,initials,password,"Admin",email,phonenumber)
         {
         }
 

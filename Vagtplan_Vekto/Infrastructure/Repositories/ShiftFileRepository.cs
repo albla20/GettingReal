@@ -34,13 +34,7 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
             {
                 string[] parts = line.Split('|');
 
-                if (parts.Length < 4 ||
-                    !DateTime.TryParseExact(
-                        parts[1],
-                        "yyyy-MM-dd",
-                        CultureInfo.InvariantCulture,
-                        DateTimeStyles.None,
-                        out DateTime date) ||
+                if (parts.Length < 4 ||!DateTime.TryParseExact(parts[1],"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out DateTime date) ||
                     !TimeSpan.TryParse(parts[2], out TimeSpan start) ||
                     !TimeSpan.TryParse(parts[3], out TimeSpan end))
                 {

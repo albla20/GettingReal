@@ -9,9 +9,7 @@ namespace Vagtplan_Vekto.Models
         private ReleaseStatus status;
         private Shift shift;
 
-        public ShiftRelease(
-            Shift shift,
-            string reason)
+        public ShiftRelease(Shift shift,string reason)
         {
             this.shift = shift;
             this.reason = reason;
@@ -19,8 +17,7 @@ namespace Vagtplan_Vekto.Models
             status = ReleaseStatus.PENDING;
         }
 
-        public void UpdateStatus(
-            ReleaseStatus status)
+        public void UpdateStatus(ReleaseStatus status)
         {
             this.status = status;
         }

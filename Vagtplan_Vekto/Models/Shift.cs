@@ -26,12 +26,7 @@ namespace Vagtplan_Vekto.Models
         public TimeSpan PlannedStart => plannedStart;
         public TimeSpan PlannedEnd => plannedEnd;
 
-        public Shift(
-            DateTime date,
-            TimeSpan plannedStart,
-            TimeSpan plannedEnd,
-            string note = "",
-            string employeeName = "")
+        public Shift(DateTime date,TimeSpan plannedStart,TimeSpan plannedEnd,string note = "", string employeeName = "")
         {
             this.date = date;
             this.plannedStart = plannedStart;

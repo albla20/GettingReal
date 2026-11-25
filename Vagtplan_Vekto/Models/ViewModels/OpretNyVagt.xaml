@@ -43,7 +43,7 @@
             <Setter Property="Margin" Value="0,0,0,6"/>
         </Style>
 
-        <!-- 3. INPUT-CONTROLS (TextBox & DatePicker) -->
+        <!-- 3. INPUT-CONTROLS (TextBox, ComboBox & DatePicker) -->
         <Style TargetType="TextBox">
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="FontSize" Value="13"/>
@@ -70,6 +70,15 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkTextBrush}"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
         </Style>
 
         <Style TargetType="DatePicker">
@@ -194,9 +203,13 @@
             <StackPanel>
                 <TextBlock Text="Vagtoplysninger" FontSize="16" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,0,15"/>
 
-                <!-- Skriv medarbejderens navn -->
+                <!-- Vælg medarbejder fra dropdown -->
                 <TextBlock Text="Medarbejder" Style="{StaticResource FieldLabelStyle}"/>
-                <TextBox x:Name="TxtMedarbejder" Margin="0,0,0,15"/>
+                <ComboBox x:Name="CmbMedarbejder"
+                          ItemsSource="{Binding Medarbejdere}"
+                          SelectedItem="{Binding ValgtMedarbejder, Mode=TwoWay}"
+                          DisplayMemberPath="FullName"
+                          Margin="0,0,0,15"/>
 
                 <!-- Vælg dato -->
                 <TextBlock Text="Dato" Style="{StaticResource FieldLabelStyle}"/>

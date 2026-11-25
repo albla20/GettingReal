@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,6 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Vagtplan_Vekto.Application.Services;
+using Vagtplan_Vekto.Infrastructure.Repositories;
 using Vagtplan_Vekto.Models;
 
 namespace Vagtplan_Vekto
@@ -21,14 +23,23 @@ namespace Vagtplan_Vekto
     {
         private readonly User currentUser;
         private readonly ShiftService shiftService;
+        private readonly UserFileRepository userRepository;
         private bool _erGemt = false;
 
-        //modtager brugeren fra Vagtplan
+        public ObservableCollection<User> Medarbejdere { get; set; }
+        public User? ValgtMedarbejder { get; set; }
+
         public OpretNyVagt(User user = null!)
         {
             InitializeComponent();
             currentUser = user;
             shiftService = ((App)System.Windows.Application.Current).ShiftService;
+            userRepository = new UserFileRepository();
+
+            Medarbejdere = new ObservableCollection<User>(userRepository.GetAllUsers());
+            ValgtMedarbejder = Medarbejdere.FirstOrDefault(u => u.GetInitials() == currentUser?.GetInitials());
+
+            DataContext = this;
 
             DpVagtDato.SelectedDate = DateTime.Today;
         }
@@ -47,11 +58,7 @@ namespace Vagtplan_Vekto
 
             _erGemt = true;
 
-            string medarbejderNavn = TxtMedarbejder.Text.Trim();
-            if (string.IsNullOrEmpty(medarbejderNavn))
-            {
-                medarbejderNavn = "Ikke tildelt";
-            }
+            string medarbejderNavn = ValgtMedarbejder?.FullName ?? "Ikke tildelt";
 
             shiftService.CreateShift(
                 dato,
@@ -65,7 +72,6 @@ namespace Vagtplan_Vekto
             BtnBackToVagtplan_Click(sender, e);
         }
 
-        //sender currentUser med tilbage til Vagtplan
         private void BtnBackToVagtplan_Click(object sender, RoutedEventArgs e)
         {
             Vagtplan vagtplanWindow = new Vagtplan(currentUser);
