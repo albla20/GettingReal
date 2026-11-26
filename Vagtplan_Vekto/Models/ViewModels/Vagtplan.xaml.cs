@@ -9,9 +9,7 @@ using VektoWorkshop;
 
 namespace Vagtplan_Vekto
 {
-    /// <summary>
     /// Interaction logic for Vagtplan.xaml
-    /// </summary>
     public partial class Vagtplan : Window
     {
         private readonly User _user;

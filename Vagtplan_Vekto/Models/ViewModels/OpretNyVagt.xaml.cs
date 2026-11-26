@@ -16,9 +16,7 @@ using Vagtplan_Vekto.Models;
 
 namespace Vagtplan_Vekto
 {
-    /// <summary>
     /// Interaction logic for OpretNyVagt.xaml
-    /// </summary>
     public partial class OpretNyVagt : Window
     {
         private readonly User currentUser;
