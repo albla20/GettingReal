@@ -18,7 +18,7 @@ namespace VektoWorkshop
             EmployeesButton.Visibility = user.IsAdmin() ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        private void LogoutButton_Click(object sender, RoutedEventArgs  e)
         {
             LoginWindow loginWindow = new LoginWindow();
             Application.Current.MainWindow = loginWindow;
@@ -54,7 +54,7 @@ namespace VektoWorkshop
 
         private void ThirdButton_Click(object sender, RoutedEventArgs e)
         {
-            VagtListe vagtListeWindow = new VagtListe();
+            VagtListe vagtListeWindow = new VagtListe(_user);
 
             Application.Current.MainWindow = vagtListeWindow;
             vagtListeWindow.Show();

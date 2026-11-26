@@ -11,14 +11,14 @@ namespace Vagtplan_Vekto.Models.ViewModels
 
         //opret en variabel
         private readonly ShiftService shiftService;
-
-        public VagtListe( )
+        private User _user;
+        public VagtListe(User user)
         {
 
             InitializeComponent();
 
             // bruge servicen til at hente vagterne. (AI)
-
+            _user = user; 
             shiftService = ((App)System.Windows.Application.Current).ShiftService;
 
             // Hent vagterne og vis dem
@@ -37,9 +37,15 @@ namespace Vagtplan_Vekto.Models.ViewModels
             ShiftsListBox.ItemsSource = shifts; //Forbind data med UI
         }
 
-        private void BackButton_Click(object sender, RoutedEventArgs e)
+       
+
+        private void BtnBackToMain_Click(object sender, RoutedEventArgs e)
         {
-            
+
+            MainWindow main = new MainWindow(_user);
+            main.Show();
+            Close();
+               
         }
     }
 }
