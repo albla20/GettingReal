@@ -111,22 +111,32 @@
                     </StackPanel>
                 </Button>
 
-                <Border Background="White"
-                        Margin="5"
-                        Padding="25"
-                        CornerRadius="8">
-
+                <Button Margin="5"
+        Padding="25"
+        Background="White"
+        BorderThickness="0"
+        Cursor="Hand"
+        HorizontalContentAlignment="Left"
+        Click="ThirdButton_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                    CornerRadius="8"
+                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
                     <StackPanel>
-                        <TextBlock Text="Fyld ud med vores Tekst"
-                                   FontSize="20"
-                                   FontWeight="Bold"/>
+                        <TextBlock Text="VagtListe"
+                   FontSize="20"
+                   FontWeight="Bold"/>
 
-                        <TextBlock
-                            Text="Kommer senere"
-                            Foreground="Gray"
-                            Margin="0,15,0,0"/>
+                        <TextBlock Text="En Liste af Vagterne"
+                   Foreground="Gray"
+                   Margin="0,15,0,0"/>
                     </StackPanel>
-                </Border>
+                </Button>
 
             </UniformGrid>
         </StackPanel>
