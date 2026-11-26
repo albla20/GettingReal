@@ -1,120 +1,183 @@
 # Operationskontrakter – Vekto
 
-Kontrakterne er lavet efter Larman og bygger på use casene og jeres DCD (`User`, `Shift`, `ShiftSwapRequest`, `ShiftRelease`).
+Kontrakterne er skrevet efter Larman. De er knyttet til **systemoperationer** og bygger på **domænemodellen** (`Bruger`, `Admin`, `Vagt`, `VagtBytteAnmodning`, `VagtFrigivelse`) og ikke på DCD'et. Postbetingelserne er deklarative og i datid. De bruger kun Larmans tre kategorier: **instans oprettet/slettet**, **attribut ændret** og **association dannet/brudt**. Der bruges kun koncepter, attributter og associationer, som findes i domænemodellen.
 
-Postbetingelser skrives i datid og beskriver kun ændringer i tilstanden: **instans oprettet/slettet**, **attribut ændret** og **association dannet/brudt**.
-
-Operationer, der kun læser data (`User.getShiftSchedule()` i UC1 og `User.getAvailableShifts()` i UC7), ændrer ikke tilstand og har derfor ingen kontrakt.
+I kontrakterne er `u` den bruger, der udfører operationen.
 
 ---
 
-## OK1: logIn
+## OK1: requestSwap
 
-**Operation:** `User.logIn(username : String, password : String) : boolean`
-
-**Krydsreferencer:** UC1, UC2, UC3, UC4, UC5, UC7, UC10
-
-**Præbetingelser:**
-- Brugeren er ikke logget ind.
-- Der findes en `User` med det angivne `username`.
-
-**Postbetingelser:**
-- Brugeren blev logget ind, hvis `username` og `password` passede til en `User`.
-- Hvis brugerens `role` er admin, får brugeren adgang til admin-funktioner (UC10).
-
----
-
-## OK2: logOut
-
-**Operation:** `User.logOut() : void`
-
-**Krydsreferencer:** UC1, UC2, UC3, UC4, UC6
-
-**Præbetingelser:**
-- Brugeren er logget ind.
-
-**Postbetingelser:**
-- Brugeren blev logget ud.
-
----
-
-## OK3: send (byt vagt)
-
-**Operation:** `ShiftSwapRequest.send() : void`
+**Operation:** `requestSwap(vagt : Vagt, kollega : Bruger)`
 
 **Krydsreferencer:** UC2
 
 **Præbetingelser:**
-- Der findes en `ShiftSwapRequest` `request`, som er associeret med en `shift`, en `requester` og en `colleague`.
-- `requester` er den medarbejder, der er logget ind, og er knyttet til `shift`.
-- `colleague` er ikke den samme som `requester`.
+- `u` er associeret med `vagt` (tildeles).
+- `kollega` er ikke den samme som `u`.
 
 **Postbetingelser:**
-- `request.requestedAt` blev sat til det aktuelle tidspunkt.
-- `request.status` blev sat til `SENT`.
+- En instans `anmodning` af `VagtBytteAnmodning` blev oprettet.
+- `anmodning` blev associeret med `vagt`.
+- `anmodning` blev associeret med `u` som anmoder.
+- `anmodning` blev associeret med `kollega` som kollega.
+- `anmodning.anmodetDato` blev sat til det aktuelle tidspunkt.
+- `anmodning.status` blev sat til `SENT`.
 
 ---
 
-## OK4: assignUser (tildel vagt)
+## OK2: releaseShift
 
-**Operation:** `Shift.assignUser(user : User) : void`
-
-**Krydsreferencer:** UC3
-
-**Præbetingelser:**
-- Ejeren er logget ind (`role` er admin).
-- `shift` er ledig, dvs. `shift.isAvailable()` er sand.
-
-**Postbetingelser:**
-- `shift` blev associeret med `user`.
-
----
-
-## OK5: takeShift
-
-**Operation:** `User.takeShift(shift : Shift) : void`
-
-**Krydsreferencer:** UC3 (alternativt scenarie), UC7
-
-**Præbetingelser:**
-- Brugeren er logget ind.
-- `shift` er ledig, dvs. `shift.isAvailable()` er sand.
-
-**Postbetingelser:**
-- `shift` blev associeret med brugeren.
-- Hvis der fandtes en `ShiftRelease` for `shift`, blev dens `status` sat til `TAKEN_OVER`.
-
----
-
-## OK6: release (afmeld vagt)
-
-**Operation:** `Shift.release(reason : Reason) : ShiftRelease`
+**Operation:** `releaseShift(vagt : Vagt, årsag : String)`
 
 **Krydsreferencer:** UC4
 
 **Præbetingelser:**
-- Den medarbejder, der er logget ind, er knyttet til `shift`.
+- `u` er associeret med `vagt` (tildeles).
 
 **Postbetingelser:**
-- En instans `release` af `ShiftRelease` blev oprettet.
-- `release.reason` blev sat til `reason` (`UNAVAILABLE` eller `SICK`).
-- `release.releasedAt` blev sat til det aktuelle tidspunkt.
-- `release.status` blev sat til `RELEASED`.
-- `release` blev associeret med `shift`.
-- `release.releasedBy` blev sat til den medarbejder, der var knyttet til `shift`.
-- Associationen mellem `shift` og medarbejderen blev brudt, så `shift` er ledig.
+- En instans `frigivelse` af `VagtFrigivelse` blev oprettet.
+- `frigivelse.årsag` blev sat til `årsag`.
+- `frigivelse.frigivetDato` blev sat til det aktuelle tidspunkt.
+- `frigivelse.status` blev sat til `RELEASED`.
+- `frigivelse` blev associeret med `vagt` (vedrører).
+- `frigivelse` blev associeret med `u` (foretager).
+- Associationen mellem `vagt` og `u` (tildeles) blev brudt.
+- `vagt.status` blev sat til `LEDIG`.
 
 ---
 
-## Use cases uden kontrakt
+## OK3: takeShift
 
-- **UC8, UC9, UC11 og UC12** (tilføj, fjern, rediger og opret medarbejder): DCD'et har ingen operationer eller klasser til at oprette, ændre eller slette brugere.
+**Operation:** `takeShift(vagt : Vagt)`
+
+**Krydsreferencer:** UC7
+
+**Præbetingelser:**
+- `vagt.status` er `LEDIG`.
+
+**Postbetingelser:**
+- `vagt` blev associeret med `u` (tildeles).
+- `vagt.status` blev sat til `TILDELT`.
+- Hvis der fandtes en `VagtFrigivelse` `frigivelse` for `vagt` med status `RELEASED`, blev `frigivelse.status` sat til `TAKEN_OVER`.
+
+---
+
+## OK4: assignUserToShift
+
+**Operation:** `assignUserToShift(bruger : Bruger, vagt : Vagt)`
+
+**Krydsreferencer:** UC3
+
+**Præbetingelser:**
+- `u` er en `Admin`.
+- `vagt.status` er `LEDIG`.
+
+**Postbetingelser:**
+- `vagt` blev associeret med `bruger` (tildeles).
+- `vagt.status` blev sat til `TILDELT`.
+- Hvis der fandtes en `VagtFrigivelse` `frigivelse` for `vagt` med status `RELEASED`, blev `frigivelse.status` sat til `TAKEN_OVER`.
+
+---
+
+## OK5: createShift
+
+**Operation:** `createShift(dato : Date, planlagtStart : Time, planlagtSlut : Time)`
+
+**Krydsreferencer:** (angiv UC)
+
+**Præbetingelser:**
+- `u` er en `Admin`.
+
+**Postbetingelser:**
+- En instans `vagt` af `Vagt` blev oprettet.
+- `vagt.dato` blev sat til `dato`.
+- `vagt.planlagtStart` blev sat til `planlagtStart`.
+- `vagt.planlagtSlut` blev sat til `planlagtSlut`.
+- `vagt.status` blev sat til `LEDIG`.
+
+---
+
+## OK6: deleteShift
+
+**Operation:** `deleteShift(vagt : Vagt)`
+
+**Krydsreferencer:** (angiv UC)
+
+**Præbetingelser:**
+- `u` er en `Admin`.
+
+**Postbetingelser:**
+- Associationen mellem `vagt` og en eventuel `Bruger` (tildeles) blev brudt.
+- Alle `VagtFrigivelse`- og `VagtBytteAnmodning`-instanser, der var associeret med `vagt`, blev slettet.
+- Instansen `vagt` blev slettet.
+
+---
+
+## OK7: createUser
+
+**Operation:** `createUser(fornavn : String, efternavn : String, brugernavn : String, kodeord : String, rolle : String)`
+
+**Krydsreferencer:** UC8, UC12
+
+**Præbetingelser:**
+- `u` er en `Admin`.
+- Der findes ikke allerede en `Bruger` med samme `brugernavn`.
+
+**Postbetingelser:**
+- En instans `bruger` af `Bruger` blev oprettet.
+- `bruger.fornavn`, `bruger.efternavn`, `bruger.brugernavn`, `bruger.kodeord` og `bruger.rolle` blev sat til de tilsvarende parametre.
+- Hvis `rolle` er admin, blev `bruger` oprettet som en instans af `Admin`.
+
+---
+
+## OK8: editUser
+
+**Operation:** `editUser(bruger : Bruger, fornavn : String, efternavn : String, brugernavn : String, kodeord : String, rolle : String)`
+
+**Krydsreferencer:** UC11
+
+**Præbetingelser:**
+- `u` er en `Admin`.
+- Hvis `brugernavn` er ændret, findes der ikke allerede en anden `Bruger` med det `brugernavn`.
+
+**Postbetingelser:**
+- `bruger.fornavn`, `bruger.efternavn`, `bruger.brugernavn`, `bruger.kodeord` og `bruger.rolle` blev sat til de tilsvarende parametre.
+
+---
+
+## OK9: deleteUser
+
+**Operation:** `deleteUser(bruger : Bruger)`
+
+**Krydsreferencer:** UC9
+
+**Præbetingelser:**
+- `u` er en `Admin`.
+
+**Postbetingelser:**
+- Associationerne mellem `bruger` og de `Vagt`, som `bruger` var tildelt, blev brudt.
+- `status` blev sat til `LEDIG` på de `Vagt`, som `bruger` var tildelt.
+- Alle `VagtFrigivelse`- og `VagtBytteAnmodning`-instanser, der var associeret med `bruger`, blev slettet.
+- Instansen `bruger` blev slettet.
+
+---
+
+## Uden kontrakt
+
+- **logIn og logOut (UC1):** Domænemodellen har intet koncept eller attribut for, at en bruger er logget ind. En postbetingelse som "bruger blev logget ind" ændrer ikke noget i domænemodellen og kan derfor ikke skrives som en Larman-postbetingelse. Se forbehold.
+- **UC10:** Er adgang til admin-funktioner, ikke en tilstandsændring.
+- **Læseoperationer** (se vagtplan, se ledige vagter): ændrer ikke tilstand.
 
 ## Forbehold
 
-- **OK3:** DCD'et har ingen operation, der opretter en `ShiftSwapRequest`. Kontrakten forudsætter derfor, at anmodningen allerede findes. Hvis I tilføjer en operation til at oprette den, skal den have en kontrakt med "instans oprettet".
-- **OK3:** UC2 beskriver ikke, at kollegaen kan acceptere eller afvise, så `accept()` og `reject()` har ingen kontrakt.
-- **OK6:** Jeg har valgt, at en frigivet vagt bliver ledig med det samme, så `ReleaseStatus.PENDING` ikke bruges. Hvis I hellere vil have, at vagten først bliver ledig, når nogen overtager den, skal postbetingelserne ændres.
-- **OK1 og OK4:** Admin-adgang bygger på `User.role`, fordi DCD'et ikke har `Owner` og `Employee`.
-- **`Reason`:** Enum'en bruges i OK6, men den er ikke defineret i jeres DCD-kode, så den vises ikke i diagrammet.
-- Klassenavne og operationer er på engelsk, så de passer til DCD'et. Teksten er på dansk som jeres use cases.
+- **Multiplicitet Bruger–Vagt:** Domænemodellen har `1` på `Bruger`-siden af "tildeles", så en `Vagt` skal altid have præcis én `Bruger`. Det er i strid med OK2, OK5, OK6 og OK9, hvor en vagt er ledig, og med at en ny vagt oprettes uden bruger. Kontrakterne forudsætter `0..1`. Ret multipliciteten i domænemodellen.
+- **Login:** Hvis I vil have en kontrakt til `logIn`, skal domænemodellen have et koncept for det, fx en `Session`, som oprettes ved login og slettes ved logout. Ellers skal I lade `logIn` og `logOut` være uden kontrakt.
+- **Brugernavn:** I har sagt, at login sker med initialer + password. Domænemodellen har `brugernavn` og ikke `initials`. Jeg har brugt `brugernavn` og forudsat, at det er initialerne. Skal `brugernavn` være unikt, er det en præbetingelse i OK7 og OK8.
+- **Anmoder og kollega (OK1):** Domænemodellen har kun én ikke-navngiven association mellem `VagtBytteAnmodning` og `Bruger`. Den kan ikke skelne mellem anmoder og kollega. Giv den to associationer med rollenavne.
+- **Multiplicitet på VagtBytteAnmodning:** `0..*` på både `Bruger`- og `Vagt`-siden betyder, at en anmodning kan høre til mange vagter og mange brugere. Kontrakten forudsætter præcis én `Vagt`, én anmoder og én kollega.
+- **Status-værdier:** Domænemodellen viser kun attributten `status`, ikke værdierne. Jeg har antaget `SENT` (anmodning), `RELEASED` og `TAKEN_OVER` (frigivelse) og `LEDIG` og `TILDELT` (vagt). Ret dem, så de passer til jer.
+- **Admin og rolle:** `Bruger.rolle` og underklassen `Admin` siger det samme to gange. Vælg én måde, og ret "`u` er en `Admin`" og OK7 derefter. `Admin.adminRettigheder` sættes ikke i OK7, fordi værdien er ukendt.
+- **OK6 og OK9:** At tilknyttede `VagtFrigivelse` og `VagtBytteAnmodning` slettes er et designvalg. `VagtFrigivelse` skal have præcis én `Bruger` og én `Vagt`, så de kan ikke blive stående uden dem.
+- **Operationsnavne:** Navnene er engelske, men koncepterne er danske, som i domænemodellen. Navnene skal passe til jeres SSD'er.
+- **Krydsreferencer:** Jeg kender ikke jeres UC for at oprette og slette vagter (OK5, OK6).

@@ -34,13 +34,7 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
             {
                 string[] parts = line.Split('|');
 
-                if (parts.Length < 4 ||
-                    !DateTime.TryParseExact(
-                        parts[1],
-                        "yyyy-MM-dd",
-                        CultureInfo.InvariantCulture,
-                        DateTimeStyles.None,
-                        out DateTime date) ||
+                if (parts.Length < 4 ||!DateTime.TryParseExact(parts[1],"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out DateTime date) ||
                     !TimeSpan.TryParse(parts[2], out TimeSpan start) ||
                     !TimeSpan.TryParse(parts[3], out TimeSpan end))
                 {
@@ -48,7 +42,18 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
                 }
 
                 string note = parts.Length > 4 ? parts[4] : string.Empty;
-                shifts.Add(new Shift(date, start, end, note, parts[0]));
+                ShiftStatus? savedStatus = null;
+
+                if (parts.Length > 5)
+                {
+                    if (!Enum.TryParse<ShiftStatus>(parts[5], true, out ShiftStatus parsedStatus))
+                    {
+                        continue;
+                    }
+
+                    savedStatus = parsedStatus;
+                }
+                shifts.Add(new Shift(date, start, end, note, parts[0], savedStatus));
             }
 
             return shifts;
@@ -77,7 +82,8 @@ namespace Vagtplan_Vekto.Infrastructure.Repositories
                 $"{shift.GetDate():yyyy-MM-dd}|" +
                 $"{shift.GetPlannedStart()}|" +
                 $"{shift.GetPlannedEnd()}|" +
-                $"{Escape(shift.EmployeeNote)}");
+                $"{Escape(shift.EmployeeNote)}|" +
+                $"{shift.Status}");
 
             File.WriteAllLines(filePath, lines);
         }

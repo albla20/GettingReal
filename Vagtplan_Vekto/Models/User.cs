@@ -12,15 +12,9 @@ namespace Vagtplan_Vekto.Models
         private string role;
         private int phonenumber;
         private string email;
+        public string FullName => $"{firstName} {lastName}".Trim();
 
-        public User(
-            string firstName,
-            string lastName,
-            string initials,
-            string password,
-            string role,
-            string email,
-            int phonenumber)
+        public User(string firstName,string lastName,string initials,string password,string role,string email,int phonenumber)
         {
             this.firstName = firstName;
             this.lastName = lastName;

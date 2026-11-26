@@ -9,9 +9,7 @@ using VektoWorkshop;
 
 namespace Vagtplan_Vekto
 {
-    /// <summary>
     /// Interaction logic for Vagtplan.xaml
-    /// </summary>
     public partial class Vagtplan : Window
     {
         private readonly User _user;
@@ -49,6 +47,23 @@ namespace Vagtplan_Vekto
         {
             int diff = (7 + (dato.DayOfWeek - DayOfWeek.Monday)) % 7;
             return dato.Date.AddDays(-diff);
+        }
+        private bool CanCurrentUserRelease(Shift shift)
+        {
+            DateTime shiftStart =
+                shift.GetDate().Date.Add(shift.GetPlannedStart());
+
+            return shift.Status == ShiftStatus.Assigned
+                && string.Equals(
+                    shift.EmployeeName,
+                    _user.FullName,
+                    StringComparison.OrdinalIgnoreCase)
+                && shiftStart > DateTime.Now;
+        }
+        private bool CanCurrentUserTake(Shift shift)
+        {
+            DateTime shiftStart = shift.GetDate().Date.Add(shift.GetPlannedStart());
+            return shift.Status == ShiftStatus.Available  && shiftStart > DateTime.Now;
         }
 
         private void OpdaterVagtplan()
@@ -120,21 +135,75 @@ namespace Vagtplan_Vekto
             NoteOverlay.Visibility = Visibility.Collapsed;
         }
 
-     
+
         private void Vagtkasse_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            if (_user?.IsAdmin() != true || sender is not FrameworkElement { DataContext: Shift vagt }) return;
+            if (sender is not FrameworkElement { DataContext: Shift vagt })
+            {
+                return;
+            }
 
             _valgtVagt = vagt;
-            TxtSletVagtInfo.Text = $"Vagt: {vagt.EmployeeName}\n{vagt.GetDate():dd-MM-yyyy} ({vagt.PlannedStart:hh\\:mm} - {vagt.PlannedEnd:hh\\:mm})";
+            TxtSletVagtInfo.Text =
+                $"Vagt: {vagt.DisplayName}\n" +
+                $"{vagt.GetDate():dd-MM-yyyy} " +
+                $"({vagt.PlannedStart:hh\\:mm} - {vagt.PlannedEnd:hh\\:mm})";
+
+            BtnSletVagt.Visibility = _user.IsAdmin() ? Visibility.Visible : Visibility.Collapsed;
+            BtnAfmeldVagt.Visibility = CanCurrentUserRelease(vagt) ? Visibility.Visible : Visibility.Collapsed;
+            BtnTagVagt.Visibility = CanCurrentUserTake(vagt) ? Visibility.Visible : Visibility.Collapsed;
             AdministrerVagtOverlay.Visibility = Visibility.Visible;
         }
 
         private void BtnSletVagt_Click(object sender, RoutedEventArgs e)
         {
+            if (!_user.IsAdmin())
+            {
+                MessageBox.Show("Kun admin kan slette vagter.");
+                return;
+            }
             if (_valgtVagt == null) return;
 
             _shiftService.DeleteShift(_valgtVagt);
+            HentVagter();
+            AdministrerVagtOverlay.Visibility = Visibility.Collapsed;
+            OpdaterVagtplan();
+        }
+        private void BtnAfmeldVagt_Click(object sender, RoutedEventArgs e)
+        {
+            if (_valgtVagt == null)
+            {
+                return;
+            }
+            try
+            {
+                _shiftService.ReleaseShift(_valgtVagt, _user, _shifts);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Kunne ikke afmelde vagten", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            HentVagter();
+            AdministrerVagtOverlay.Visibility = Visibility.Collapsed;
+            OpdaterVagtplan();
+        }
+        private void BtnTagVagt_Click(object sender, RoutedEventArgs e)
+        {
+            if (_valgtVagt == null)
+            {
+                return;
+            }
+            try
+            {
+                _shiftService.TakeShift(_valgtVagt, _user, _shifts);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Kunne ikke tage vagten", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             HentVagter();
             AdministrerVagtOverlay.Visibility = Visibility.Collapsed;
             OpdaterVagtplan();

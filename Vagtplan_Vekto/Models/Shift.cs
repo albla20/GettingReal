@@ -10,12 +10,16 @@ namespace Vagtplan_Vekto.Models
         private User? assignedUser;
         private string note;
         private string employeeName = "";
+        private ShiftStatus status;
 
         public string EmployeeName
         {
             get => employeeName;
             set => employeeName = value;
         }
+        public ShiftStatus Status => status;
+
+        public string DisplayName => status == ShiftStatus.Available ? "Ledig" : employeeName;
 
         public string EmployeeNote
         {
@@ -26,42 +30,49 @@ namespace Vagtplan_Vekto.Models
         public TimeSpan PlannedStart => plannedStart;
         public TimeSpan PlannedEnd => plannedEnd;
 
-        // gøre datoen tilgængelige
-        public DateTime Date => date;
-
-        public Shift(
-            DateTime date,
-            TimeSpan plannedStart,
-            TimeSpan plannedEnd,
-            string note = "",
-            string employeeName = "")
+        public Shift(DateTime date,TimeSpan plannedStart,TimeSpan plannedEnd,string note = "", string employeeName = "", ShiftStatus? savedStatus = null)
         {
             this.date = date;
             this.plannedStart = plannedStart;
             this.plannedEnd = plannedEnd;
             this.note = note; //Tilføjet:Gemmer noten på vagten
             this.employeeName = employeeName;
+
+            status = savedStatus ??
+            (string.IsNullOrWhiteSpace(employeeName) ||
+            string.Equals(employeeName, "Ikke tildelt", StringComparison.OrdinalIgnoreCase)
+            ? ShiftStatus.Available
+            : ShiftStatus.Assigned);
             assignedUser = null;
         }
 
         public bool IsAvailable()
         {
-            return assignedUser == null;
+            return status == ShiftStatus.Available;
         }
 
         public void AssignUser(User user)
         {
             assignedUser = user;
+            employeeName = user.FullName;
+            status = ShiftStatus.Assigned;
         }
 
         public void RemoveUser()
         {
             assignedUser = null;
+            employeeName = string.Empty;
+            status = ShiftStatus.Available;
+        }
+
+        public void MarkAvailable()
+        {
+            RemoveUser();
         }
 
         public ShiftRelease Release(string reason)
         {
-            assignedUser = null;
+            MarkAvailable();
             return new ShiftRelease(this, reason);
         }
 
