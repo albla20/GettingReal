@@ -26,6 +26,9 @@ namespace Vagtplan_Vekto.Models
         public TimeSpan PlannedStart => plannedStart;
         public TimeSpan PlannedEnd => plannedEnd;
 
+        // gøre datoen tilgængelige
+        public DateTime Date => date;
+
         public Shift(
             DateTime date,
             TimeSpan plannedStart,

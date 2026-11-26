@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using Vagtplan_Vekto.Models;
 using Vagtplan_Vekto;
+using Vagtplan_Vekto.Models.ViewModels;
 
 namespace VektoWorkshop
 {
@@ -49,6 +50,17 @@ namespace VektoWorkshop
             Application.Current.MainWindow = window;
             window.Show();
             Close();
+        }
+
+        private void ThirdButton_Click(object sender, RoutedEventArgs e)
+        {
+            VagtListe vagtListeWindow = new VagtListe();
+
+            Application.Current.MainWindow = vagtListeWindow;
+            vagtListeWindow.Show();
+
+            this.Close();
+
         }
     }
 }
