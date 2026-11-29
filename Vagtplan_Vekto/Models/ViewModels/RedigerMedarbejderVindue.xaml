@@ -51,10 +51,20 @@
                          IsEnabled="False"/>
 
                 <TextBlock Text="Ny adgangskode"/>
-                <PasswordBox x:Name="PasswordInput"
-                             Height="36"
-                             Margin="0,6,0,14"
-                             IsEnabled="False"/>
+                <Border CornerRadius="8"
+                        BorderBrush="#ABADB3"
+                        BorderThickness="1"
+                        Background="White"
+                        Height="36"
+                        Margin="0,6,0,14">
+                    <PasswordBox x:Name="PasswordInput"
+                        Foreground="Black"
+                        BorderThickness="0"
+                        Background="Transparent"
+                        Padding="10,0"
+                        VerticalContentAlignment="Center"
+                        IsEnabled="False"/>
+                </Border>
 
                 <TextBlock Text="Lad feltet stå tomt, hvis adgangskoden ikke skal ændres."
                            Foreground="Gray"

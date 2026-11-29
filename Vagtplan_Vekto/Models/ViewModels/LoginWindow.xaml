@@ -62,10 +62,18 @@
                 <TextBlock Text="Adgangskode"
                            Margin="0,0,0,8"/>
 
-                <PasswordBox x:Name="PasswordInput"
-                             Height="42"
-                             Padding="10"
-                             Margin="0,0,0,20"/>
+                <Border CornerRadius="8"
+                        BorderBrush="#ABADB3"
+                        BorderThickness="1"
+                        Background="White"
+                        Height="42"
+                        Margin="0,0,0,20">
+                    <PasswordBox x:Name="PasswordInput"
+                        BorderThickness="0"
+                        Background="Transparent"
+                        Padding="10,0"
+                        VerticalContentAlignment="Center"/>
+                </Border>
 
                 <!-- Vises ved forkert login -->
                 <TextBlock x:Name="ErrorTextBlock"
