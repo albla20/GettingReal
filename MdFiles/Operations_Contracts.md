@@ -8,19 +8,19 @@ I kontrakterne er `u` den bruger, der udfører operationen.
 
 ## OK1: requestSwap
 
-**Operation:** `requestSwap(vagt : Vagt, kollega : Bruger)`
+**Operation:** `requestSwap(vagt : Vagt, medarbejder : Bruger)`
 
 **Krydsreferencer:** UC2
 
 **Præbetingelser:**
 - `u` er associeret med `vagt` (tildeles).
-- `kollega` er ikke den samme som `u`.
+- `medarbejder` er ikke den samme som `u`.
 
 **Postbetingelser:**
 - En instans `anmodning` af `VagtBytteAnmodning` blev oprettet.
 - `anmodning` blev associeret med `vagt`.
 - `anmodning` blev associeret med `u` som anmoder.
-- `anmodning` blev associeret med `kollega` som kollega.
+- `anmodning` blev associeret med `bruger` som medarbejder.
 - `anmodning.anmodetDato` blev sat til det aktuelle tidspunkt.
 - `anmodning.status` blev sat til `SENT`.
 
@@ -174,8 +174,8 @@ I kontrakterne er `u` den bruger, der udfører operationen.
 - **Multiplicitet Bruger–Vagt:** Domænemodellen har `1` på `Bruger`-siden af "tildeles", så en `Vagt` skal altid have præcis én `Bruger`. Det er i strid med OK2, OK5, OK6 og OK9, hvor en vagt er ledig, og med at en ny vagt oprettes uden bruger. Kontrakterne forudsætter `0..1`. Ret multipliciteten i domænemodellen.
 - **Login:** Hvis I vil have en kontrakt til `logIn`, skal domænemodellen have et koncept for det, fx en `Session`, som oprettes ved login og slettes ved logout. Ellers skal I lade `logIn` og `logOut` være uden kontrakt.
 - **Brugernavn:** I har sagt, at login sker med initialer + password. Domænemodellen har `brugernavn` og ikke `initials`. Jeg har brugt `brugernavn` og forudsat, at det er initialerne. Skal `brugernavn` være unikt, er det en præbetingelse i OK7 og OK8.
-- **Anmoder og kollega (OK1):** Domænemodellen har kun én ikke-navngiven association mellem `VagtBytteAnmodning` og `Bruger`. Den kan ikke skelne mellem anmoder og kollega. Giv den to associationer med rollenavne.
-- **Multiplicitet på VagtBytteAnmodning:** `0..*` på både `Bruger`- og `Vagt`-siden betyder, at en anmodning kan høre til mange vagter og mange brugere. Kontrakten forudsætter præcis én `Vagt`, én anmoder og én kollega.
+- **Anmoder og medarbejder (OK1):** Domænemodellen har kun én ikke-navngiven association mellem `VagtBytteAnmodning` og `Bruger`. Den kan ikke skelne mellem anmoder og medarbejder. Giv den to associationer med rollenavne.
+- **Multiplicitet på VagtBytteAnmodning:** `0..*` på både `Bruger`- og `Vagt`-siden betyder, at en anmodning kan høre til mange vagter og mange brugere. Kontrakten forudsætter præcis én `Vagt`, én anmoder og én medarbejder.
 - **Status-værdier:** Domænemodellen viser kun attributten `status`, ikke værdierne. Jeg har antaget `SENT` (anmodning), `RELEASED` og `TAKEN_OVER` (frigivelse) og `LEDIG` og `TILDELT` (vagt). Ret dem, så de passer til jer.
 - **Admin og rolle:** `Bruger.rolle` og underklassen `Admin` siger det samme to gange. Vælg én måde, og ret "`u` er en `Admin`" og OK7 derefter. `Admin.adminRettigheder` sættes ikke i OK7, fordi værdien er ukendt.
 - **OK6 og OK9:** At tilknyttede `VagtFrigivelse` og `VagtBytteAnmodning` slettes er et designvalg. `VagtFrigivelse` skal have præcis én `Bruger` og én `Vagt`, så de kan ikke blive stående uden dem.
