@@ -1,0 +1,48 @@
+@startuml
+title Vagtplan Vekto - logisk pakkearkitektur
+
+left to right direction
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam defaultFontName Arial
+skinparam packageFontStyle bold
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam ArrowColor black
+
+package "1. Præsentation (UI)" as UI {
+  package "Vagtplan og ledige vagter" as UIPlan
+  package "Vagtbytte og afmelding" as UIShiftChanges
+  package "Administration" as UIAdmin
+  package "Login og adminadgang" as UIAccess
+}
+
+package "2. Applikations- og domænelag" as Core {
+  package "Applikationslogik" as Application {
+    package "Systemoperationer" as Operations
+    package "Administration" as AdminOperations
+  }
+
+  package "Domænemodel" as Domain {
+    package "Brugere" as Users
+    package "Vagter" as Shifts
+    package "Vagtbytte" as Swaps
+    package "Vagtfrigivelse" as Releases
+  }
+}
+
+package "3. Tekniske services" as Technical {
+  package "Datalagring" as Storage
+}
+
+UI ..> Application 
+Application ..> Domain
+Domain ..> Technical
+
+@enduml
