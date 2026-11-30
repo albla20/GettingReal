@@ -1,0 +1,326 @@
+@startuml
+title Vagtplan Vekto — Design Class Diagram
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+hide circles
+
+' Lagene gør diagrammet overskueligt.
+' Stereotyperne markerer klassernes rolle i den eksisterende kode.
+
+package "APPLICATION LAYER" #EAF2F8 {
+
+  package "WPF-vinduer / code-behind" #F5FAFD {
+
+    class App <<startup>> {
+      +ShiftService: ShiftService
+      +App()
+    }
+
+    class LoginWindow <<boundary>> {
+      -authenticationService: AuthenticationService
+      +LoginWindow()
+      -LoginButton_Click()
+    }
+
+    class MainWindow <<boundary>> {
+      -_user: User
+      +MainWindow(user: User)
+      -LogoutButton_Click()
+      -VagtplanButton_Click()
+      -EmployeesButton_Click()
+      -ThirdButton_Click()
+    }
+
+    class MedarbejderVindue <<boundary>> {
+      -_user: User
+      -_employeeService: EmployeeService
+      -_selectedEmployee: User
+      +MedarbejderVindue(user: User)
+      -LoadEmployees()
+      -DeleteEmployeeButton_Click()
+    }
+
+    class EmployeeListItem <<private UI helper>> {
+      +User: User
+      +DisplayName: string
+      +ContactInformation: string
+    }
+
+    class OpretMedarbejderVindue <<boundary>> {
+      -_user: User
+      -_employeeService: EmployeeService
+      +OpretMedarbejderVindue(user: User)
+      -CreateEmployeeButton_Click()
+    }
+
+    class RedigerMedarbejderVindue <<boundary>> {
+      -_user: User
+      -_employeeService: EmployeeService
+      -_selectedEmployee: User
+      +RedigerMedarbejderVindue(user: User)
+      -LoadEmployees()
+      -SaveButton_Click()
+    }
+
+    class EditEmployeeListItem <<private UI helper>> {
+      +User: User
+      +DisplayName: string
+    }
+
+    class OpretNyVagt <<boundary>> {
+      -currentUser: User
+      -shiftService: ShiftService
+      -userRepository: UserFileRepository
+      +Medarbejdere: ObservableCollection<User>
+      +ValgtMedarbejder: User
+      +OpretNyVagt(user: User)
+      -BtnGemVagt_Click()
+    }
+
+    class Vagtplan <<boundary>> {
+      -_user: User
+      -_shiftService: ShiftService
+      -_shifts: List<Shift>
+      -_valgtMandag: DateTime
+      -_valgtVagt: Shift
+      +Vagtplan(user: User)
+      -HentVagter()
+      -OpdaterVagtplan()
+      -CanCurrentUserTake(shift: Shift): bool
+      -CanCurrentUserRelease(shift: Shift): bool
+      -BtnGemNote_Click()
+      -BtnSletVagt_Click()
+      -BtnAfmeldVagt_Click()
+      -BtnTagVagt_Click()
+      -BtnForrigeUge_Click()
+      -BtnNaesteUge_Click()
+    }
+
+    class VagtListe <<boundary>> {
+      -_user: User
+      -shiftService: ShiftService
+      +VagtListe(user: User)
+      -HentVagter()
+    }
+  }
+
+  package "Services" #F5FAFD {
+
+    class AuthenticationService <<control>> {
+      -userRepository: IUserRepository
+      +AuthenticationService(userRepository: IUserRepository)
+      +Login(initials: string, password: string): User
+    }
+
+    class EmployeeService <<control>> {
+      -userRepository: IUserRepository
+      +EmployeeService(userRepository: IUserRepository)
+      +TryCreateEmployee(fullName, initials, password, email, phone, errorMessage): bool
+      +TryDeleteEmployee(actor: User, initials, errorMessage): bool
+      +TryUpdateEmployee(originalInitials, fullName, initials, password, email, phone, errorMessage): bool
+      +GetEmployees(): IReadOnlyList<User>
+    }
+
+    class ShiftService <<control>> {
+      -shiftRepository: IShiftRepository
+      +ShiftService(shiftRepository: IShiftRepository)
+      +GetAllShifts(): IReadOnlyList<Shift>
+      +GetAvailableShifts(): IReadOnlyList<Shift>
+      +CreateShift(date, start, end, note, employeeName)
+      +TakeShift(shift: Shift, user: User, allShifts)
+      +ReleaseShift(shift: Shift, user: User, allShifts)
+      +DeleteShift(shift: Shift)
+      +SaveShifts(shifts)
+    }
+  }
+}
+
+package "PERSISTENCE LAYER" #FFF5DC {
+
+  package "Repository interfaces" #FFFAEE {
+
+    interface IUserRepository {
+      +GetUser(initials: string, password: string): User
+      +UsernameExists(initials: string): bool
+      +CreateUser(fullName, initials, password, role, email, phone)
+      +DeleteUser(initials: string)
+      +GetAllUsers(): IReadOnlyList<User>
+      +UpdateUser(originalInitials, fullName, initials, password, role, email, phone)
+    }
+
+    interface IShiftRepository {
+      +GetAll(): IReadOnlyList<Shift>
+      +Add(shift: Shift)
+      +Delete(shift: Shift)
+      +SaveAll(shifts)
+    }
+  }
+
+  package "Tekstfil-repositories" #FFFAEE {
+
+    class UserFileRepository <<repository>> {
+      -filePath: string
+      +UserFileRepository()
+      +GetUser(initials: string, password: string): User
+      +UsernameExists(initials: string): bool
+      +CreateUser(fullName, initials, password, role, email, phone)
+      +DeleteUser(initials: string)
+      +GetAllUsers(): IReadOnlyList<User>
+      +UpdateUser(originalInitials, fullName, initials, password, role, email, phone)
+      -ParseUser(line: string): User
+    }
+
+    class ShiftFileRepository <<repository>> {
+      -filePath: string
+      +ShiftFileRepository()
+      +GetAll(): IReadOnlyList<Shift>
+      +Add(shift: Shift)
+      +Delete(shift: Shift)
+      +SaveAll(shifts)
+      -IsSameShift(first: Shift, second: Shift): bool
+      -Escape(value: string): string
+    }
+  }
+}
+
+package "DOMAIN LAYER" #EAF5E8 {
+
+  class User <<entity>> {
+    -firstName: string
+    -lastName: string
+    -initials: string
+    -password: string
+    -role: string
+    -email: string
+    -phonenumber: int
+    +FullName: string
+    +User(firstName, lastName, initials, password, role, email, phone)
+    +GetFirstName(): string
+    +GetLastName(): string
+    +GetInitials(): string
+    +GetPassword(): string
+    +GetRole(): string
+    +GetEmail(): string
+    +GetPhonenumber(): int
+    +IsAdmin(): bool
+  }
+
+  class Admin <<entity>> {
+    +Admin(firstName, lastName, initials, password, email, phone)
+    +CreateUser(user: User)
+    +DeleteUser(user: User)
+  }
+
+  class Shift <<entity>> {
+    -date: DateTime
+    -plannedStart: TimeSpan
+    -plannedEnd: TimeSpan
+    -assignedUser: User
+    -employeeName: string
+    -note: string
+    -status: ShiftStatus
+    +EmployeeName: string
+    +Status: ShiftStatus
+    +DisplayName: string
+    +EmployeeNote: string
+    +PlannedStart: TimeSpan
+    +PlannedEnd: TimeSpan
+    +Shift(date, plannedStart, plannedEnd, note, employeeName, savedStatus)
+    +IsAvailable(): bool
+    +AssignUser(user: User)
+    +RemoveUser()
+    +MarkAvailable()
+    +Release(reason: string): ShiftRelease
+    +GetDate(): DateTime
+    +GetPlannedStart(): TimeSpan
+    +GetPlannedEnd(): TimeSpan
+    +GetAssignedUser(): User
+    +GetNote(): string
+  }
+
+  class ShiftRelease <<entity>> {
+    -reason: string
+    -releasedAt: DateTime
+    -status: ReleaseStatus
+    -shift: Shift
+    +ShiftRelease(shift: Shift, reason: string)
+    +UpdateStatus(status: ReleaseStatus)
+    +GetReason(): string
+    +GetStatus(): ReleaseStatus
+    +GetShift(): Shift
+  }
+
+  enum ShiftStatus {
+    Assigned
+    Available
+  }
+
+  enum ReleaseStatus {
+    PENDING
+    RELEASED
+    TAKEN_OVER
+  }
+}
+
+' Opstart: App opretter ShiftService med filbaseret repository.
+App --> ShiftService : opretter
+App ..> ShiftFileRepository : opretter
+
+' UI -> application services.
+LoginWindow --> AuthenticationService : login
+MedarbejderVindue --> EmployeeService : vis/slet medarbejdere
+OpretMedarbejderVindue --> EmployeeService : opret medarbejder
+RedigerMedarbejderVindue --> EmployeeService : opdater medarbejder
+OpretNyVagt --> ShiftService : opret vagt
+Vagtplan --> ShiftService : vis/administrer vagter
+VagtListe --> ShiftService : hent/sorter vagter
+
+' Nogle vinduer opretter selv UserFileRepository i den nuværende kode.
+LoginWindow ..> UserFileRepository : opretter
+MedarbejderVindue ..> UserFileRepository : opretter
+OpretMedarbejderVindue ..> UserFileRepository : opretter
+RedigerMedarbejderVindue ..> UserFileRepository : opretter
+OpretNyVagt ..> UserFileRepository : henter medarbejdere
+
+' Navigation mellem vinduer.
+MainWindow ..> LoginWindow : log ud
+MainWindow ..> Vagtplan : åbn vagtplan
+MainWindow ..> VagtListe : åbn vagtliste
+MainWindow ..> MedarbejderVindue : adminfunktion
+MedarbejderVindue ..> OpretMedarbejderVindue : opret
+MedarbejderVindue ..> RedigerMedarbejderVindue : rediger
+OpretNyVagt ..> Vagtplan : tilbage
+
+' Services arbejder mod interfaces, ikke direkte mod filformaterne.
+AuthenticationService --> IUserRepository
+EmployeeService --> IUserRepository
+ShiftService --> IShiftRepository
+
+' Konkrete repositories implementerer persistence-interfaces.
+IUserRepository <|.. UserFileRepository
+IShiftRepository <|.. ShiftFileRepository
+
+' Repositories indlæser og gemmer domain-objekter.
+UserFileRepository ..> User : læser/skriver
+ShiftFileRepository ..> Shift : læser/skriver
+
+' Domain-relationer.
+User <|-- Admin
+Shift "0..*" --> "0..1" User : assignedUser
+Shift --> ShiftStatus
+ShiftRelease --> "1" Shift : shift
+ShiftRelease --> ReleaseStatus
+
+' Views viser og redigerer domain-objekter.
+MedarbejderVindue *-- EmployeeListItem
+EmployeeListItem --> User
+RedigerMedarbejderVindue *-- EditEmployeeListItem
+EditEmployeeListItem --> User
+Vagtplan ..> Shift : viser og ændrer
+VagtListe ..> Shift : viser
+
+@enduml
