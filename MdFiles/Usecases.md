@@ -12,7 +12,7 @@
 | UC6 | Log ud | Medarbejder/Ejer |
 | UC7 | Se tilgængelige vagter | Medarbejder/Ejer |
 | UC8 | Tilføj ny medarbejder til vagtplanen | Medarbejder/Ejer |
-| UC9 | fjerne eksisterende medarbejder fra vagtplanen | Ejer |
+| UC9 | Fjern eksisterende medarbejder fra vagtplanen | Ejer |
 | UC10 | Log ind som admin bruger | Ejer |
 | UC11 | Redigerer information om medarbejder | Ejer |
 | UC12 | Opret login til medarbejder | Ejer |
