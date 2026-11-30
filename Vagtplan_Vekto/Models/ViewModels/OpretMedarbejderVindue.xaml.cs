@@ -55,5 +55,15 @@ namespace Vagtplan_Vekto
             ErrorTextBlock.Text = message;
             ErrorTextBlock.Visibility = Visibility.Visible;
         }
+
+        private void InitialsTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+
+        }
+
+        private void FullNameTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+
+        }
     }
 }
