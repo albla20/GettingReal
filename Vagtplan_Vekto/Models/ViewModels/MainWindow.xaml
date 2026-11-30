@@ -102,12 +102,10 @@
                         </ControlTemplate>
                     </Button.Template>
                     <StackPanel>
-                        <TextBlock Text="Medarbejdere"
+                        <TextBlock Text="Medarbejder Liste"
                    FontSize="20"
                    FontWeight="Bold"/>
-                        <TextBlock Text="Kun for admin"
-                   Foreground="Gray"
-                   Margin="0,15,0,0"/>
+                        <TextBlock Text="Liste af medarbejdere" Foreground="Gray" Margin="0,15,0,0"/>
                     </StackPanel>
                 </Button>
 
