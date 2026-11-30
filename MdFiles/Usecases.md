@@ -16,8 +16,6 @@
 | UC10 | Log ind som admin bruger | Ejer |
 | UC11 | Redigerer information om medarbejder | Ejer |
 | UC12 | Opret login til medarbejder | Ejer |
-| UC13 | Start vagt | Medarbejder/Ejer |
-| UC14 | Stop vagt | Medarbejder/Ejer |
 
 ---
 
