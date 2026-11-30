@@ -80,41 +80,7 @@ I kontrakterne er `u` den bruger, der udfører operationen.
 
 ---
 
-## OK5: createShift
-
-**Operation:** `createShift(dato : Date, planlagtStart : Time, planlagtSlut : Time)`
-
-**Krydsreferencer:** (angiv UC)
-
-**Præbetingelser:**
-- `u` er en `Admin`.
-
-**Postbetingelser:**
-- En instans `vagt` af `Vagt` blev oprettet.
-- `vagt.dato` blev sat til `dato`.
-- `vagt.planlagtStart` blev sat til `planlagtStart`.
-- `vagt.planlagtSlut` blev sat til `planlagtSlut`.
-- `vagt.status` blev sat til `LEDIG`.
-
----
-
-## OK6: deleteShift
-
-**Operation:** `deleteShift(vagt : Vagt)`
-
-**Krydsreferencer:** (angiv UC)
-
-**Præbetingelser:**
-- `u` er en `Admin`.
-
-**Postbetingelser:**
-- Associationen mellem `vagt` og en eventuel `Bruger` (tildeles) blev brudt.
-- Alle `VagtFrigivelse`- og `VagtBytteAnmodning`-instanser, der var associeret med `vagt`, blev slettet.
-- Instansen `vagt` blev slettet.
-
----
-
-## OK7: createUser
+## OK5: createUser
 
 **Operation:** `createUser(fornavn : String, efternavn : String, brugernavn : String, kodeord : String, rolle : String)`
 
@@ -131,7 +97,7 @@ I kontrakterne er `u` den bruger, der udfører operationen.
 
 ---
 
-## OK8: editUser
+## OK6: editUser
 
 **Operation:** `editUser(bruger : Bruger, fornavn : String, efternavn : String, brugernavn : String, kodeord : String, rolle : String)`
 
@@ -146,7 +112,7 @@ I kontrakterne er `u` den bruger, der udfører operationen.
 
 ---
 
-## OK9: deleteUser
+## OK7: deleteUser
 
 **Operation:** `deleteUser(bruger : Bruger)`
 
