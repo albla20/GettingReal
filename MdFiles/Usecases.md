@@ -4,7 +4,7 @@
 
 | Nr. | Titel/Navn | Aktør |
 |-----|------------|-------|
-| UC1 | Vis vagtplanen | Medarbejder |
+| UC1 | Vis vagtplanen | Medarbejder/Ejer |
 | UC2 | Byt vagt med en anden medarbejder | Medarbejder |
 | UC3 | Tildel vagter | Ejer |
 | UC4 | Afmeld vagt | Medarbejder |
@@ -25,7 +25,7 @@
 
 **Titel/Navn:** UC1 “Vis vagtplanen”
 
-**Aktør:** Medarbejder
+**Aktør:** Medarbejder/Ejer
 
 **Forudsætninger:**
 
