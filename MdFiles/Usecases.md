@@ -91,7 +91,7 @@
 - Ejer vælger medarbejder
 - Systemet viser mulige vagter
 - Ejer vælger en vagt til den medarbejder
-- systemet validerer at vagten er tildelt
+- Systemet validerer at vagten er tildelt
 - Ejer kan logge ud
 
 **Alternative Scenarier:**
@@ -221,17 +221,24 @@
 
 **Titel/Navn:** UC8  “Tilføj ny medarbejder til vagtplanen”
 
-**Aktør:** Medarbejder/Ejer
+**Aktør:** Ejer
 
 **Forudsætninger:**
 
-- Leder eller eksisterende medarbejder logger ind
+- Ejer er logget ind
 - At systemet viser oversigt over nuværende vagtplan
 - At der er mulighed for at tilføje en ny medarbejder til den eksisterende vagtplan og gemme medarbejderen i systemet
 
 **Hovedscenarier:**
 
-- Ny medarbejder bliver tilføjet og gemt
+- Ejer logger ind
+- Systemet validerer login information
+- Ejer trykker på vagtplanen
+- Systemet viser vagtplanen
+- Ejer trykker på tilføj ny vagt
+- Systemet viser "tilføj ny vagt"
+- Ejer tilføjer en medarbejder til en vagt
+- Systemet validerer at informationen er korrekt og viser den nye vagtplan
 
 **Alternative Scenarier:**
 
