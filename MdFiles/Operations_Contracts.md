@@ -129,12 +129,6 @@ In the contracts, `u` is the user who performs the operation.
 
 ---
 
-## No contract
-
-- **logIn and logOut (UC5, UC6):** The domain model has no concept or attribute for a user being logged in. A postcondition like "user was logged in" does not change anything in the domain model and therefore cannot be written as a Larman postcondition. See caveats.
-- **UC10:** Is access to admin functions, not a state change.
-- **Read operations** (view shift schedule, view available shifts): do not change state.
-
 ## Caveats
 
 - **Multiplicity User–Shift:** The domain model has `1` on the `User` side of "assigned to", so a `Shift` must always have exactly one `User`. This conflicts with OK2 and OK7, where a shift becomes available, and with a new shift being created without a user. The contracts assume `0..1`. Correct the multiplicity in the domain model.
