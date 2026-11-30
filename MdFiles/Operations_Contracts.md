@@ -1,149 +1,148 @@
-# Operationskontrakter – Vekto
+# Operation Contracts – Vekto
 
-Kontrakterne er skrevet efter Larman. De er knyttet til **systemoperationer** og bygger på **domænemodellen** (`Bruger`, `Admin`, `Vagt`, `VagtBytteAnmodning`, `VagtFrigivelse`) og ikke på DCD'et. Postbetingelserne er deklarative og i datid. De bruger kun Larmans tre kategorier: **instans oprettet/slettet**, **attribut ændret** og **association dannet/brudt**. Der bruges kun koncepter, attributter og associationer, som findes i domænemodellen.
+The contracts are written following Larman. They are tied to **system operations** and are based on the **DCD** (`User`, `Admin`, `Shift`, `ShiftSwapRequest`, `ShiftRelease`), The postconditions are declarative and written in the past tense. They only use Larman's three categories: **instance created/deleted**, **attribute modified** and **association formed/broken**. Only concepts, attributes and associations that exist in the domain model are used.
 
-I kontrakterne er `u` den bruger, der udfører operationen.
+In the contracts, `u` is the user who performs the operation.
 
 ---
 
 ## OK1: requestSwap
 
-**Operation:** `requestSwap(vagt : Vagt, medarbejder : Bruger)`
+**Operation:** `requestSwap(shift : Shift, employee : User)`
 
-**Krydsreferencer:** UC2
+**Cross references:** UC2
 
-**Præbetingelser:**
-- `u` er associeret med `vagt` (tildeles).
-- `medarbejder` er ikke den samme som `u`.
+**Preconditions:**
+- `u` is associated with `shift` (assigned to).
+- `employee` is not the same as `u`.
 
-**Postbetingelser:**
-- En instans `anmodning` af `VagtBytteAnmodning` blev oprettet.
-- `anmodning` blev associeret med `vagt`.
-- `anmodning` blev associeret med `u` som anmoder.
-- `anmodning` blev associeret med `bruger` som medarbejder.
-- `anmodning.anmodetDato` blev sat til det aktuelle tidspunkt.
-- `anmodning.status` blev sat til `SENT`.
+**Postconditions:**
+- An instance `request` of `ShiftSwapRequest` was created.
+- `request` was associated with `shift`.
+- `request` was associated with `u` as the requester.
+- `request` was associated with `employee` as the employee.
+- `request.requestedDate` was set to the current time.
+- `request.status` was set to `SENT`.
 
 ---
 
 ## OK2: releaseShift
 
-**Operation:** `releaseShift(vagt : Vagt, årsag : String)`
+**Operation:** `releaseShift(shift : Shift, reason : String)`
 
-**Krydsreferencer:** UC4
+**Cross references:** UC4
 
-**Præbetingelser:**
-- `u` er associeret med `vagt` (tildeles).
+**Preconditions:**
+- `u` is associated with `shift` (assigned to).
 
-**Postbetingelser:**
-- En instans `frigivelse` af `VagtFrigivelse` blev oprettet.
-- `frigivelse.årsag` blev sat til `årsag`.
-- `frigivelse.frigivetDato` blev sat til det aktuelle tidspunkt.
-- `frigivelse.status` blev sat til `RELEASED`.
-- `frigivelse` blev associeret med `vagt` (vedrører).
-- `frigivelse` blev associeret med `u` (foretager).
-- Associationen mellem `vagt` og `u` (tildeles) blev brudt.
-- `vagt.status` blev sat til `LEDIG`.
+**Postconditions:**
+- An instance `release` of `ShiftRelease` was created.
+- `release.reason` was set to `reason`.
+- `release.releasedDate` was set to the current time.
+- `release.status` was set to `RELEASED`.
+- `release` was associated with `shift` (concerns).
+- `release` was associated with `u` (performed by).
+- The association between `shift` and `u` (assigned to) was broken.
+- `shift.status` was set to `AVAILABLE`.
 
 ---
 
 ## OK3: takeShift
 
-**Operation:** `takeShift(vagt : Vagt)`
+**Operation:** `takeShift(shift : Shift)`
 
-**Krydsreferencer:** UC7
+**Cross references:** UC7
 
-**Præbetingelser:**
-- `vagt.status` er `LEDIG`.
+**Preconditions:**
+- `shift.status` is `AVAILABLE`.
 
-**Postbetingelser:**
-- `vagt` blev associeret med `u` (tildeles).
-- `vagt.status` blev sat til `TILDELT`.
-- Hvis der fandtes en `VagtFrigivelse` `frigivelse` for `vagt` med status `RELEASED`, blev `frigivelse.status` sat til `TAKEN_OVER`.
+**Postconditions:**
+- `shift` was associated with `u` (assigned to).
+- `shift.status` was set to `ASSIGNED`.
+- If a `ShiftRelease` `release` existed for `shift` with status `RELEASED`, `release.status` was set to `TAKEN_OVER`.
 
 ---
 
 ## OK4: assignUserToShift
 
-**Operation:** `assignUserToShift(bruger : Bruger, vagt : Vagt)`
+**Operation:** `assignUserToShift(user : User, shift : Shift)`
 
-**Krydsreferencer:** UC3
+**Cross references:** UC3
 
-**Præbetingelser:**
-- `u` er en `Admin`.
-- `vagt.status` er `LEDIG`.
+**Preconditions:**
+- `u` is an `Admin`.
+- `shift.status` is `AVAILABLE`.
 
-**Postbetingelser:**
-- `vagt` blev associeret med `bruger` (tildeles).
-- `vagt.status` blev sat til `TILDELT`.
-- Hvis der fandtes en `VagtFrigivelse` `frigivelse` for `vagt` med status `RELEASED`, blev `frigivelse.status` sat til `TAKEN_OVER`.
+**Postconditions:**
+- `shift` was associated with `user` (assigned to).
+- `shift.status` was set to `ASSIGNED`.
+- If a `ShiftRelease` `release` existed for `shift` with status `RELEASED`, `release.status` was set to `TAKEN_OVER`.
 
 ---
 
 ## OK5: createUser
 
-**Operation:** `createUser(fornavn : String, efternavn : String, brugernavn : String, kodeord : String, rolle : String)`
+**Operation:** `createUser(firstName : String, lastName : String, username : String, password : String, role : String)`
 
-**Krydsreferencer:** UC8, UC12
+**Cross references:** UC8, UC12
 
-**Præbetingelser:**
-- `u` er en `Admin`.
-- Der findes ikke allerede en `Bruger` med samme `brugernavn`.
+**Preconditions:**
+- `u` is an `Admin`.
+- No `User` with the same `username` already exists.
 
-**Postbetingelser:**
-- En instans `bruger` af `Bruger` blev oprettet.
-- `bruger.fornavn`, `bruger.efternavn`, `bruger.brugernavn`, `bruger.kodeord` og `bruger.rolle` blev sat til de tilsvarende parametre.
-- Hvis `rolle` er admin, blev `bruger` oprettet som en instans af `Admin`.
+**Postconditions:**
+- An instance `user` of `User` was created.
+- `user.firstName`, `user.lastName`, `user.username`, `user.password` and `user.role` were set to the corresponding parameters.
+- If `role` is admin, `user` was created as an instance of `Admin`.
 
 ---
 
 ## OK6: editUser
 
-**Operation:** `editUser(bruger : Bruger, fornavn : String, efternavn : String, brugernavn : String, kodeord : String, rolle : String)`
+**Operation:** `editUser(user : User, firstName : String, lastName : String, username : String, password : String, role : String)`
 
-**Krydsreferencer:** UC11
+**Cross references:** UC11
 
-**Præbetingelser:**
-- `u` er en `Admin`.
-- Hvis `brugernavn` er ændret, findes der ikke allerede en anden `Bruger` med det `brugernavn`.
+**Preconditions:**
+- `u` is an `Admin`.
+- If `username` was changed, no other `User` with that `username` already exists.
 
-**Postbetingelser:**
-- `bruger.fornavn`, `bruger.efternavn`, `bruger.brugernavn`, `bruger.kodeord` og `bruger.rolle` blev sat til de tilsvarende parametre.
+**Postconditions:**
+- `user.firstName`, `user.lastName`, `user.username`, `user.password` and `user.role` were set to the corresponding parameters.
 
 ---
 
 ## OK7: deleteUser
 
-**Operation:** `deleteUser(bruger : Bruger)`
+**Operation:** `deleteUser(user : User)`
 
-**Krydsreferencer:** UC9
+**Cross references:** UC9
 
-**Præbetingelser:**
-- `u` er en `Admin`.
+**Preconditions:**
+- `u` is an `Admin`.
 
-**Postbetingelser:**
-- Associationerne mellem `bruger` og de `Vagt`, som `bruger` var tildelt, blev brudt.
-- `status` blev sat til `LEDIG` på de `Vagt`, som `bruger` var tildelt.
-- Alle `VagtFrigivelse`- og `VagtBytteAnmodning`-instanser, der var associeret med `bruger`, blev slettet.
-- Instansen `bruger` blev slettet.
+**Postconditions:**
+- The associations between `user` and the `Shift` instances that `user` was assigned to were broken.
+- `status` was set to `AVAILABLE` on the `Shift` instances that `user` was assigned to.
+- All `ShiftRelease` and `ShiftSwapRequest` instances associated with `user` were deleted.
+- The instance `user` was deleted.
 
 ---
 
-## Uden kontrakt
+## No contract
 
-- **logIn og logOut (UC1):** Domænemodellen har intet koncept eller attribut for, at en bruger er logget ind. En postbetingelse som "bruger blev logget ind" ændrer ikke noget i domænemodellen og kan derfor ikke skrives som en Larman-postbetingelse. Se forbehold.
-- **UC10:** Er adgang til admin-funktioner, ikke en tilstandsændring.
-- **Læseoperationer** (se vagtplan, se ledige vagter): ændrer ikke tilstand.
+- **logIn and logOut (UC5, UC6):** The domain model has no concept or attribute for a user being logged in. A postcondition like "user was logged in" does not change anything in the domain model and therefore cannot be written as a Larman postcondition. See caveats.
+- **UC10:** Is access to admin functions, not a state change.
+- **Read operations** (view shift schedule, view available shifts): do not change state.
 
-## Forbehold
+## Caveats
 
-- **Multiplicitet Bruger–Vagt:** Domænemodellen har `1` på `Bruger`-siden af "tildeles", så en `Vagt` skal altid have præcis én `Bruger`. Det er i strid med OK2, OK7, hvor en vagt er ledig, og med at en ny vagt oprettes uden bruger. Kontrakterne forudsætter `0..1`. Ret multipliciteten i domænemodellen.
-- **Login:** Hvis I vil have en kontrakt til `logIn`, skal domænemodellen have et koncept for det, fx en `Session`, som oprettes ved login og slettes ved logout. Ellers skal I lade `logIn` og `logOut` være uden kontrakt.
-- **Brugernavn:** I har sagt, at login sker med initialer + password. Domænemodellen har `brugernavn` og ikke `initials`. Jeg har brugt `brugernavn` og forudsat, at det er initialerne. Skal `brugernavn` være unikt, er det en præbetingelse i OK7 og OK8.
-- **Anmoder og medarbejder (OK1):** Domænemodellen har kun én ikke-navngiven association mellem `VagtBytteAnmodning` og `Bruger`. Den kan ikke skelne mellem anmoder og medarbejder. Giv den to associationer med rollenavne.
-- **Multiplicitet på VagtBytteAnmodning:** `0..*` på både `Bruger`- og `Vagt`-siden betyder, at en anmodning kan høre til mange vagter og mange brugere. Kontrakten forudsætter præcis én `Vagt`, én anmoder og én medarbejder.
-- **Status-værdier:** Domænemodellen viser kun attributten `status`, ikke værdierne. Jeg har antaget `SENT` (anmodning), `RELEASED` og `TAKEN_OVER` (frigivelse) og `LEDIG` og `TILDELT` (vagt). Ret dem, så de passer til jer.
-- **Admin og rolle:** `Bruger.rolle` og underklassen `Admin` siger det samme to gange. Vælg én måde, og ret "`u` er en `Admin`" og OK5 derefter. `Admin.adminRettigheder` sættes ikke i OK5, fordi værdien er ukendt.
-- **OK7:** At tilknyttede `VagtFrigivelse` og `VagtBytteAnmodning` slettes er et designvalg. `VagtFrigivelse` skal have præcis én `Bruger` og én `Vagt`, så de kan ikke blive stående uden dem.
-- **Operationsnavne:** Navnene er engelske, men koncepterne er danske, som i domænemodellen. Navnene skal passe til jeres SSD'er.
-- **Krydsreferencer:** Jeg kender ikke jeres UC for at oprette og slette vagter (OK5, OK6).
+- **Multiplicity User–Shift:** The domain model has `1` on the `User` side of "assigned to", so a `Shift` must always have exactly one `User`. This conflicts with OK2 and OK7, where a shift becomes available, and with a new shift being created without a user. The contracts assume `0..1`. Correct the multiplicity in the domain model.
+- **Login:** If you want a contract for `logIn`, the domain model needs a concept for it, e.g. a `Session` that is created at login and deleted at logout. Otherwise, leave `logIn` and `logOut` without a contract.
+- **Username:** You have said that login is done with initials + password. The domain model has `username` and not `initials`. I have used `username` and assumed it is the initials. If `username` must be unique, that is a precondition in OK5 and OK6.
+- **Requester and employee (OK1):** The domain model has only one unnamed association between `ShiftSwapRequest` and `User`. It cannot distinguish between requester and employee. Give it two associations with role names.
+- **Multiplicity on ShiftSwapRequest:** `0..*` on both the `User` and `Shift` sides means that a request can belong to many shifts and many users. The contract assumes exactly one `Shift`, one requester and one employee.
+- **Status values:** The domain model only shows the attribute `status`, not the values. I have assumed `SENT` (request), `RELEASED` and `TAKEN_OVER` (release), and `AVAILABLE` and `ASSIGNED` (shift). Change them to fit yours.
+- **Admin and role:** `User.role` and the subclass `Admin` say the same thing twice. Pick one approach, and then adjust "`u` is an `Admin`" and OK5 accordingly. `Admin.adminRights` is not set in OK5 because the value is unknown.
+- **OK7:** Deleting the associated `ShiftRelease` and `ShiftSwapRequest` instances is a design choice. `ShiftRelease` must have exactly one `User` and one `Shift`, so they cannot be left without them.
+- **Operation names:** The operation names must match your SSDs.
