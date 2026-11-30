@@ -21,7 +21,7 @@
                 <TextBlock Text="Navn"/>
                 <TextBox x:Name="FullNameTextBox"
                          Height="36"
-                         Margin="0,6,0,14"/>
+                         Margin="0,6,0,14" TextChanged="FullNameTextBox_TextChanged"/>
 
                 <TextBlock Text="Email"/>
                 <TextBox x:Name="EmailTextBox"
@@ -36,12 +36,22 @@
                 <TextBlock Text="Initialer"/>
                 <TextBox x:Name="InitialsTextBox"
                          Height="36"
-                         Margin="0,6,0,14"/>
+                         Margin="0,6,0,14" TextChanged="InitialsTextBox_TextChanged"/>
 
                 <TextBlock Text="Adgangskode"/>
-                <PasswordBox x:Name="PasswordInput"
-                             Height="36"
-                             Margin="0,6,0,14"/>
+                <Border CornerRadius="8"
+                        BorderBrush="#ABADB3"
+                        BorderThickness="1"
+                        Background="White"
+                        Height="36"
+                        Margin="0,6,0,14">
+                    <PasswordBox x:Name="PasswordInput"
+                                Foreground="Black"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                Padding="10,0"
+                                VerticalContentAlignment="Center"/>
+                </Border>
 
                 <TextBlock x:Name="ErrorTextBlock"
                            Foreground="Red"

@@ -66,5 +66,10 @@ namespace VektoWorkshop
             ErrorTextBlock.Text = message;
             ErrorTextBlock.Visibility = Visibility.Visible;
         }
+
+        private void InitialsTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+
+        }
     }
 }
