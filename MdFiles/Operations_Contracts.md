@@ -137,13 +137,13 @@ I kontrakterne er `u` den bruger, der udfører operationen.
 
 ## Forbehold
 
-- **Multiplicitet Bruger–Vagt:** Domænemodellen har `1` på `Bruger`-siden af "tildeles", så en `Vagt` skal altid have præcis én `Bruger`. Det er i strid med OK2, OK5, OK6 og OK9, hvor en vagt er ledig, og med at en ny vagt oprettes uden bruger. Kontrakterne forudsætter `0..1`. Ret multipliciteten i domænemodellen.
+- **Multiplicitet Bruger–Vagt:** Domænemodellen har `1` på `Bruger`-siden af "tildeles", så en `Vagt` skal altid have præcis én `Bruger`. Det er i strid med OK2, OK7, hvor en vagt er ledig, og med at en ny vagt oprettes uden bruger. Kontrakterne forudsætter `0..1`. Ret multipliciteten i domænemodellen.
 - **Login:** Hvis I vil have en kontrakt til `logIn`, skal domænemodellen have et koncept for det, fx en `Session`, som oprettes ved login og slettes ved logout. Ellers skal I lade `logIn` og `logOut` være uden kontrakt.
 - **Brugernavn:** I har sagt, at login sker med initialer + password. Domænemodellen har `brugernavn` og ikke `initials`. Jeg har brugt `brugernavn` og forudsat, at det er initialerne. Skal `brugernavn` være unikt, er det en præbetingelse i OK7 og OK8.
 - **Anmoder og medarbejder (OK1):** Domænemodellen har kun én ikke-navngiven association mellem `VagtBytteAnmodning` og `Bruger`. Den kan ikke skelne mellem anmoder og medarbejder. Giv den to associationer med rollenavne.
 - **Multiplicitet på VagtBytteAnmodning:** `0..*` på både `Bruger`- og `Vagt`-siden betyder, at en anmodning kan høre til mange vagter og mange brugere. Kontrakten forudsætter præcis én `Vagt`, én anmoder og én medarbejder.
 - **Status-værdier:** Domænemodellen viser kun attributten `status`, ikke værdierne. Jeg har antaget `SENT` (anmodning), `RELEASED` og `TAKEN_OVER` (frigivelse) og `LEDIG` og `TILDELT` (vagt). Ret dem, så de passer til jer.
-- **Admin og rolle:** `Bruger.rolle` og underklassen `Admin` siger det samme to gange. Vælg én måde, og ret "`u` er en `Admin`" og OK7 derefter. `Admin.adminRettigheder` sættes ikke i OK7, fordi værdien er ukendt.
-- **OK6 og OK9:** At tilknyttede `VagtFrigivelse` og `VagtBytteAnmodning` slettes er et designvalg. `VagtFrigivelse` skal have præcis én `Bruger` og én `Vagt`, så de kan ikke blive stående uden dem.
+- **Admin og rolle:** `Bruger.rolle` og underklassen `Admin` siger det samme to gange. Vælg én måde, og ret "`u` er en `Admin`" og OK5 derefter. `Admin.adminRettigheder` sættes ikke i OK5, fordi værdien er ukendt.
+- **OK7:** At tilknyttede `VagtFrigivelse` og `VagtBytteAnmodning` slettes er et designvalg. `VagtFrigivelse` skal have præcis én `Bruger` og én `Vagt`, så de kan ikke blive stående uden dem.
 - **Operationsnavne:** Navnene er engelske, men koncepterne er danske, som i domænemodellen. Navnene skal passe til jeres SSD'er.
 - **Krydsreferencer:** Jeg kender ikke jeres UC for at oprette og slette vagter (OK5, OK6).
