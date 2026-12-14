@@ -167,7 +167,7 @@
                         Content="← Hovedmenu"
                         Style="{StaticResource SecondaryButtonStyle}"
                         Margin="0,0,15,0"
-                        Click="BtnBackToMain_Click"/>
+                        Command="{Binding BackCommand}"/>
 
                 <Image Grid.Column="1"
                        Source="/Assets/vekto-logo.png"
@@ -190,6 +190,7 @@
 
         <!-- Liste over vagter -->
         <ListBox x:Name="ShiftsListBox"
+                 ItemsSource="{Binding Shifts}"
                  Grid.Row="1"
                  BorderThickness="0"
                  Background="Transparent"

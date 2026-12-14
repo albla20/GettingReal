@@ -257,7 +257,7 @@
                         Foreground="{StaticResource DarkTextBrush}" 
                         Margin="0,0,15,0" 
                         Padding="10,6"
-                        Click="BtnBackToVagtplan_Click"/>
+                        Command="{Binding CancelCommand}"/>
 
                 <Image Grid.Column="1" 
                        Source="/Assets/vekto-logo.png" 
@@ -280,14 +280,16 @@
                 <!-- Vælg medarbejder fra dropdown -->
                 <TextBlock Text="Medarbejder" Style="{StaticResource FieldLabelStyle}"/>
                 <ComboBox x:Name="CmbMedarbejder"
-                          ItemsSource="{Binding Medarbejdere}"
-                          SelectedItem="{Binding ValgtMedarbejder, Mode=TwoWay}"
+                          ItemsSource="{Binding Employees}"
+                          SelectedItem="{Binding SelectedEmployee, Mode=TwoWay}"
                           DisplayMemberPath="FullName"
                           Margin="0,0,0,15"/>
 
                 <!-- Vælg dato -->
                 <TextBlock Text="Dato" Style="{StaticResource FieldLabelStyle}"/>
-                <DatePicker x:Name="DpVagtDato" Margin="0,0,0,15"/>
+                <DatePicker x:Name="DpVagtDato"
+                            Margin="0,0,0,15"
+                            SelectedDate="{Binding ShiftDate, Mode=TwoWay}"/>
 
                 <!-- Start- og sluttidspunkt placeret side om side -->
                 <Grid Margin="0,0,0,15">
@@ -299,12 +301,14 @@
 
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="Starttidspunkt" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox x:Name="TxtStartTid" Text="08:00"/>
+                        <TextBox x:Name="TxtStartTid"
+                                 Text="{Binding StartTime, UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="2">
                         <TextBlock Text="Sluttidspunkt" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox x:Name="TxtSlutTid" Text="16:00"/>
+                        <TextBox x:Name="TxtSlutTid"
+                                 Text="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
                 </Grid>
 
@@ -314,7 +318,8 @@
                          Height="80" 
                          TextWrapping="Wrap" 
                          AcceptsReturn="True" 
-                         VerticalContentAlignment="Top"/>
+                         VerticalContentAlignment="Top"
+                         Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}"/>
             </StackPanel>
         </Border>
 
@@ -326,13 +331,13 @@
                         Background="#EFECE6" 
                         Foreground="{StaticResource DarkTextBrush}" 
                         Margin="0,0,10,0"
-                        Click="BtnBackToVagtplan_Click"/>
+                        Command="{Binding CancelCommand}"/>
 
                 <Button x:Name="BtnGemVagt" 
                         Content="✓ Gem Vagt" 
                         Background="{StaticResource AccentYellowBrush}" 
                         Foreground="#1E1E1E" 
-                        Click="BtnGemVagt_Click"/>
+                        Command="{Binding SaveCommand}"/>
             </StackPanel>
         </Border>
 
