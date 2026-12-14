@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Vagtplan_Vekto"
+        xmlns:views="clr-namespace:Vagtplan_Vekto.Views"
         mc:Ignorable="d"
         Title="Vagtplan" 
         Height="720" Width="1150"
@@ -12,6 +13,8 @@
         FontFamily="Segoe UI">
 
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+
         <SolidColorBrush x:Key="DarkTextBrush" Color="#1E1E1E"/>
         <SolidColorBrush x:Key="SubtleTextBrush" Color="#666666"/>
         <SolidColorBrush x:Key="AccentYellowBrush" Color="#E59400"/>
@@ -38,14 +41,16 @@
 
         <DataTemplate x:Key="VagtSkabelon">
             <Border Style="{StaticResource ShiftItemStyle}"
-                    MouseLeftButtonUp="Vagtkasse_MouseLeftButtonUp"
+                    views:MouseCommand.Command="{Binding DataContext.OpenManageShiftCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                    views:MouseCommand.CommandParameter="{Binding}"
                     Cursor="Hand">
                 <StackPanel>
                     <!-- Medarbejderens navn -->
                     <TextBlock Text="{Binding DisplayName}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource DarkTextBrush}"/>
 
                     <!-- Mørkt notesblok-ikon lige under navnet -->
-                    <Button Click="BtnNoteIkon_Click"
+                    <Button Command="{Binding DataContext.OpenNoteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            CommandParameter="{Binding}"
                             Background="Transparent"
                             BorderThickness="0"
                             Padding="0"
@@ -124,7 +129,7 @@
                             Foreground="{StaticResource DarkTextBrush}" 
                             Margin="0,0,15,0" 
                             Padding="10,6"
-                            Click="BtnBackToMain_Click"/>
+                            Command="{Binding BackCommand}"/>
 
                     <Image Grid.Column="1" 
                            Source="/Assets/vekto-logo.png" 
@@ -138,9 +143,9 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Content="&lt; Forrige" Background="Transparent" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,5,0" Click="BtnForrigeUge_Click"/>
-                        <Button Content="Næste &gt;" Background="{StaticResource DarkTextBrush}" Margin="0,0,10,0" Click="BtnNaesteUge_Click"/>
-                        <Button x:Name="Medarbjder" Content="+ Ny Vagt" Background="{StaticResource AccentYellowBrush}" Foreground="#1E1E1E" Click="Medarbjder_Click"/>
+                        <Button Content="&lt; Forrige" Background="Transparent" Foreground="{StaticResource DarkTextBrush}" Margin="0,0,5,0" Command="{Binding PreviousWeekCommand}"/>
+                        <Button Content="Næste &gt;" Background="{StaticResource DarkTextBrush}" Margin="0,0,10,0" Command="{Binding NextWeekCommand}"/>
+                        <Button x:Name="Medarbjder" Content="+ Ny Vagt" Background="{StaticResource AccentYellowBrush}" Foreground="#1E1E1E" Command="{Binding CreateShiftCommand}" Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibilityConverter}}"/>
                     </StackPanel>
                 </Grid>
             </Border>
@@ -148,8 +153,8 @@
             <!-- Ugenummer og datointerval -->
             <Grid Grid.Row="1" Margin="5,0,5,10">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock x:Name="TxtUgeNummer" Text="Uge 46" FontSize="16" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="TxtUgeDatoer" Text="(11. Nov - 17. Nov)" FontSize="13" Foreground="{StaticResource SubtleTextBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBlock x:Name="TxtUgeNummer" Text="{Binding WeekNumber}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource DarkTextBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TxtUgeDatoer" Text="{Binding WeekDateRange}" FontSize="13" Foreground="{StaticResource SubtleTextBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 </StackPanel>
             </Grid>
 
@@ -171,9 +176,9 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                                 <TextBlock Text="Mandag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
-                                <TextBlock x:Name="TxtMandagDato" Text="11. Nov" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
+                                <TextBlock x:Name="TxtMandagDato" Text="{Binding MondayDate}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
                                 <Separator Margin="0,5,0,10" Background="{StaticResource AccentYellowBrush}"/>
-                                <ItemsControl x:Name="MandagListe" ItemTemplate="{StaticResource VagtSkabelon}"/>
+                                <ItemsControl x:Name="MandagListe" ItemsSource="{Binding MondayShifts}" ItemTemplate="{StaticResource VagtSkabelon}"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Border>
@@ -183,9 +188,9 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                                 <TextBlock Text="Tirsdag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
-                                <TextBlock x:Name="TxtTirsdagDato" Text="12. Nov" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
+                                <TextBlock x:Name="TxtTirsdagDato" Text="{Binding TuesdayDate}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
                                 <Separator Margin="0,5,0,10" Background="{StaticResource AccentYellowBrush}"/>
-                                <ItemsControl x:Name="TirsdagListe" ItemTemplate="{StaticResource VagtSkabelon}"/>
+                                <ItemsControl x:Name="TirsdagListe" ItemsSource="{Binding TuesdayShifts}" ItemTemplate="{StaticResource VagtSkabelon}"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Border>
@@ -195,9 +200,9 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                                 <TextBlock Text="Onsdag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
-                                <TextBlock x:Name="TxtOnsdagDato" Text="13. Nov" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
+                                <TextBlock x:Name="TxtOnsdagDato" Text="{Binding WednesdayDate}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
                                 <Separator Margin="0,5,0,10" Background="{StaticResource AccentYellowBrush}"/>
-                                <ItemsControl x:Name="OnsdagListe" ItemTemplate="{StaticResource VagtSkabelon}"/>
+                                <ItemsControl x:Name="OnsdagListe" ItemsSource="{Binding WednesdayShifts}" ItemTemplate="{StaticResource VagtSkabelon}"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Border>
@@ -207,9 +212,9 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                                 <TextBlock Text="Torsdag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
-                                <TextBlock x:Name="TxtTorsdagDato" Text="14. Nov" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
+                                <TextBlock x:Name="TxtTorsdagDato" Text="{Binding ThursdayDate}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
                                 <Separator Margin="0,5,0,10" Background="{StaticResource AccentYellowBrush}"/>
-                                <ItemsControl x:Name="TorsdagListe" ItemTemplate="{StaticResource VagtSkabelon}"/>
+                                <ItemsControl x:Name="TorsdagListe" ItemsSource="{Binding ThursdayShifts}" ItemTemplate="{StaticResource VagtSkabelon}"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Border>
@@ -219,9 +224,9 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                                 <TextBlock Text="Fredag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
-                                <TextBlock x:Name="TxtFredagDato" Text="15. Nov" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
+                                <TextBlock x:Name="TxtFredagDato" Text="{Binding FridayDate}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
                                 <Separator Margin="0,5,0,10" Background="{StaticResource AccentYellowBrush}"/>
-                                <ItemsControl x:Name="FredagListe" ItemTemplate="{StaticResource VagtSkabelon}"/>
+                                <ItemsControl x:Name="FredagListe" ItemsSource="{Binding FridayShifts}" ItemTemplate="{StaticResource VagtSkabelon}"/>
                                 
                             </StackPanel>
                         </ScrollViewer>
@@ -232,9 +237,9 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                                 <TextBlock Text="Lørdag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
-                                <TextBlock x:Name="TxtLoerdagDato" Text="16. Nov" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
+                                <TextBlock x:Name="TxtLoerdagDato" Text="{Binding SaturdayDate}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
                                 <Separator Margin="0,5,0,10" Background="{StaticResource AccentYellowBrush}"/>
-                                <ItemsControl x:Name="LoerdagListe" ItemTemplate="{StaticResource VagtSkabelon}"/>
+                                <ItemsControl x:Name="LoerdagListe" ItemsSource="{Binding SaturdayShifts}" ItemTemplate="{StaticResource VagtSkabelon}"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Border>
@@ -243,7 +248,7 @@
                     <Border Grid.Column="6" Style="{StaticResource DayCardStyle}" Margin="3" Opacity="0.6">
                         <StackPanel>
                             <TextBlock Text="Søndag" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
-                            <TextBlock x:Name="TxtSøndagDato" Text="17. Nov" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
+                            <TextBlock x:Name="TxtSøndagDato" Text="{Binding SundayDate}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource SubtleTextBrush}"/>
                             <Separator Margin="0,5,0,10" Background="#CCCCCC"/>
                             <TextBlock Text="Værkstedet er lukket" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource SubtleTextBrush}" FontStyle="Italic" Margin="0,20,0,0"/>
                         </StackPanel>
@@ -256,7 +261,7 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <TextBlock Text="Værkstedsteamets timer i ugen:" FontWeight="Bold" Margin="0,0,15,0" VerticalAlignment="Center" Foreground="{StaticResource DarkTextBrush}"/>
 
-                    <ItemsControl x:Name="TeamTimerListe">
+                    <ItemsControl x:Name="TeamTimerListe" ItemsSource="{Binding TeamHours}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <StackPanel Orientation="Horizontal"/>
@@ -275,7 +280,8 @@
         </Grid>
 
         <!-- Overlay 1: Rediger note -->
-        <Grid x:Name="NoteOverlay" Background="#66000000" Visibility="Collapsed">
+        <Grid x:Name="NoteOverlay" Background="#66000000"
+              Visibility="{Binding IsNoteOverlayVisible, Converter={StaticResource BoolToVisibilityConverter}}">
             <Border Background="#F8F7F3"
                     BorderBrush="{StaticResource BorderBrush}"
                     BorderThickness="1"
@@ -285,18 +291,20 @@
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center">
                 <StackPanel>
-                    <TextBlock x:Name="TxtNoteTitel" Text="Note til vagt" FontWeight="Bold" FontSize="14" Margin="0,0,0,8" Foreground="{StaticResource DarkTextBrush}"/>
-                    <TextBox x:Name="TxtNoteInput" Height="70" TextWrapping="Wrap" AcceptsReturn="True" Padding="5"/>
+                    <TextBlock x:Name="TxtNoteTitel" Text="{Binding NoteTitle}" FontWeight="Bold" FontSize="14" Margin="0,0,0,8" Foreground="{StaticResource DarkTextBrush}"/>
+                    <TextBox x:Name="TxtNoteInput" Height="70" TextWrapping="Wrap" AcceptsReturn="True" Padding="5"
+                             Text="{Binding NoteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
-                        <Button Content="Annuller" Background="#828282" Margin="0,0,8,0" Click="BtnLukNote_Click"/>
-                        <Button Content="Gem note" Click="BtnGemNote_Click"/>
+                        <Button Content="Annuller" Background="#828282" Margin="0,0,8,0" Command="{Binding CloseNoteCommand}"/>
+                        <Button Content="Gem note" Command="{Binding SaveNoteCommand}"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
         </Grid>
 
         <!-- Overlay 2: Administrer / slet vagt -->
-        <Grid x:Name="AdministrerVagtOverlay" Background="#66000000" Visibility="Collapsed">
+        <Grid x:Name="AdministrerVagtOverlay" Background="#66000000"
+              Visibility="{Binding IsManageOverlayVisible, Converter={StaticResource BoolToVisibilityConverter}}">
             <Border Background="#EEEDE9"
                     BorderBrush="{StaticResource BorderBrush}"
                     BorderThickness="1"
@@ -307,12 +315,18 @@
                     HorizontalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Administrer vagt" FontWeight="Bold" FontSize="15" Margin="0,0,0,8" Foreground="{StaticResource DarkTextBrush}"/>
-                    <TextBlock x:Name="TxtSletVagtInfo" FontSize="13" Margin="0,0,0,15" TextWrapping="Wrap" Foreground="{StaticResource DarkTextBrush}"/>
+                    <TextBlock x:Name="TxtSletVagtInfo" Text="{Binding ShiftInfo}" FontSize="13" Margin="0,0,0,15" TextWrapping="Wrap" Foreground="{StaticResource DarkTextBrush}"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button x:Name="BtnTagVagt" Content="Tag vagt" Background="{StaticResource AccentYellowBrush}" Foreground="#1E1E1E" Margin="0,0,8,0" Visibility="Collapsed" Click="BtnTagVagt_Click"/>
-                        <Button x:Name="BtnSletVagt" Content="Slet vagt" Background="#B94646" Margin="0,0,8,0" Click="BtnSletVagt_Click"/>
-                        <Button x:Name="BtnAfmeldVagt" Content="Afmeld vagt" Background="#B94646" Margin="0,0,8,0" Visibility="Collapsed" Click="BtnAfmeldVagt_Click"/>
-                        <Button Content="Annuller" Background="#828282" Click="BtnLukAdministrerVagt_Click"/>
+                        <Button x:Name="BtnTagVagt" Content="Tag vagt" Background="{StaticResource AccentYellowBrush}" Foreground="#1E1E1E" Margin="0,0,8,0"
+                                Visibility="{Binding CanTakeSelectedShift, Converter={StaticResource BoolToVisibilityConverter}}"
+                                Command="{Binding TakeShiftCommand}"/>
+                        <Button x:Name="BtnSletVagt" Content="Slet vagt" Background="#B94646" Margin="0,0,8,0"
+                                Visibility="{Binding CanDeleteSelectedShift, Converter={StaticResource BoolToVisibilityConverter}}"
+                                Command="{Binding DeleteShiftCommand}"/>
+                        <Button x:Name="BtnAfmeldVagt" Content="Afmeld vagt" Background="#B94646" Margin="0,0,8,0"
+                                Visibility="{Binding CanReleaseSelectedShift, Converter={StaticResource BoolToVisibilityConverter}}"
+                                Command="{Binding ReleaseShiftCommand}"/>
+                        <Button Content="Annuller" Background="#828282" Command="{Binding CloseManageShiftCommand}"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
