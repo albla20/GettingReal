@@ -1,5 +1,5 @@
 @startuml
-title Vagtplan Vekto - logisk pakkearkitektur
+title Shiftplan Vekto - Logichal Architecture Diagram
 
 left to right direction
 
@@ -16,29 +16,29 @@ skinparam packageBackgroundColor white
 skinparam packageBorderColor black
 skinparam ArrowColor black
 
-package "1. Præsentation (UI)" as UI {
-  package "Vagtplan og ledige vagter" as UIPlan
-  package "Vagtbytte og afmelding" as UIShiftChanges
+package "1. Presentation (UI)" as UI {
+  package "Shiftplan and available shifts" as UIPlan
+  package "Shift changes and cancellation" as UIShiftChanges
   package "Administration" as UIAdmin
-  package "Login og adminadgang" as UIAccess
+  package "Login and admin access" as UIAccess
 }
 
-package "2. Applikations- og domænelag" as Core {
-  package "Applikationslogik" as Application {
-    package "Systemoperationer" as Operations
+package "2. Applications and domain layer" as Core {
+  package "Application logic" as Application {
+    package "System Operations" as Operations
     package "Administration" as AdminOperations
   }
 
-  package "Domænemodel" as Domain {
-    package "Brugere" as Users
-    package "Vagter" as Shifts
-    package "Vagtbytte" as Swaps
-    package "Vagtfrigivelse" as Releases
+  package "Domain model" as Domain {
+    package "User" as Users
+    package "Shift" as Shifts
+    package "Swap" as Swaps
+    package "Release" as Releases
   }
 }
 
-package "3. Tekniske services" as Technical {
-  package "Datalagring" as Storage
+package "3. Technical services" as Technical {
+  package "Data storage" as Storage
 }
 
 UI ..> Application 
