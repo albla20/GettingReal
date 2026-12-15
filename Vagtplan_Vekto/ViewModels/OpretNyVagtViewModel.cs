@@ -89,18 +89,9 @@ public sealed class OpretNyVagtViewModel : ViewModelBase
                 "Tjek at dato samt start- og sluttid (HH:mm) er udfyldt korrekt.");
             return;
         }
-
         _isSaved = true;
-
         string employeeName = SelectedEmployee?.FullName ?? "Ikke tildelt";
-
-        _shiftService.CreateShift(
-            date,
-            start,
-            end,
-            Note.Trim(),
-            employeeName);
-
+        _shiftService.CreateShift(date,start,end,Note.Trim(),employeeName);
         _userInteraction.ShowMessage("Vagten er oprettet og gemt!");
         _navigation.ShowSchedule(_currentUser);
     }
