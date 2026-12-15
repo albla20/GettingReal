@@ -75,9 +75,9 @@
 
 **Title:** UC3 “Tildel vagter”
 
-**Scope** Vagtplanlægningssystem
+**Scope:** Vagtplanlægningssystem
 
-**Level** User-goal
+**Level:** User-goal
 
 **Primary Actor:** Ejer
 
