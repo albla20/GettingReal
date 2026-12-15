@@ -73,34 +73,51 @@
 
 ## UC3 “Tildel vagter”
 
-**Titel/Navn:** UC3 “Tildel vagter”
+**Title:** UC3 “Tildel vagter”
 
-**Aktør:** Ejer
+**Scope** Vagtplanlægningssystem
 
-**Forudsætninger:**
+**Level** User-goal
 
-- Du har en computer, hvor programmet kører
-- Ejer kan se ledige vagter
-- Ejer kan tildele vagter til medarbejdere
+**Primary Actor:** Ejer
 
-**Hovedscenarier:**
+**Stakeholders and Interests:**
 
-- Ejer logger ind
-- Systemet validerer om login er korrekt
-- Systemet viser et overblik over tilgængelige vagter
-- Ejer vælger medarbejder
-- Systemet viser mulige vagter
-- Ejer vælger en vagt til den medarbejder
-- Systemet validerer at vagten er tildelt
-- Ejer kan logge ud
+- Ejer: Vil hurtigt og uden fejl få bemandet alle vagter
+- Medarbejder: Vil have en korrekt vagtplan uden overlappende vagter
 
-**Alternative Scenarier:**
+**Preconditions:**
 
-- Muligt at medarbejder selv kan tildele sig en vagt.
+- Ejer er logget ind som admin
+- Mindst en medarbejder er oprettet i systemet
 
-**Efter-betingelser:**
+**Success Gurantee:**
 
-- Ejeren har tildelt vagter til medarbejdere
+- De tildelte vagter er gemt
+- De tildelte vagter vises ikke længere som ledige
+- Medarbejdernes vagtplaner er opdateret
+
+**Main Success Scenario:**
+
+- Ejer vælger at tildele vagter
+- Systemet viser mulige medarbejdere
+- Ejer opretter en vagt
+- Systemet opretter vagten
+- Ejer putter en medarbejder på vagten
+- Systemet gemmer tildelingen og viser den opdaterede vagtplan
+
+**Extensions:**
+
+- a. Ejer afbryder:
+1. Systemet bevarer de gemte tildelinger og kasserer det igangværende valg.
+- 2a Vagten kan ikke tildeles:
+1. Systemet giver besked
+2. Ejer vælger en anden vagt
+
+**Special Requirements:**
+
+- Vagtplanen vises inden for 3 sekunder
+- Kun brugere med admin-rettigheder kan tildele vagter
 
 ---
 
